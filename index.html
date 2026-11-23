@@ -1114,6 +1114,197 @@
     }
 
     /* ============ TRACK PROGRESS (light) ============ */
+    /* ============ A LA CLASS (the staff app) ============
+       Sits between the two app stories: Track Progress above is the
+       trainer's app, this is the one staff use every day. White band so it
+       separates from the beige Track section, then the dark calculator band. */
+    .alc-promo {
+      background: #fff;
+      padding: 80px 0;
+    }
+
+    .alc-promo-row {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .alc-promo-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--hti-red);
+      border: 1px solid rgba(227, 33, 41, .45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      margin-bottom: 20px;
+    }
+
+    .alc-promo h2 {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .alc-promo-text > p {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #444;
+      max-width: 500px;
+      margin-bottom: 22px;
+    }
+
+    .alc-promo-list {
+      list-style: none;
+      margin: 0 0 30px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .alc-promo-list li {
+      position: relative;
+      padding-left: 30px;
+      font-size: 16px;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .alc-promo-list li::before {
+      content: "\2713";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--hti-red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .alc-promo-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .alc-promo .btn-red {
+      padding: 16px 30px;
+    }
+
+    .alc-promo-link {
+      font-weight: 700;
+      font-size: 16px;
+      color: #111;
+      padding: 14px 8px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(0, 0, 0, .3);
+    }
+
+    .alc-promo-link:hover {
+      color: var(--hti-red);
+      text-decoration-color: currentColor;
+    }
+
+    .alc-promo .btn-red:focus-visible,
+    .alc-promo-link:focus-visible {
+      outline: 3px solid #111;
+      outline-offset: 3px;
+    }
+
+    .alc-promo-visual {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .alc-promo-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .16);
+    }
+
+    .alc-promo-logo {
+      position: absolute;
+      left: -28px;
+      bottom: -26px;
+      width: 132px;
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .18));
+    }
+
+    @media(max-width:960px) {
+      .alc-promo-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+      }
+
+      .alc-promo-text {
+        text-align: center;
+      }
+
+      .alc-promo-text > p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .alc-promo-list {
+        width: fit-content;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+      }
+
+      .alc-promo-ctas {
+        justify-content: center;
+      }
+
+      .alc-promo-visual {
+        max-width: 340px;
+      }
+    }
+
+    @media(max-width:600px) {
+      .alc-promo {
+        padding: 60px 0 70px;
+      }
+
+      .alc-promo h2 {
+        font-size: 32px;
+      }
+
+      .alc-promo-text > p {
+        font-size: 17px;
+      }
+
+      .alc-promo .btn-red {
+        width: 100%;
+      }
+
+      .alc-promo-logo {
+        width: 104px;
+        left: -10px;
+        bottom: -22px;
+      }
+    }
+
     /* ============ FREE FOOD COST CALCULATOR ============ */
     .fcc-promo {
       background: radial-gradient(ellipse at 15% 0%, rgba(227, 33, 41, .32), transparent 55%), #111;
@@ -1695,6 +1886,8 @@
       <nav class="nav-menu" id="navMenu">
         <div class="nav-item">Restaurants &amp; QSRs<span class="caret"></span>
           <div class="dropdown">
+            <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Staff Training App</div>
+            <a href="a-la-class.html"><b>&Agrave; La Class <small style="display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#e31e24;border-radius:4px;padding:2px 5px;line-height:1.2;">NEW</small></b><span>2-minute daily lessons, on your staff's phones</span></a>
             <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Service Team</div>
             <a href="super.html"><b>SUPER</b><span>Waiters, stewards, captains, hostess</span></a>
             <a href="support.html"><b>SUPPORT</b><span>Same roles &mdash; pre-opening restaurant</span></a>
@@ -1710,6 +1903,8 @@
         </div>
         <div class="nav-item">Hotels<span class="caret"></span>
           <div class="dropdown">
+            <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Staff Training App</div>
+            <a href="a-la-class.html"><b>&Agrave; La Class <small style="display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#e31e24;border-radius:4px;padding:2px 5px;line-height:1.2;">NEW</small></b><span>2-minute daily lessons, on your staff's phones</span></a>
             <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Rooms &amp; Front Desk</div>
             <a href="fort.html"><b>FORT</b><span>Receptionists, FO executives, GRE, bell boys</span></a>
             <a href="hotcar.html"><b>HOTCAR</b><span>Housekeeping attendants &amp; supervisors</span></a>
@@ -1728,6 +1923,9 @@
         </div>
         <div class="nav-item">Offices &amp; Retail<span class="caret"></span>
           <div class="dropdown">
+            <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Staff Training App</div>
+            <a href="a-la-class.html"><b>&Agrave; La Class <small style="display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#e31e24;border-radius:4px;padding:2px 5px;line-height:1.2;">NEW</small></b><span>2-minute daily lessons, on your staff's phones</span></a>
+            <div style="border-top:1px solid #eee;margin:8px 0 6px;"></div>
             <a href="post.html"><b>POST</b><span>Corporate pantry staff &amp; attendants</span></a>
             <a href="top.html"><b>TOP</b><span>Peons, office boys, support staff</span></a>
             <a href="training-by-role.html" style="color:#e31e24;font-weight:700;text-align:left;border-top:1px solid #eee;margin-top:6px;padding-top:10px;">Find training by role &rarr;</a>
@@ -1736,6 +1934,9 @@
         </div>
         <div class="nav-item">More<span class="caret"></span>
           <div class="dropdown">
+            <div class="dd-head" style="font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#9b9b9b;padding:9px 12px 3px;">Staff Training App</div>
+            <a href="a-la-class.html"><b>&Agrave; La Class <small style="display:inline-block;vertical-align:2px;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#e31e24;border-radius:4px;padding:2px 5px;line-height:1.2;">NEW</small></b><span>2-minute daily lessons, on your staff's phones</span></a>
+            <div style="border-top:1px solid #eee;margin:8px 0 6px;"></div>
             <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a857d;padding:4px 0 6px;">Free Tools</div>
             <a href="food-cost-calculator.html"><b>Food Cost Calculator</b><span>Free tool &mdash; work out your food cost %</span></a>
             <div style="border-top:1px solid #eee;margin:8px 0 6px;"></div>
@@ -2174,6 +2375,37 @@
     </div>
   </section>
 
+  <!-- ============ A LA CLASS ============
+       Links to the on-site page first, which explains the app and then
+       hands off to alaclass.app; the text link is for people who already know it. -->
+  <section class="alc-promo" id="a-la-class" aria-labelledby="alc-promo-heading">
+    <div class="wrap alc-promo-row">
+      <div class="alc-promo-text">
+        <span class="alc-promo-tag">New from HTI &middot; Staff app</span>
+        <h2 id="alc-promo-heading">&Agrave; La Class</h2>
+        <p>Training doesn't stop when our trainer leaves. Your team learns the menu, your restaurant's culture and what to say to guests in 2-minute lessons on their own phones.</p>
+        <ul class="alc-promo-list">
+          <li>2 minutes a day, during the shift or on the way to work</li>
+          <li>Your own menu, FAQs and the right words for real guest situations</li>
+          <li>Works on any phone, no download needed</li>
+        </ul>
+        <div class="alc-promo-ctas">
+          <a href="a-la-class.html" class="btn-red">See how it works <span aria-hidden="true">&nbsp;&rarr;</span></a>
+          <a href="https://alaclass.app" target="_blank" rel="noopener" class="alc-promo-link">Open alaclass.app</a>
+        </div>
+      </div>
+      <div class="alc-promo-visual">
+        <img loading="lazy" decoding="async" class="alc-promo-photo" width="720" height="900"
+          src="images/alaclass/learning-on-shift-720.webp"
+          srcset="images/alaclass/learning-on-shift-420.webp 420w, images/alaclass/learning-on-shift-720.webp 720w"
+          sizes="(max-width: 960px) 340px, 420px"
+          alt="A server smiling at a lesson on her phone during her shift" />
+        <img loading="lazy" decoding="async" class="alc-promo-logo" width="340" height="452"
+          src="images/alaclass/a-la-class-logo-340.webp" alt="&Agrave; La Class logo" />
+      </div>
+    </div>
+  </section>
+
   <!-- ============ FREE FOOD COST CALCULATOR ============ -->
   <section class="fcc-promo" aria-labelledby="fcc-promo-heading">
     <div class="wrap fcc-promo-row">
@@ -2259,6 +2491,7 @@
           <a href="posh-training.html">POSH Training</a>
           <a href="fssai-training.html">FSSAI Training</a>
           <a href="dox.html">Develop SOPs &amp; How-To Videos</a>
+          <a href="a-la-class.html">&Agrave; La Class</a>
           <a href="blog.html">Blogs</a>
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="food-cost-calculator.html">Food Cost Calculator</a>
