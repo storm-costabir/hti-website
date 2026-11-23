@@ -696,14 +696,15 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAF8CAMAAAAO67kN
 let POP400 = "", POP700 = "";
 // true on an ordinary website; false inside the Claude artifact viewer
 const STANDALONE = true;
-// Singinawa F&B Audit. From the sheet "Singinawa F&B Audit": the Aerocity audit (2610) with Reservations,
-// Entrance, Hostess and Manager's Hold On Operations removed. Keep every check, result and comment exactly as the sheet has it.
+// Singinawa F&B Audit. Generated from Google Sheet "2611 Revised F&B Audit Sheet Singinawa", tab "Audit Report".
+// Keep every check, result and comment exactly as the sheet has it.
 const REPORT = {
   "slug": "singinawa-fnb",
   "venue": "Singinawa",
   "location": "",
   "tag": "F&B Audit",
-  "meta": "Singinawa F&B Audit",
+  "sheet": "Revised F&B audit sheet",
+  "ref": "2611",
   "short": {
     "Ambience - Exteriors": "Exteriors",
     "Ambience - Interiors": "Interiors"
@@ -714,84 +715,83 @@ const REPORT = {
 const AREAS = [
  ["Staff Coordination",[
   ["Team synergy was good during peak hours.","Y",""],
-  ["Communication between service and kitchen staff was clear and smooth.","Y","Did see an order mix up, but overall appeared smooth."],
-  ["Ability to manage multiple tables without confusion.","Y","Seniors did with ease, whereas the juniors lacked this skill."]]],
+  ["Communication between service and kitchen staff was clear and smooth.","Y",""],
+  ["Ability to manage multiple tables without confusion.","Y",""]]],
  ["Staff Attitude",[
-  ["Politeness and courtesy in interactions.","Y","Only the seniors did, but the juniors always appeared to be in a hurry."],
-  ["Positive body language (smile, eye contact).","N","Smile absent among all staff."],
+  ["Politeness and courtesy in interactions.","Y",""],
+  ["Positive body language (smile, eye contact).","Y",""],
   ["No bad odour and professionally groomed.","Y",""],
-  ["Respectful tone with guests and peers.","Y","Only seniors did this, juniors were casual."],
+  ["Respectful tone with guests and peers.","Y",""],
   ["Cooperation and mutual support during busy times.","Y",""],
-  ["Respectful communication among colleagues.","N","Juniors were casual."],
-  ["No visible conflicts or arguments in guest areas.","N",""]]],
+  ["Respectful communication among colleagues.","Y",""],
+  ["No visible conflicts or arguments in guest areas.","Y",""]]],
  ["Ambience - Exteriors",[
-  ["Was the signage clean and well lit?","Y","However, the place appeared dark, less illuminated, especially the stairs to the first floor."],
   ["Entrance door and glass panels were clean?","Y",""],
   ["Outside area was clean and well laid out?","Y",""]]],
  ["Ambience - Interiors",[
-  ["Floor was free of stains and litter?","N","A bit unclean, tissues were lying on the passage floor. The staircase didn’t appear thoroughly cleaned, especially the corners."],
-  ["Walls and windows were free of spots and stains?","Y","Illumination was less, hence in some areas it was difficult to ascertain spots and stains."],
-  ["Restaurant - well-lit and no burnt out bulbs observed.","Y","Ist floor illumination was a bit less."],
-  ["Were the side stations neatly organized and free of debris?","N","Didn’t see any side stations within the restaurant as they were taking the cutlery, crockery and glassware inside the bar."],
+  ["Floor was free of stains and litter?","Y",""],
+  ["Walls and windows were free of spots and stains?","Y",""],
+  ["Restaurant - well-lit and no burnt out bulbs observed.","Y",""],
+  ["Were the side stations neatly organized and free of debris?","Y",""],
   ["Were the tables and chairs free of crumbs and stains?","Y",""],
   ["Were the tables and chairs sturdy and free of wear?","Y",""],
-  ["Was the chinaware free of spots and stains?","Y","Staff didn’t know how to place the plate monogram facing."],
+  ["Was the chinaware free of spots and stains?","Y",""],
   ["Was the glassware clean and free of dents?","Y",""],
   ["Was the flatware free of spots and scratches?","Y",""],
-  ["Were the condiment containers free of debris and spots?","NA","No condiments were placed."],
-  ["Was the room temperature comfortable?","N","At times, appeared a bit warm, but the staff were chilled about this and didn’t know what to say when asked if the temperature could be lowered."],
-  ["Was the restaurant free of noise/ odour from the kitchen area?","N","Restaurant was a bit noisy, both inside and outside. Kitchen is located away, so no odour."],
+  ["Were the condiment containers free of debris and spots?","Y",""],
+  ["Was the room temperature comfortable?","Y",""],
+  ["Was the restaurant free of noise/ odour from the kitchen area?","Y",""],
   ["Were the tables and chairs in the restaurant properly laid out?","Y",""],
-  ["Was correct cutlery used for the right purpose?","N","Cutlery was missing from the cutlery stand, specific service gear was sought from time-to-time."],
-  ["Was the music audible and did not impede conversations?","Y","Music did impede general conversations."]]],
+  ["Was correct cutlery used for the right purpose?","Y",""],
+  ["Was the music audible and did not impede conversations?","Y",""]]],
  ["Guest Interaction",[
-  ["Prompt acknowledgment of guest arrival.","N","Appeared casual."],
-  ["Warm welcome and seating assistance.","N","Absent."],
-  ["Used guest names when possible.","N","Didn’t even ask/ No one asked."],
-  ["Clear explanation of menu items when asked.","N","Superficial."],
+  ["Prompt acknowledgment of guest arrival.","Y",""],
+  ["Warm welcome and seating assistance.","Y",""],
+  ["Used guest names when possible.","N",""],
+  ["Clear explanation of menu items when asked.","Y",""],
   ["Speed and accuracy in order taking.","Y",""],
-  ["Checked and handled special requests (vegetarian, allergens etc).","N","Didn’t ask."],
-  ["Timely resolution of complaints or concerns.","Y","Handled by the manager, juniors were clueless."],
-  ["Attentive yet non-intrusive service.","N","Didn’t bother after the food and beverage were served."],
-  ["Smooth billing and farewell with gratitude.","Y","Appeared so, but still could term them casual."],
-  ["Did the staff thank/ acknowledge you while leaving the restaurant?","Y","Body language wasn’t encouraging."]]],
+  ["Checked and handled special requests (vegetarian, allergens etc).","Y",""],
+  ["Timely resolution of complaints or concerns.","Y",""],
+  ["Attentive yet non-intrusive service.","Y",""],
+  ["Smooth billing and farewell with gratitude.","Y",""],
+  ["Did the staff thank/ acknowledge you while leaving the restaurant?","Y",""]]],
  ["Server",[
-  ["Was the staff the first one to speak and introduce himself as the server for the afternoon/ evening?","N","Never happened."],
-  ["Was the server well groomed?","Y","Crumpled clothes, not ironed well. Shoes not clean."],
-  ["Did the staff approach and present the food and beverage menus within 2 minutes following seating?","N","Online menu through the site."],
-  ["Did the staff check with you regarding the choice of water (mineral, regular, chilled or room temperature)?","N","Just placed on the table."],
-  ["Did the staff inquire within 5 minutes of seating to take the order?","N","Was called to take the order."],
+  ["Was the staff the first one to speak and introduce himself as the server for the afternoon/ evening?","N","Did not introiduce themselves. They were advised tp do so."],
+  ["Was the server well groomed?","Y",""],
+  ["Did the staff approach and present the food and beverage menus within 2 minutes following seating?","NA",""],
+  ["Did the staff check with you regarding the choice of water (mineral, regular, chilled or room temperature)?","N",""],
+  ["Did the staff inquire within 5 minutes of seating to take the order?","NA",""],
   ["Did the staff offer to take the beverage order?","Y",""],
-  ["Did the staff inform you about the unavailable items on the menu and about the \"Specials of the Day\"?","N",""],
-  ["Was any specific dish or drink suggested or marketed by the staff?","Y","Suggested."],
-  ["Was the staff knowledgeable about the food and beverages menus?","Y",""],
-  ["Did the staff maintain proper eye contact?","Y","Only seniors maintained eye contact, juniors were avoiding."],
-  ["If you ordered a dish without the staff's recommendation, did the staff give his/ her acknowledgement to the same?","N",""],
-  ["Did the staff ask relevant questions pertaining to the items ordered (i.e cooking instructions, accompaniments etc)?","N",""],
+  ["Did the staff inform you about the unavailable items on the menu and about the \"Specials of the Day\"?","NA",""],
+  ["Was any specific dish or drink suggested or marketed by the staff?","NA",""],
+  ["Was the staff knowledgeable about the food and beverages menus?","NA",""],
+  ["Did the staff maintain proper eye contact?","Y",""],
+  ["If you ordered a dish without the staff's recommendation, did the staff give his/ her acknowledgement to the same?","NA",""],
+  ["Did the staff ask relevant questions pertaining to the items ordered (i.e cooking instructions, accompaniments etc)?","NA",""],
   ["Did the staff repeat the order?","N",""],
-  ["Did the staff inform about the serving time of the order?","Y","I enquired, only then he answered."]]],
+  ["Did the staff inform about the serving time of the order?","Y",""]]],
  ["Service",[
   ["Were water options given - RO/ Mineral/ normal - immediately after seating?","N",""],
-  ["Was the menu presented within 60 seconds after seating?","N","Only online option."],
-  ["Were the drinks served within 3-5 minutes after placing the order of the respective beverages?","N",""],
-  ["Was the food served within 15 - 20 minutes after placing the order?","N","25-30 minutes."],
-  ["Did the server inform if the order would take more than 15 minutes due to grilling or large order or any OOO/ NA/ other reason? (Only if food is ordered from the grill section or it’s a big order e.g. 4 or 5 signature bowls.)","Y",""],
-  ["Was water refilled proactively whenever required?","N","Hardly bothered."],
-  ["Did the server announce the dish name while placing it?","N",""],
-  ["If the guest did not like the dish, was it replaced or did the server recommend an alternative?","Y","Dal was replaced and the roti was reheated, which became very hard."],
-  ["Did the server clear soiled plates before serving the main course?","N","Was asked to do so."],
-  ["Did the server ask or recommend any dessert?","N","Didn’t recommend, but asked for dessert course."],
-  ["Was the table cleaned before presenting the bill?","N",""],
-  ["Was the bill presented within 120 seconds after it was asked for with the TAB for feedback and mouth fresheners?","Y","Only the bill was presented in an open pad, without any fresheners etc."],
-  ["In case of delay in presenting the bill, were you informed? (Valid reason to be given e.g server is down/ OOO/ NA/ POS not working.)","NA","No delay."],
-  ["Did the server take any feedback during the meal?","N",""]]],
+  ["Was the menu presented within 60 seconds after seating?","NA",""],
+  ["Were the drinks served within 3-5 minutes after placing the order of the respective beverages?","NA",""],
+  ["Was the food served within 15 - 20 minutes after placing the order?","Y",""],
+  ["Did the server inform if the order would take more than 15 minutes due to grilling or large order or any OOO/ NA/ other reason? (Only if food is ordered from the grill section or it’s a big order e.g. 4 or 5 signature bowls.)","NA",""],
+  ["Was water refilled proactively whenever required?","Y",""],
+  ["Did the server announce the dish name while placing it?","Y",""],
+  ["If the guest did not like the dish, was it replaced or did the server recommend an alternative?","NA",""],
+  ["Did the server clear soiled plates before serving the main course?","Y",""],
+  ["Did the server ask or recommend any dessert?","Y",""],
+  ["Was the table cleaned before presenting the bill?","NA",""],
+  ["Was the bill presented within 120 seconds after it was asked for with the TAB for feedback and mouth fresheners?","NA",""],
+  ["In case of delay in presenting the bill, were you informed? (Valid reason to be given e.g server is down/ OOO/ NA/ POS not working.)","NA",""],
+  ["Did the server take any feedback during the meal?","Y",""]]],
  ["Food",[
   ["Were the food and beverage served at the right temperatures?","Y",""],
-  ["Was the salt quotient right?","N","Dal was bland."],
+  ["Was the salt quotient right?","Y",""],
   ["Was the food fresh and of good flavour as shown in the menu?","Y",""],
-  ["Was the composition of the dish balanced, and the degree of cooking and texture appropriate?","Y","Dal wasn’t boiled well."],
+  ["Was the composition of the dish balanced, and the degree of cooking and texture appropriate?","Y",""],
   ["Was the quality of food and beverage appropriate?","Y",""],
-  ["Was it value for money?","N",""]]],
+  ["Was it value for money?","Y",""]]],
  ["Washroom",[
   ["The washroom was clean, dry and free from any bad odour.","Y",""],
   ["WC and seat were clean, un-chipped, without leaks and in working condition.","Y",""],
@@ -800,16 +800,16 @@ const AREAS = [
   ["No cleaning equipment was visibly placed in the washroom.","Y",""],
   ["Paper Napkins/ Hand Dryer was available.","Y",""],
   ["Toilet Paper and Holder were in good condition.","Y",""],
-  ["Dustbin was lined properly with no overflowing garbage.","N","Bin was full."],
-  ["Exhaust Fan (if installed) was clean and in working condition.","NA","Didn’t notice."],
+  ["Dustbin was lined properly with no overflowing garbage.","NA",""],
+  ["Exhaust Fan (if installed) was clean and in working condition.","Y",""],
   ["Mirrors in washroom were clean/ un-chipped with no marks or stains.","Y",""]]]
 ];
 
-// The sheet's "Mention Overall Food Experience" row: the note in Description, the verdict in the Yes/No/NA column.
-const FOOD = {"quote":"The chicken tikka was not well done, the tandoori chicken wasn’t fully done, there was a masala coating on the chicken pieces which made them spicy, the dal wasn’t cooked well. Will rate it as 6/10.","result":"Average taste and presentation","note":"Can be improved."};
+// The sheet's "Mention Overall Food Experience" row (row 86): the note in Description. Its result cell is empty, so the sheet's overall score leaves it out.
+const FOOD = {"quote":"Over food quality is  excellent.","result":"","note":"","counts":false};
 
 // Written for this page from the results above.
-const SUMMARY = "2 of 9 areas met every check. Most missed checks were in Service (10) and Server (8).";
+const SUMMARY = "6 of 9 areas met every check. Missed checks were in Server (3), Guest Interaction (1) and Service (1).";
 
 // ---------- derived values (shared by the page and the PDF) ----------
 // Each audit file (audits/*.js) defines REPORT, AREAS, FOOD and SUMMARY; everything here is worked out from them.

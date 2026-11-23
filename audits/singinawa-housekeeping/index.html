@@ -696,14 +696,15 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAF8CAMAAAAO67kN
 let POP400 = "", POP700 = "";
 // true on an ordinary website; false inside the Claude artifact viewer
 const STANDALONE = true;
-// Singinawa housekeeping audit. Generated from Google Sheet "2611 HK Audit Sheet 1.2".
-// Keep every check, result and comment exactly as the sheet has it. Results: Completed, Not Completed, NA; blank = not answered.
+// Singinawa Housekeeping Audit. Generated from Google Sheet "2611 HK Audit Sheet 1.2".
+// Keep every check, result and comment exactly as the sheet has it.
 const REPORT = {
   "slug": "singinawa-housekeeping",
   "venue": "Singinawa",
   "location": "",
   "tag": "Housekeeping Audit",
-  "meta": "HK audit sheet 1.2 · Ref. 2611",
+  "sheet": "HK audit sheet 1.2",
+  "ref": "2611",
   "labels": {
     "Y": "Completed",
     "N": "Not Completed"
@@ -719,69 +720,69 @@ const REPORT = {
 const AREAS = [
  ["Room",[
   ["Knocked & announced \"Housekeeping\"","Y",""],
-  ["Used master key to open door","N",""]]],
+  ["Used master key to open door","Y",""]]],
  ["Room Survey, Maintenance Check",[
-  ["Switched on & off  all lights to confirm they work","NA",""],
-  ["Checked - Telephone, AC","U",""],
-  ["Remotes placed on the writing table","U",""],
-  ["Opened window & rolled up the blinds","U",""],
-  ["Cleaned trash from room","U",""],
-  ["Cleaned water glass & hot kettle","U",""],
-  ["Discarded debris from bathroom in trash bin","U",""],
-  ["Emptied & cleaned bins with R2","U",""],
-  ["Put in a bin liner - in trash bin","U",""]]],
+  ["Switched on & off  all lights to confirm they work","N",""],
+  ["Checked - Telephone, AC","N",""],
+  ["Remotes placed on the writing table","Y",""],
+  ["Opened window & rolled up the blinds","NA",""],
+  ["Cleaned trash from room","Y",""],
+  ["Cleaned water glass & hot kettle","Y",""],
+  ["Discarded debris from bathroom in trash bin","Y",""],
+  ["Emptied & cleaned bins with R2","Y",""],
+  ["Put in a bin liner - in trash bin","NA",""]]],
  ["Bed Making Procedure",[
-  ["Picked all required bed linen from trolley","U",""],
-  ["All soiled linen placed on the floor in one corner","U",""],
-  ["Pillows & duvet placed on the chair","U",""],
-  ["Pulled mattress about 8 inches from headboard","U",""],
-  ["Mattress - current month - towards head-side","U",""],
-  ["Spread bed sheet on the bed & tucked in the headside","U",""],
-  ["Mitered one top corner - same side that he/ she is on","U",""],
-  ["Tucked in bed sheet on one side","U",""],
-  ["Slid mattress to the top","U",""],
-  ["Placed duvet neatly on the bed","U",""],
-  ["Made duvet head fold 18'' from the top","U",""],
-  ["Tucked in the duvet & bed sheet on one side","U",""],
-  ["Tucked in the duvet & bed sheet at the bottom of the bed","U",""],
-  ["Settled duvet neatly - did not miter it","U",""],
-  ["Put pillow covers on correctly","U",""],
-  ["Placed pillows properly as per procedure","U",""],
-  ["Placed cushions and runner on the bed","U",""]]],
+  ["Picked all required bed linen from trolley","Y",""],
+  ["All soiled linen placed on the floor in one corner","Y",""],
+  ["Pillows & duvet placed on the chair","Y",""],
+  ["Pulled mattress about 8 inches from headboard","Y",""],
+  ["Mattress - current month - towards head-side","Y",""],
+  ["Spread bed sheet on the bed & tucked in the headside","Y",""],
+  ["Mitered one top corner - same side that he/ she is on","Y",""],
+  ["Tucked in bed sheet on one side","Y",""],
+  ["Slid mattress to the top","Y",""],
+  ["Placed duvet neatly on the bed","Y",""],
+  ["Made duvet head fold 18'' from the top","Y",""],
+  ["Tucked in the duvet & bed sheet on one side","Y",""],
+  ["Tucked in the duvet & bed sheet at the bottom of the bed","Y",""],
+  ["Settled duvet neatly - did not miter it","Y",""],
+  ["Put pillow covers on correctly","Y",""],
+  ["Placed pillows properly as per procedure","Y",""],
+  ["Placed cushions and runner on the bed","Y",""]]],
  ["Room Dusting",[
-  ["Checked above AC and behind picture frames for insects/ reptiles","U",""],
-  ["Picked damp duster, dry duster, R2 & R3 from trolley","U",""],
-  ["Started dusting from one corner of the room and completed at the other end","U",""]]],
+  ["Checked above AC and behind picture frames for insects/ reptiles","N",""],
+  ["Picked damp duster, dry duster, R2 & R3 from trolley","Y",""],
+  ["Started dusting from one corner of the room and completed at the other end","Y",""]]],
  ["Bathroom Cleaning",[
-  ["Placed washroom caddy outside bathroom","U",""],
-  ["Flushed WC once","U",""],
-  ["Pushed WC water level down, Spread R6 under the WC rim","U",""],
-  ["Cleaned the bath tiles with R2 & blue check duster","U",""],
-  ["Cleaned toilet fittings with R2 on blue check duster","U",""],
-  ["Sprayed R3 on the mirror and wiped it clean","U",""],
-  ["Scrubbed the WC","U",""],
-  ["Wiped WC rim, toilet seat & WC bowl outside","U",""],
-  ["Wiped water with floor wiper","U",""],
-  ["Replenished bathroom amenities","U",""],
-  ["Mopped floor properly","U",""],
-  ["Placed bathroom linen","U",""],
-  ["Wet mopping done","U",""],
-  ["Closed bathroom door","U",""]]],
+  ["Placed washroom caddy outside bathroom","Y",""],
+  ["Flushed WC once","Y",""],
+  ["Pushed WC water level down, Spread R6 under the WC rim","Y",""],
+  ["Cleaned the bath tiles with R2 & blue check duster","Y",""],
+  ["Cleaned toilet fittings with R2 on blue check duster","Y",""],
+  ["Sprayed R3 on the mirror and wiped it clean","Y",""],
+  ["Scrubbed the WC","Y",""],
+  ["Wiped WC rim, toilet seat & WC bowl outside","Y",""],
+  ["Wiped water with floor wiper","Y",""],
+  ["Replenished bathroom amenities","Y",""],
+  ["Mopped floor properly","Y",""],
+  ["Placed bathroom linen","Y",""],
+  ["Wet mopping done","Y",""],
+  ["Closed bathroom door","Y",""]]],
  ["Mopping & Final Cleaning",[
-  ["Replaced dustbin","U",""],
-  ["Closed window","U",""],
-  ["Dry mopped  - door - around room along edges - behind the door","U",""],
-  ["Dry mopped the center portion (remainder) of the room","U",""],
-  ["Wet mopped  from door - around room edges - behind the door","U",""],
-  ["Wet mopped the center portion (remainder) of the room","U",""],
-  ["Shut the door","U",""]]]
+  ["Replaced dustbin","Y",""],
+  ["Closed window","NA",""],
+  ["Dry mopped  - door - around room along edges - behind the door","Y",""],
+  ["Dry mopped the center portion (remainder) of the room","Y",""],
+  ["Wet mopped  from door - around room edges - behind the door","Y",""],
+  ["Wet mopped the center portion (remainder) of the room","Y",""],
+  ["Shut the door","Y",""]]]
 ];
 
 // This sheet has no overall food experience row.
 const FOOD = {"counts":false};
 
 // Written for this page from the results above.
-const SUMMARY = "3 of 52 checks have a result so far: 1 Completed, 1 Not Completed and 1 NA. The other 49 are not filled in on the sheet yet.";
+const SUMMARY = "4 of 6 areas met every check. Missed checks were in Room Survey, Maintenance Check (2) and Room Dusting (1).";
 
 // ---------- derived values (shared by the page and the PDF) ----------
 // Each audit file (audits/*.js) defines REPORT, AREAS, FOOD and SUMMARY; everything here is worked out from them.
