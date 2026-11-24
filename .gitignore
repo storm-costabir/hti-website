@@ -13,3 +13,8 @@ blog-partners.json
 body.json
 layouts.json
 patch-61.json
+
+# Google Cloud Text-to-Speech API key (tools/build-article-audio.js) — never commit
+.tts-key
+.tts-token
+.voice-samples/

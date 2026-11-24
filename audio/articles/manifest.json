@@ -1,0 +1,191 @@
+{
+  "agnibh-mudi": {
+    "hash": "ac823e973e6360243482ea39a5100ad08b43567851ba71166fad70e33f7fc362",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3233,
+    "bytes": 730464,
+    "made": "2026-11-24"
+  },
+  "customer-service-heart": {
+    "hash": "a73d9d9478b6cdbaa351b2fd42bb1520fcb4c96df38e00ca52e05fb53610dc64",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3096,
+    "bytes": 710592,
+    "made": "2026-11-24"
+  },
+  "customer-service-hospitality": {
+    "hash": "8004160ad36005f5710bfe7dcd72ec806c40df2b1e4a1eb11cfe17f3c3c10386",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4390,
+    "bytes": 1003776,
+    "made": "2026-11-24"
+  },
+  "employee-training-improve-guest-reviews-ratings": {
+    "hash": "bc37b2876a19dd21460f4d983f5d878a5c8eed700adea6c0876092690b5d0bfd",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 6108,
+    "bytes": 1391424,
+    "made": "2026-11-24"
+  },
+  "fb-jargon": {
+    "hash": "ce3db0a9bf616c4aff21e7c82a9e0820a7435301e2db1db8a311e90bd97448cf",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 5339,
+    "bytes": 1318560,
+    "made": "2026-11-24"
+  },
+  "food-cost-kaise-nikale": {
+    "hash": "fcb3635a858f8339f02e9b0cd6c77c4e23b7721938247c4e6d8ccb950abc6b76",
+    "voice": "hi-IN-Chirp3-HD-Kore",
+    "chars": 1799,
+    "bytes": 491808,
+    "made": "2026-11-24"
+  },
+  "food-production-jargon": {
+    "hash": "da11885df90a2c046219969a2420fdc636e755f3adb943e03e40d64da51a57ea",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 5768,
+    "bytes": 1378560,
+    "made": "2026-11-24"
+  },
+  "fostac": {
+    "hash": "87d1e21804b4355a9ea0f3d6b292c9c8bb8029e6b54a6b6ca86dfb48a92df083",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3073,
+    "bytes": 760416,
+    "made": "2026-11-24"
+  },
+  "front-office-jargon": {
+    "hash": "3a63254e3282c680c9de99df859cdb8a45893eedaf2a274db29405be4acc28d2",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 6924,
+    "bytes": 1568160,
+    "made": "2026-11-24"
+  },
+  "front-office-skills": {
+    "hash": "e7ffc53319d5d0202157ffe1c21b8ab85e850a99498d87049a5c241639f9a9d8",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3341,
+    "bytes": 791712,
+    "made": "2026-11-24"
+  },
+  "fssai-raids-food-safety-supervisor-training": {
+    "hash": "08fcac637ae300b9fa3355ad8649c46afed9db45f609efc06ad135c868aba619",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4391,
+    "bytes": 1090080,
+    "made": "2026-11-24"
+  },
+  "hospitality-guests-feel": {
+    "hash": "405280cfb6322e51327568a1b57b1568319a92b55bb72d982d12911048673042",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 2744,
+    "bytes": 695136,
+    "made": "2026-11-24"
+  },
+  "hospitality-hindi": {
+    "hash": "08017744c7fc3b5eee77814d47b8717f0ad98d48eb5df36a5f9250435f58dfae",
+    "voice": "hi-IN-Chirp3-HD-Kore",
+    "chars": 2904,
+    "bytes": 729216,
+    "made": "2026-11-24"
+  },
+  "hospitality-training-programs": {
+    "hash": "d174e229c37e5e22908b669ff005edbc9febb4882b82fa741bfcaf10853506c1",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4728,
+    "bytes": 1173024,
+    "made": "2026-11-24"
+  },
+  "housekeeping-jargon": {
+    "hash": "7aa0ebe797b1aefe7b1212cf483b3e74e17fb6de9d28e6602996862ea4b44eaa",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 6141,
+    "bytes": 1420608,
+    "made": "2026-11-24"
+  },
+  "housekeeping-training": {
+    "hash": "0fc9de40760c51bb87752befc44ee50f52dd22e7118bbc140ad5d793097a6845",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3604,
+    "bytes": 820032,
+    "made": "2026-11-24"
+  },
+  "how-to-calculate-food-cost-percentage": {
+    "hash": "dba1fab39dc59afa5ba33eeac728ecbb5fd562cbf52a61dcdf3d68bca2d6488c",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 1658,
+    "bytes": 453696,
+    "made": "2026-11-24"
+  },
+  "pankaj-gupta": {
+    "hash": "6e68fd8aa1d57cb8cf3ad113e481e847b3cbf88c64a5488d7b0fdf510db083c2",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4057,
+    "bytes": 922080,
+    "made": "2026-11-24"
+  },
+  "restaurant-food-cost-control-butchery-yield": {
+    "hash": "b898d7ffc369925d83b375398e6c378771a47c3ef43a8e2e0a5020b7789900f7",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4904,
+    "bytes": 1181568,
+    "made": "2026-11-24"
+  },
+  "restaurant-food-cost-loss-leader": {
+    "hash": "138db2898b7232fcba4aae2196c7566ea045497bfa7ef89d2a08468326095d9d",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 2110,
+    "bytes": 558912,
+    "made": "2026-11-24"
+  },
+  "restaurant-menu-engineering-cricket-team": {
+    "hash": "56f1e62890512842cc09dae5dd712b945bceb471285024a7f94fe33daa4ef5fa",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3418,
+    "bytes": 877536,
+    "made": "2026-11-24"
+  },
+  "sanjay-vazirani": {
+    "hash": "215aa11a7737c74d370e9d70acdd06712d4e68e7667d8dcc808cc32fd9030f9e",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 7199,
+    "bytes": 1710720,
+    "made": "2026-11-24"
+  },
+  "skills-hospitality": {
+    "hash": "a718dcd7d44eb7fd87ac9a3cb152318a80906eb8eb5595623aad51b92af8e9e4",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 2822,
+    "bytes": 710304,
+    "made": "2026-11-24"
+  },
+  "vishal-gupta": {
+    "hash": "9b7e6aefe8a03ad4057215f6deda7a2ca632c90ef2fdf74688451d904f7024f7",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 5650,
+    "bytes": 1300512,
+    "made": "2026-11-24"
+  },
+  "what-is-hospitality": {
+    "hash": "1eedc26f2bae78afde84242e26752294198bab941c8adfcabbc4eb66f3587ccd",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 3123,
+    "bytes": 672576,
+    "made": "2026-11-24"
+  },
+  "what-is-kpis": {
+    "hash": "d8e5af1725a5266cffec00073b83158e1b9abc6a07325122c6e6e3c83c4df011",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 1732,
+    "bytes": 411072,
+    "made": "2026-11-24"
+  },
+  "yazu": {
+    "hash": "78a33efea3f8525db28c3f58eb44f45dc290e08cc3a98628337bc67cdf0f8b84",
+    "voice": "en-IN-Chirp3-HD-Kore",
+    "chars": 4235,
+    "bytes": 945408,
+    "made": "2026-11-24"
+  }
+}
