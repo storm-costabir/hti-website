@@ -451,22 +451,31 @@
       right: 18px;
       bottom: calc(var(--tabh) + var(--safe) + 18px);
       z-index: 44;
-      width: 56px; height: 56px;
-      border: 0;
-      border-radius: 50%;
+      height: 60px; min-width: 60px;
+      padding: 0 18px;
+      border: 3px solid #fff;
+      border-radius: 999px;
       background: var(--red);
       color: #fff;
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(227,30,36,.4);
+      box-shadow: 0 8px 24px rgba(227,30,36,.45), 0 2px 6px rgba(0,0,0,.18);
       display: none;
-      place-items: center;
-      transition: transform .12s ease;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .12s ease, box-shadow .15s ease;
     }
-    .fab.on { display: grid; }
-    .fab:active { transform: scale(.9); }
+    /* drawn, not typed: the font's "+" sat high and thin at 30px */
+    .fab svg { width: 26px; height: 26px; flex: 0 0 auto; stroke: currentColor; stroke-width: 3; stroke-linecap: round; fill: none; }
+    .fab-label { display: none; white-space: nowrap; }
+    .fab.on { display: inline-flex; }
+    .fab:hover { box-shadow: 0 10px 28px rgba(227,30,36,.55), 0 2px 6px rgba(0,0,0,.2); }
+    .fab:active { transform: scale(.94); }
+    .fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    @media (max-width: 899px) { .fab { width: 60px; padding: 0; } }
 
     /* ---- desktop rail ---- */
     @media (min-width: 900px) {
@@ -487,7 +496,8 @@
       .topbar { left: var(--rail); }
       main.views { padding: 56px 0 40px var(--rail); }
       .bars { left: var(--rail); }
-      .fab { bottom: 28px; right: 28px; }
+      .fab { bottom: 28px; right: 28px; padding: 0 24px 0 18px; }
+      .fab-label { display: inline; }
       .view { padding: 26px 28px 20px; }
     }
 
@@ -674,6 +684,8 @@
     }
     .empty h3 { font-size: 17px; margin-bottom: 8px; }
     .empty p { color: var(--muted); font-size: 13.5px; line-height: 1.6; margin-bottom: 18px; font-weight: 500; }
+    .empty p.empty-login { margin: 18px 0 0; }
+    .empty p.empty-login .linkbtn { font-size: 13.5px; }
 
     /* ================= sheets ================= */
     .scrim {
@@ -885,6 +897,11 @@
     .row input:focus, .row select:focus {
       outline: 0; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227,30,36,.13);
     }
+    .row .saved-hint {
+      display: block; margin-top: 5px;
+      font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--good);
+    }
+    .row .saved-hint[hidden] { display: none; }
     .row .duo { display: grid; grid-template-columns: 1fr 92px; gap: 8px; }
     .row .duo .rupee input { width: 100%; }
     .row .rowcost {
@@ -907,10 +924,12 @@
     @media (min-width: 700px) {
       .row {
         grid-template-columns: 1.3fr 1.2fr 1.2fr 88px;
-        align-items: end;
+        /* start, not end: the saved-price hint under the name grows that
+           column, and the inputs must stay on one line regardless */
+        align-items: start;
         padding-right: 52px;
       }
-      .row .rowcost { text-align: right; padding-bottom: 12px; }
+      .row .rowcost { text-align: right; padding-top: 30px; }
     }
 
     .runtot {
@@ -1117,8 +1136,8 @@
       <div id="paneOtp">
         <div id="otpStep2" hidden>
           <div class="fld">
-            <label for="auCode">Your 6-digit code</label>
-            <input type="text" id="auCode" class="otpcode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="6" placeholder="000000" />
+            <label for="auCode">The code from the email</label>
+            <input type="text" id="auCode" class="otpcode" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" maxlength="8" placeholder="000000" />
             <p class="hint">Sent to <b id="otpWho">your inbox</b>. It works for one hour. If the email shows a button instead of a code, tapping that button logs you in too.</p>
           </div>
         </div>
@@ -1255,6 +1274,7 @@
           <h2>What goes into it?</h2>
           <p class="lead">Enter the rate you buy at, then how much you use in the whole batch. We do the maths.</p>
           <div id="rows"></div>
+          <datalist id="pantryList"></datalist>
           <p class="err" id="errRows"></p>
           <div style="margin-top:12px">
             <button class="btn ghost" id="addRow" type="button">+ Add ingredient</button>
@@ -1389,7 +1409,7 @@
       </div>
     </div>
 
-    <button class="fab on" id="fab" type="button" aria-label="Cost a new dish">+</button>
+    <button class="fab on" id="fab" type="button" aria-label="Cost a new dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="fab-label">New dish</span></button>
 
     <nav class="tabbar" id="tabbar">
       <button data-view="dishes" type="button" class="on">
@@ -1501,7 +1521,8 @@
         r.className = 'row';
         r.innerHTML =
           '<div class="f-name"><span class="sub">Ingredient</span>' +
-            '<input class="i-name" type="text" placeholder="e.g. Chicken"></div>' +
+            '<input class="i-name" type="text" placeholder="e.g. Chicken" list="pantryList" autocomplete="off">' +
+            '<span class="saved-hint" hidden></span></div>' +
           '<div><span class="sub">Rate you buy at</span><div class="duo">' +
             '<div class="rupee"><span>₹</span><input class="i-rate" type="number" min="0" step="any" placeholder="0"></div>' +
             unitSelect('i-runit', d.rUnit) + '</div></div>' +
@@ -1516,6 +1537,48 @@
         r.querySelector('.i-qty').value = d.qty;
         r.querySelector('.i-runit').value = d.rUnit;
         r.querySelector('.i-qunit').value = d.qUnit;
+
+        /* Type or pick an ingredient you have saved before and its last price
+           drops in. Only into an empty rate box: a price the person typed is
+           never overwritten. Editing the rate afterwards is normal, and the
+           hint then says it differs, so the saved one is still in view. */
+        var nameIn = r.querySelector('.i-name'), rateIn = r.querySelector('.i-rate'),
+            hint = r.querySelector('.saved-hint'), filledFrom = null;
+        function paintHint() {
+          var p = pantry[(nameIn.value || '').trim().toLowerCase()];
+          if (!p) { hint.hidden = true; return; }
+          var same = parseFloat(rateIn.value) === p.rate && r.querySelector('.i-runit').value === p.rUnit;
+          hint.textContent = same
+            ? 'Your saved price' + (p.from ? ' (from ' + p.from + ')' : '') + ' · change it if it has moved'
+            : 'Saved price: ₹' + pctText(p.rate) + ' / ' + p.rUnit + (p.from ? ' (from ' + p.from + ')' : '');
+          hint.hidden = false;
+        }
+        function fillFromPantry() {
+          var p = pantry[(nameIn.value || '').trim().toLowerCase()];
+          if (p && (rateIn.value === '' || filledFrom)) {
+            if (filledFrom === p) { paintHint(); return; }
+            rateIn.value = p.rate;
+            r.querySelector('.i-runit').value = p.rUnit;
+            if (p.qUnit && r.querySelector('.i-qty').value === '') {
+              /* match the usage unit family to the rate (kg with g, litre with ml) */
+              var qu = r.querySelector('.i-qunit');
+              if (UNITS[qu.value][0] !== UNITS[p.rUnit][0]) qu.value = p.qUnit;
+            }
+            filledFrom = p;
+            calc();
+          } else if (!p && filledFrom) {
+            /* they changed the name away from a saved item: take back only what we put in */
+            if (parseFloat(rateIn.value) === filledFrom.rate) rateIn.value = '';
+            filledFrom = null;
+            calc();
+          }
+          paintHint();
+        }
+        nameIn.addEventListener('input', fillFromPantry);
+        nameIn.addEventListener('change', fillFromPantry);
+        rateIn.addEventListener('input', function () { filledFrom = null; paintHint(); });
+        r.querySelector('.i-runit').addEventListener('change', function () { filledFrom = null; paintHint(); });
+        if (d.name) paintHint();
 
         r.querySelector('.del').addEventListener('click', function () {
           r.remove();
@@ -1835,6 +1898,58 @@
       }
       function clearGuest() { try { localStorage.removeItem(GUEST_KEY); } catch (e) {} }
 
+      /* GUEST_KEY doubles as the "not in the account yet" drawer. A dish goes
+         in when it was costed logged out, or when a save to the account failed,
+         and it only ever leaves once the account has actually accepted it. It
+         used to be emptied or ignored on failure, which is how a dish that
+         looked saved could vanish on the next load. */
+      function setPending(list) {
+        try {
+          if (list.length) localStorage.setItem(GUEST_KEY, JSON.stringify(list));
+          else localStorage.removeItem(GUEST_KEY);
+        } catch (e) {}
+      }
+      function samePendingDish(a, b) {
+        return (a.dish || '').trim().toLowerCase() === (b.dish || '').trim().toLowerCase();
+      }
+      function addPending(rec) {
+        var list = guestDishes().filter(function (x) { return !samePendingDish(x, rec); });
+        list.unshift(rec);
+        setPending(list);
+      }
+      function removePending(rec) {
+        setPending(guestDishes().filter(function (x) { return !samePendingDish(x, rec); }));
+      }
+
+      /* Every ingredient this person has ever saved, newest price first, so a
+         new dish can offer "Chicken, ₹240/kg" instead of making them type it
+         again. Built from the saved dishes themselves, so it follows the
+         account to any device and needs no extra table. */
+      var pantry = {};
+      function buildPantry() {
+        pantry = {};
+        dishes.forEach(function (d) {               /* dishes is newest first */
+          (d.rows || []).forEach(function (r) {
+            var nm = (r && r.name || '').trim();
+            var rate = parseFloat(r && r.rate);
+            if (!nm || !isFinite(rate) || rate <= 0) return;
+            var k = nm.toLowerCase();
+            if (pantry[k]) return;                    /* keep the newest */
+            pantry[k] = { name: nm, rate: rate, rUnit: UNITS[r.rUnit] ? r.rUnit : 'kg',
+                          qUnit: UNITS[r.qUnit] ? r.qUnit : null, from: d.dish || '' };
+          });
+        });
+        var dl = el('pantryList');
+        if (!dl) return;
+        dl.innerHTML = '';
+        Object.keys(pantry).sort().forEach(function (k) {
+          var p = pantry[k], o = document.createElement('option');
+          o.value = p.name;
+          o.label = '₹' + pctText(p.rate) + ' / ' + p.rUnit;
+          dl.appendChild(o);
+        });
+      }
+
       /* ================= toasts ================= */
       function toast(msg, kind) {
         var t = document.createElement('div');
@@ -2009,6 +2124,7 @@
 
       function paintDishes() {
         var box = el('dishList');
+        buildPantry();
         if (!loaded) { box.innerHTML = skeletons(4); return; }
 
         if (!dishes.length) {
@@ -2022,6 +2138,19 @@
           b0.className = 'btn'; b0.type = 'button'; b0.textContent = 'Cost your first dish';
           b0.addEventListener('click', function () { startNew(); setView('add'); });
           e0.appendChild(b0);
+          /* Logged out, an empty list looks exactly like "my dishes are gone".
+             Say where saved dishes are, right here, not only in the top bar. */
+          if (!user) {
+            var p0 = document.createElement('p');
+            p0.className = 'empty-login';
+            p0.innerHTML = 'Saved dishes before? They are in your account. ';
+            var l0 = document.createElement('button');
+            l0.type = 'button'; l0.className = 'linkbtn';
+            l0.textContent = 'Log in to see them';
+            l0.addEventListener('click', function () { openGate('Log in to see your dishes'); });
+            p0.appendChild(l0);
+            e0.appendChild(p0);
+          }
           box.appendChild(e0);
           return;
         }
@@ -2161,7 +2290,12 @@
         var snapshot = dishes.slice();
         dishes = dishes.filter(function (x) { return x !== d; });
         paintDishes();
-        cacheDishes(dishes);
+        if (user) {
+          if (d.local) removePending(d);
+          cacheDishes(dishes.filter(function (x) { return !x.local; }));
+        } else {
+          cacheDishes(dishes);
+        }
         toast('Deleted “' + (d.dish || 'dish') + '”.');
         if (d.local || !d.id) return;
         cloudDelete(d.id).catch(function (e) {
@@ -2311,7 +2445,7 @@
         }
 
         var snapshot = dishes.slice();
-        var wasEditing = editingId, oldName = editingName;
+        var wasEditing = editingId, oldName = editingName, wasLid = editingLid;
 
         /* optimistic: show it straight away, reconcile with the server after */
         var localRec = { id: wasEditing, dish: rec.dish, n: rec.n, price: rec.price,
@@ -2323,7 +2457,6 @@
         }
         if (at >= 0) dishes.splice(at, 1);
         dishes.unshift(localRec);
-        cacheDishes(dishes);
 
         el('btnSave').disabled = true;
         setView('dishes');
@@ -2333,21 +2466,35 @@
           /* renamed while editing: the upsert made a new row, drop the old one */
           if (wasEditing && oldName && oldName !== rec.dish) return cloudDelete(wasEditing);
         }).then(function () {
+          removePending(rec);
+          /* a not-yet-saved dish that was renamed while editing */
+          if (wasLid) setPending(guestDishes().filter(function (x) { return x.lid !== wasLid; }));
           return cloudList();
         }).then(function (list) {
-          dishes = list;
-          cacheDishes(dishes);
+          dishes = withPending(list);
+          cacheDishes(list);
           loaded = true;
           paintDishes();
           el('btnSave').disabled = false;
           toast('Saved “' + rec.dish + '” to your account.', 'good');
-          editingId = null; editingName = null;
+          editingId = null; editingName = null; editingLid = null;
         }).catch(function (e) {
-          dishes = snapshot;
-          cacheDishes(dishes);
+          /* The old behaviour put the list back as it was, so the dish someone
+             had just watched appear was silently taken away again. Now it stays,
+             marked Not saved, and goes up on the next load or reconnect. */
+          if (wasLid) setPending(guestDishes().filter(function (x) { return x.lid !== wasLid; }));
+          var keep = { local: true, lid: wasLid || ('l' + Date.now().toString(36)),
+                       dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate,
+                       oh: rec.oh, rows: rec.rows };
+          addPending(keep);
+          dishes = withPending(snapshot.filter(function (x) { return !x.local; }));
           paintDishes();
           el('btnSave').disabled = false;
-          toast('Could not save: ' + friendly(e && e.message), 'bad');
+          editingId = null; editingName = null; editingLid = null;
+          if (window.console) console.warn('fcc save failed:', e);
+          toast(navigator.onLine
+            ? 'Could not reach your account just now. “' + rec.dish + '” is kept on this device and will save automatically.'
+            : 'You are offline. “' + rec.dish + '” is kept on this device and will save when you are back online.', 'bad');
         });
       });
 
@@ -2590,6 +2737,7 @@
         el('btnOtpSend').hidden = false;
         el('btnOtpVerify').hidden = true;
         el('auCode').value = '';
+        el('auCode')._lastLen = 0;
         el('auEmail').disabled = false;
         el('auErr').textContent = '';
         el('auErr').style.color = '';
@@ -2647,9 +2795,14 @@
       });
 
       el('auCode').addEventListener('input', function () {
-        var v = (this.value || '').replace(/[^0-9]/g, '').slice(0, 6);
+        /* Up to 8 digits: the code length is a Supabase dashboard setting and
+           it has been 8 before. Cutting it to 6 made an 8-digit code impossible
+           to enter. Auto-submit only when the paste/autofill lands whole. */
+        var v = (this.value || '').replace(/[^0-9]/g, '').slice(0, 8);
         if (v !== this.value) this.value = v;
-        if (v.length === 6 && !el('btnOtpVerify').disabled) el('btnOtpVerify').click();
+        var jump = v.length - (this._lastLen || 0) > 1;
+        this._lastLen = v.length;
+        if (jump && (v.length === 6 || v.length === 8) && !el('btnOtpVerify').disabled) el('btnOtpVerify').click();
       });
       el('auCode').addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); el('btnOtpVerify').click(); }
@@ -2660,18 +2813,29 @@
         var code = (el('auCode').value || '').replace(/[^0-9]/g, '');
         err.textContent = ''; err.style.color = '';
         if (!sb) { err.textContent = 'Accounts are unavailable right now.'; return; }
-        if (code.length !== 6) { err.textContent = 'Type the 6-digit code from the email.'; return; }
+        if (code.length < 6) { err.textContent = 'Type the code from the email (all of its digits).'; return; }
 
         btn.disabled = true;
         var was = btn.textContent;
         btn.textContent = 'Checking…';
         function done() { btn.disabled = false; btn.textContent = was; }
 
-        sb.auth.verifyOtp({ email: otpEmail, token: code, type: 'email' }).then(function (r) {
+        /* A first-time email gets the "confirm signup" code, which some Supabase
+           versions only accept as type 'signup'. Try 'email' first, and if the
+           code is refused, try it once as a signup before saying it is wrong. */
+        function attempt(type) {
+          return sb.auth.verifyOtp({ email: otpEmail, token: code, type: type });
+        }
+        attempt('email').then(function (r) {
+          if (r.error && /token|otp|invalid|expired/i.test(r.error.message || '')) {
+            return attempt('signup').then(function (r2) { return r2.error ? r : r2; });
+          }
+          return r;
+        }).then(function (r) {
           done();
           if (r.error) { err.textContent = friendly(r.error.message); return; }
           closeGate();
-          enterApp(r.data.user);
+          enterApp(r.data.user || (r.data.session && r.data.session.user));
         }, function (e) { done(); err.textContent = friendly(e && e.message); });
       });
 
@@ -2751,24 +2915,47 @@
 
       /* Anything costed while logged out is real work. On the way in it is
          pushed to the account one at a time, then the local drawer is emptied. */
+      /* Each dish is pushed on its own and leaves the drawer only once the
+         account has it. Before, one failure abandoned the whole batch AND the
+         drawer was then never shown while logged in, so those dishes looked
+         lost. Only one sync runs at a time: login fires enterApp twice. */
+      var syncing = null;
       function syncGuest() {
+        if (syncing) return syncing;
         var pending = guestDishes();
-        if (!pending.length) return Promise.resolve();
-        var chain = Promise.resolve();
+        if (!pending.length || !user || !sb) return Promise.resolve();
+        var saved = 0, lastErr = null, chain = Promise.resolve();
         pending.forEach(function (d) {
           chain = chain.then(function () {
             return cloudSave({ dish: d.dish, n: d.n, price: d.price, plate: d.plate,
-                               oh: d.oh, rows: d.rows });
+                               oh: d.oh, rows: d.rows })
+              .then(function () { removePending(d); saved++; },
+                    function (e) { lastErr = e; });
           });
         });
-        return chain.then(function () {
-          clearGuest();
-          toast(pending.length === 1
+        syncing = chain.then(function () {
+          syncing = null;
+          if (saved) toast(saved === 1
             ? 'Your dish is now saved to your account.'
-            : 'Your ' + pending.length + ' dishes are now saved to your account.', 'good');
-        }, function (e) {
-          toast('Could not save the dishes from this device: ' + friendly(e && e.message), 'bad');
+            : 'Your ' + saved + ' dishes are now saved to your account.', 'good');
+          if (lastErr && navigator.onLine) {
+            if (window.console) console.warn('fcc sync failed:', lastErr);
+            toast('Some dishes are still only on this device. They will keep trying to save.', 'bad');
+          }
         });
+        return syncing;
+      }
+
+      /* the account's list, with anything still waiting to go up laid over it */
+      function withPending(list) {
+        var pending = guestDishes().map(function (d) {
+          var c = {}; for (var k in d) c[k] = d[k]; c.local = true; return c;
+        });
+        if (!pending.length) return list;
+        var rest = list.filter(function (x) {
+          return !pending.some(function (p) { return samePendingDish(p, x); });
+        });
+        return pending.concat(rest);
       }
 
       function enterApp(u) {
@@ -2776,7 +2963,6 @@
            the same person. Landing twice would push the browser-only dishes up
            twice and toast twice; the second call is only ever a reload. */
         if (user && u && user.id === u.id) { refresh(); return; }
-        var pending = guestDishes();
         user = u;
         try { localStorage.setItem('hti_fcc_app_mode', '1'); } catch (e) {}
         el('splash').style.display = 'none';
@@ -2787,8 +2973,7 @@
         paintOnline();
 
         /* show whatever we had last time straight away, then go and refresh */
-        var cached = cachedDishes();
-        if (pending.length) cached = pending.concat(cached);
+        var cached = withPending(cachedDishes().filter(function (x) { return !x.local; }));
         if (cached.length) { dishes = cached; loaded = true; }
         else { loaded = false; }
         paintDishes();
@@ -2800,7 +2985,7 @@
         startNew();
         setView(location.hash.replace('#', '') || 'dishes', true);
 
-        syncGuest().then(refresh, refresh);
+        refresh();
       }
 
       /* No account: the app opens anyway, on whatever this browser has costed. */
@@ -2827,10 +3012,11 @@
 
       function refresh() {
         if (!user || !sb) return;
-        cloudList().then(function (list) {
-          dishes = list;
+        /* push anything waiting first, so the list read back already has it */
+        syncGuest().then(cloudList).then(function (list) {
+          dishes = withPending(list);
           loaded = true;
-          cacheDishes(dishes);
+          cacheDishes(list);
           paintDishes();
           if (view === 'insights') paintInsights();
         }, function (e) {
