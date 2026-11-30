@@ -1058,6 +1058,11 @@
     .ing-uses { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-top: 4px; line-height: 1.5; }
     .ing-uses .linkbtn { font-size: 12.5px; }
     .ing-prev { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+    .ing-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ing-head .btn { flex: none; }
+    .named.ing { cursor: pointer; }
+    .named.ing:hover .n { color: var(--red); }
+    .ig-duo { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
 
     .subhead {
       font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
@@ -1374,9 +1379,12 @@
 
       <!-- ---------- VIEW: INGREDIENTS ---------- -->
       <section class="view" id="view-ingredients">
-        <div class="vhead">
-          <h2>Ingredients</h2>
-          <p>Every ingredient in your saved dishes, with the latest price you paid.</p>
+        <div class="vhead ing-head">
+          <div>
+            <h2>Ingredients</h2>
+            <p>Your ingredients and what you pay for them. Change a price here and every dish that uses it is re-costed.</p>
+          </div>
+          <button class="btn sm" id="ingAdd" type="button">+ Add ingredient</button>
         </div>
         <div class="search" style="margin-bottom:12px">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
@@ -1428,11 +1436,11 @@
     <button class="fab on" id="fab" type="button" aria-label="Cost a new dish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="fab-label">New dish</span></button>
 
     <nav class="tabbar" id="tabbar">
-      <button data-view="dishes" type="button" class="on">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12" /></svg>Dishes
-      </button>
       <button data-view="add" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add
+      </button>
+      <button data-view="dishes" type="button" class="on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 18a8 8 0 0 1 16 0M12 10V7.5M10 7h4" /></svg>Dishes
       </button>
       <button data-view="ingredients" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.4 10.2a1 1 0 0 1-1 .8H7.4a1 1 0 0 1-1-.8L5 9z" /><path d="M9 9l3-5 3 5" /></svg>Ingredients
@@ -1479,6 +1487,32 @@
         <button class="btn ghost" id="dsCancel" type="button">Keep it</button>
         <button class="btn" id="dsReally" type="button">Yes, delete</button>
       </div>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheetIng" role="dialog" aria-labelledby="igTitle">
+    <div class="grab"></div>
+    <h3 id="igTitle">Add ingredient</h3>
+    <div class="sub" id="igSub"></div>
+    <div style="margin-top:16px">
+      <div class="fld">
+        <label for="igName">Ingredient</label>
+        <input type="text" id="igName" placeholder="e.g. Paneer" autocomplete="off" />
+      </div>
+      <div class="fld">
+        <label for="igRate">Rate you buy at</label>
+        <div class="ig-duo">
+          <div class="rupee"><span>₹</span><input type="number" id="igRate" min="0" step="any" placeholder="0" /></div>
+          <select id="igUnit"><option>kg</option><option>g</option><option>litre</option><option>ml</option><option>piece</option><option>dozen</option></select>
+        </div>
+        <p class="err" id="igErr"></p>
+      </div>
+    </div>
+    <div class="sheetacts">
+      <button class="btn ghost" id="igCancel" type="button">Cancel</button>
+      <button class="btn ghost" id="igDup" type="button">Duplicate</button>
+      <button class="btn danger" id="igDel" type="button">Delete</button>
+      <button class="btn" id="igSave" type="button">Save</button>
     </div>
   </div>
 
@@ -1872,11 +1906,24 @@
         return { rows: rows, oh: oh };
       }
 
+      /* The ingredient list (name, rate, unit) has no table of its own: it is
+         kept as ONE reserved row in fcc_dishes, under a dish name nobody types,
+         so it rides the same RLS and the same upsert. Every reader of the
+         table filters it out here. If a real fcc_ingredients table is ever
+         made, read this row once, copy it across, then drop it. */
+      var LIB_DISH = '__hti_ingredient_list__';
+
       function cloudList() {
         return sb.from('fcc_dishes').select('*').order('updated_at', { ascending: false })
           .then(function (r) {
             if (r.error) throw r.error;
-            return (r.data || []).map(function (d) {
+            var libRow = null;
+            var data = (r.data || []).filter(function (d) {
+              if (d.dish === LIB_DISH) { libRow = d; return false; }
+              return true;
+            });
+            takeCloudLib(libRow ? (libRow.ingredients || []) : null);
+            return data.map(function (d) {
               var u = unpackRows(d.ingredients);
               return { id: d.id, dish: d.dish, n: d.portions, price: d.menu_price,
                        plate: d.plate_cost, rows: u.rows, oh: u.oh };
@@ -1892,6 +1939,76 @@
           updated_at: new Date().toISOString()
         }, { onConflict: 'user_id,dish' })
           .then(function (r) { if (r.error) throw r.error; return true; });
+      }
+
+      function cloudSaveLib(list) {
+        return sb.from('fcc_dishes').upsert({
+          user_id: user.id, dish: LIB_DISH, portions: 1,
+          menu_price: null, plate_cost: 0,
+          ingredients: list,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id,dish' })
+          .then(function (r) { if (r.error) throw r.error; return true; });
+      }
+
+      /* ---- the ingredient list ----
+         lib: [{ name, rate, rUnit }]. Logged out it lives in LIB_GUEST; logged
+         in it is mirrored in LIB_CACHE, and LIB_DIRTY marks a change the
+         account has not accepted yet, so the next load pushes it instead of
+         letting the older cloud copy overwrite it. */
+      var LIB_GUEST = 'hti_fcc_lib_guest_v1', LIB_CACHE = 'hti_fcc_lib_v1', LIB_DIRTY = 'hti_fcc_lib_dirty';
+      var lib = [];
+      function lsGet(k, dflt) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; } }
+      function lsSet(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+      function cleanLib(list) {
+        var seen = {}, out = [];
+        (list || []).forEach(function (i) {
+          var nm = (i && i.name || '').trim(), rate = parseFloat(i && i.rate);
+          if (!nm || !isFinite(rate) || rate < 0) return;
+          var k = nm.toLowerCase();
+          if (seen[k]) return;
+          seen[k] = 1;
+          out.push({ name: nm, rate: rate, rUnit: UNITS[i.rUnit] ? i.rUnit : 'kg' });
+        });
+        return out;
+      }
+      function loadLocalLib() {
+        lib = cleanLib(lsGet(user ? LIB_CACHE : LIB_GUEST, []));
+      }
+      function libFind(name) {
+        var k = (name || '').trim().toLowerCase();
+        for (var i = 0; i < lib.length; i++) if (lib[i].name.toLowerCase() === k) return i;
+        return -1;
+      }
+      var libSaving = null;
+      function saveLib() {
+        lib = cleanLib(lib);
+        if (!user || !sb) { lsSet(LIB_GUEST, lib); return Promise.resolve(); }
+        lsSet(LIB_CACHE, lib);
+        lsSet(LIB_DIRTY, 1);
+        var snap = lib.slice();
+        libSaving = cloudSaveLib(snap).then(function () {
+          if (JSON.stringify(snap) === JSON.stringify(lib)) lsSet(LIB_DIRTY, null);
+        }, function (e) {
+          if (window.console) console.warn('fcc ingredient save failed:', e);
+          toast('Your ingredient list is kept on this device and will save when you are back online.', 'bad');
+        });
+        return libSaving;
+      }
+      /* the account's copy arrives with the dish list */
+      function takeCloudLib(stored) {
+        if (!user) return;
+        var dirty = lsGet(LIB_DIRTY, null);
+        var base = dirty || stored === null ? cleanLib(lsGet(LIB_CACHE, [])) : cleanLib(stored);
+        /* anything added while logged out joins the account; the account's price wins a clash */
+        var guest = cleanLib(lsGet(LIB_GUEST, [])), added = 0;
+        guest.forEach(function (g) {
+          if (!base.some(function (b) { return b.name.toLowerCase() === g.name.toLowerCase(); })) { base.push(g); added++; }
+        });
+        lsSet(LIB_GUEST, null);
+        lib = base;
+        lsSet(LIB_CACHE, lib);
+        if (dirty || added) saveLib();
       }
 
       function cloudDelete(id) {
@@ -1947,6 +2064,11 @@
       var pantry = {};
       function buildPantry() {
         pantry = {};
+        /* the ingredient list sets the price; dishes only fill in the rest */
+        lib.forEach(function (i) {
+          pantry[i.name.toLowerCase()] = { name: i.name, rate: i.rate, rUnit: i.rUnit,
+            qUnit: usageUnit(i.rUnit), from: '', uses: [], prev: null, inLib: true };
+        });
         dishes.forEach(function (d) {               /* dishes is newest first */
           (d.rows || []).forEach(function (r) {
             var nm = (r && r.name || '').trim();
@@ -1975,6 +2097,94 @@
           o.label = '₹' + pctText(p.rate) + ' / ' + p.rUnit;
           dl.appendChild(o);
         });
+      }
+
+      /* the natural unit to measure usage in, for a given buying unit */
+      function usageUnit(ru) {
+        return { kg: 'g', g: 'g', litre: 'ml', ml: 'ml', piece: 'piece', dozen: 'piece' }[ru] || 'g';
+      }
+
+      /* plate cost of a stored dish, the same maths as rowCost() in the wizard */
+      function plateOfRows(rows, n) {
+        var batch = 0;
+        (rows || []).forEach(function (r) {
+          var ru = UNITS[r.rUnit], qu = UNITS[r.qUnit];
+          var rate = parseFloat(r.rate), qty = parseFloat(r.qty);
+          if (!ru || !qu || !isFinite(rate) || !isFinite(qty) || rate < 0 || qty <= 0) return;
+          if (ru[0] !== qu[0]) return;
+          batch += (rate / ru[1]) * (qty * qu[1]);
+        });
+        return batch / (n > 0 ? n : 1);
+      }
+
+      /* Carry one ingredient's price (and name, if renamed) into every dish
+         that uses it, except `skip`. A row is only changed when the new buying
+         unit can still be compared with how much the dish uses (kg with g,
+         litre with ml); otherwise it is left alone and counted, so the person
+         is told rather than handed a dish that says "Units do not match".
+         Returns { changed: [dishes], skipped: n }. */
+      function repriceDishes(oldName, item, skip) {
+        var k = (oldName || '').trim().toLowerCase(), changed = [], skipped = 0;
+        dishes.forEach(function (d) {
+          if (d === skip) return;
+          var touched = false;
+          (d.rows || []).forEach(function (r) {
+            if ((r.name || '').trim().toLowerCase() !== k) return;
+            var qu = UNITS[r.qUnit];
+            if (qu && UNITS[item.rUnit][0] !== qu[0]) { skipped++; return; }
+            if (r.name !== item.name || parseFloat(r.rate) !== item.rate || r.rUnit !== item.rUnit) {
+              r.name = item.name; r.rate = item.rate; r.rUnit = item.rUnit;
+              touched = true;
+            }
+          });
+          if (touched) { d.plate = plateOfRows(d.rows, d.n); changed.push(d); }
+        });
+        return { changed: changed, skipped: skipped };
+      }
+
+      /* save dishes that were re-costed behind the person's back */
+      function persistRepriced(list) {
+        if (!list.length) return Promise.resolve();
+        if (!user || !sb) { cacheDishes(dishes); return Promise.resolve(); }
+        var chain = Promise.resolve(), failed = 0;
+        list.forEach(function (d) {
+          var rec = { dish: d.dish, n: d.n, price: d.price, plate: d.plate, oh: d.oh, rows: d.rows };
+          chain = chain.then(function () {
+            if (d.local) { addPending(d); return; }
+            return cloudSave(rec).catch(function () { failed++; addPending({ local: true,
+              lid: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+              dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate, oh: rec.oh, rows: rec.rows }); });
+          });
+        });
+        return chain.then(function () {
+          cacheDishes(dishes.filter(function (x) { return !x.local; }));
+          if (failed) toast(failed + (failed === 1 ? ' dish' : ' dishes') + ' could not be updated just now. Kept on this device; they will save automatically.', 'bad');
+        });
+      }
+
+      /* A dish was saved: its prices become the ingredient list's prices, and
+         those flow on to every other dish using the same ingredient. */
+      function learnFromDish(rec, savedDish) {
+        var moved = [], all = [], skipped = 0;
+        (rec.rows || []).forEach(function (r) {
+          var nm = (r.name || '').trim(), rate = parseFloat(r.rate);
+          if (!nm || !isFinite(rate) || rate <= 0 || !UNITS[r.rUnit]) return;
+          var item = { name: nm, rate: rate, rUnit: r.rUnit };
+          var at = libFind(nm);
+          if (at < 0) { lib.push(item); return; }
+          if (lib[at].rate === rate && lib[at].rUnit === r.rUnit) return;
+          lib[at] = { name: lib[at].name, rate: rate, rUnit: r.rUnit };
+          moved.push(lib[at].name);
+          var res = repriceDishes(nm, { name: lib[at].name, rate: rate, rUnit: r.rUnit }, savedDish);
+          skipped += res.skipped;
+          res.changed.forEach(function (d) { if (all.indexOf(d) < 0) all.push(d); });
+        });
+        saveLib();
+        if (all.length) {
+          toast('New price for ' + moved.join(', ') + ' carried into ' + all.length +
+                (all.length === 1 ? ' other dish.' : ' other dishes.'), 'good');
+        }
+        return persistRepriced(all);
       }
 
       /* ================= toasts ================= */
@@ -2357,6 +2567,7 @@
       function validate(step) {
         if (step === 1) {
           if (!dishName()) { el('errDish').textContent = 'Please give the dish a name.'; el('dishName').focus(); return false; }
+          if (dishName() === LIB_DISH) { el('errDish').textContent = 'Please choose another name.'; el('dishName').focus(); return false; }
           el('errDish').textContent = '';
         }
         if (step === 2) {
@@ -2463,6 +2674,7 @@
           if (gat >= 0) dishes.splice(gat, 1);
           dishes.unshift(lrec);
           loaded = true;
+          learnFromDish(rec, lrec);
           cacheDishes(dishes);
           editingId = null; editingName = null; editingLid = null;
           setView('dishes');
@@ -2485,6 +2697,9 @@
         }
         if (at >= 0) dishes.splice(at, 1);
         dishes.unshift(localRec);
+        /* started now so the list shows new prices at once; waited on below
+           so the list read back from the account already has them */
+        var learning = learnFromDish(rec, localRec);
 
         el('btnSave').disabled = true;
         setView('dishes');
@@ -2493,6 +2708,8 @@
         cloudSave(rec).then(function () {
           /* renamed while editing: the upsert made a new row, drop the old one */
           if (wasEditing && oldName && oldName !== rec.dish) return cloudDelete(wasEditing);
+        }).then(function () {
+          return learning;
         }).then(function () {
           removePending(rec);
           /* a not-yet-saved dish that was renamed while editing */
@@ -2527,9 +2744,10 @@
       });
 
       /* ================= ingredients =================
-         The pantry (built from saved dishes) laid out as a list: latest price,
-         the price before it if it moved, and the dishes that use it. Tapping a
-         dish opens it, so a price change can be carried through. */
+         The pantry (ingredient list + anything only found in dishes) laid out
+         as a list: current price, an older price still sitting in a dish, and
+         the dishes that use it. Tap a row to edit, duplicate or delete it;
+         tap a dish name to open that dish. */
       function paintIngredients() {
         buildPantry();
         var box = el('ingList');
@@ -2538,10 +2756,11 @@
         if (!keys.length) {
           var e0 = document.createElement('div');
           e0.className = 'empty';
-          e0.innerHTML = '<h3>No ingredients yet</h3><p>Save a dish and every ingredient in it, with the price you paid, will be listed here.</p>';
+          e0.innerHTML = '<h3>No ingredients yet</h3><p>Add what you buy and what you pay for it, and new dishes fill the price in for you. ' +
+            'Ingredients in dishes you save show up here too.</p>';
           var b0 = document.createElement('button');
-          b0.className = 'btn'; b0.type = 'button'; b0.textContent = 'Cost a dish';
-          b0.addEventListener('click', function () { startNew(); setView('add'); });
+          b0.className = 'btn'; b0.type = 'button'; b0.textContent = '+ Add ingredient';
+          b0.addEventListener('click', function () { openIng(null); });
           e0.appendChild(b0);
           box.appendChild(e0);
           return;
@@ -2558,16 +2777,24 @@
           var p = pantry[k];
           var w = document.createElement('div');
           w.className = 'named ing';
+          w.setAttribute('role', 'button');
+          w.tabIndex = 0;
+          w.setAttribute('aria-label', 'Edit ' + p.name);
+          w.addEventListener('click', function () { openIng(p); });
+          w.addEventListener('keydown', function (e) {
+            if (e.target === w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openIng(p); }
+          });
           var a = document.createElement('div');
           var n = document.createElement('div'); n.className = 'n'; n.textContent = p.name;
           var l = document.createElement('div'); l.className = 'ing-uses';
-          l.appendChild(document.createTextNode(p.uses.length === 1 ? 'Used in ' : 'Used in ' + p.uses.length + ' dishes: '));
+          l.appendChild(document.createTextNode(!p.uses.length ? 'Not in any dish yet'
+            : p.uses.length === 1 ? 'Used in ' : 'Used in ' + p.uses.length + ' dishes: '));
           p.uses.forEach(function (d, i) {
             if (i) l.appendChild(document.createTextNode(', '));
             var lb = document.createElement('button');
             lb.type = 'button'; lb.className = 'linkbtn';
             lb.textContent = d.dish || 'Untitled dish';
-            lb.addEventListener('click', function () { openDish(d); });
+            lb.addEventListener('click', function (e) { e.stopPropagation(); openDish(d); });
             l.appendChild(lb);
           });
           a.appendChild(n); a.appendChild(l);
@@ -2575,7 +2802,7 @@
           v.textContent = '₹' + pctText(p.rate) + ' / ' + p.rUnit;
           if (p.prev) {
             var pv = document.createElement('div'); pv.className = 'ing-prev';
-            pv.textContent = 'was ₹' + pctText(p.prev.rate) + ' / ' + p.prev.rUnit;
+            pv.textContent = (p.inLib ? 'a dish still has ₹' : 'was ₹') + pctText(p.prev.rate) + ' / ' + p.prev.rUnit;
             v.appendChild(pv);
           }
           w.appendChild(a); w.appendChild(v);
@@ -2584,6 +2811,75 @@
         box.appendChild(card);
       }
       el('ingQ').addEventListener('input', paintIngredients);
+
+      /* ---- add / edit / duplicate / delete one ingredient ---- */
+      var ingEditing = null;   /* the pantry entry being edited, or null for a new one */
+
+      function openIng(p, asCopy) {
+        ingEditing = asCopy ? null : p;
+        el('igTitle').textContent = ingEditing ? 'Edit ingredient' : (asCopy ? 'Duplicate ingredient' : 'Add ingredient');
+        el('igSub').textContent = ingEditing && ingEditing.uses.length
+          ? 'Used in ' + ingEditing.uses.length + (ingEditing.uses.length === 1 ? ' dish' : ' dishes') + '. A new price re-costs ' +
+            (ingEditing.uses.length === 1 ? 'it' : 'all of them') + '.'
+          : '';
+        el('igName').value = p ? (asCopy ? p.name + ' (copy)' : p.name) : '';
+        el('igRate').value = p ? p.rate : '';
+        el('igUnit').value = p ? p.rUnit : 'kg';
+        el('igErr').textContent = '';
+        el('igDup').hidden = !ingEditing;
+        /* deleting something dishes still use would only bring it straight back */
+        el('igDel').hidden = !ingEditing || !ingEditing.inLib || ingEditing.uses.length > 0;
+        showSheet('sheetIng');
+        setTimeout(function () { el(p && !asCopy ? 'igRate' : 'igName').focus(); }, 60);
+      }
+
+      el('ingAdd').addEventListener('click', function () { openIng(null); });
+      el('igCancel').addEventListener('click', dismissSheet);
+      el('igDup').addEventListener('click', function () {
+        var p = ingEditing;
+        hideSheet(true);
+        if (history.state && history.state.sheet) history.replaceState({ h: location.hash }, '', location.hash);
+        openIng({ name: el('igName').value.trim() || p.name, rate: parseFloat(el('igRate').value) || p.rate,
+                  rUnit: el('igUnit').value, uses: [] }, true);
+      });
+      el('igDel').addEventListener('click', function () {
+        var p = ingEditing, at = p ? libFind(p.name) : -1;
+        if (at >= 0) lib.splice(at, 1);
+        saveLib();
+        leaveSheet();
+        paintIngredients();
+        toast('Deleted “' + p.name + '”.');
+      });
+
+      el('igSave').addEventListener('click', function () {
+        var name = el('igName').value.trim(), rate = parseFloat(el('igRate').value), ru = el('igUnit').value;
+        if (!name) { el('igErr').textContent = 'Please give the ingredient a name.'; el('igName').focus(); return; }
+        if (!isFinite(rate) || rate <= 0) { el('igErr').textContent = 'Enter the rate you buy it at.'; el('igRate').focus(); return; }
+        var oldName = ingEditing ? ingEditing.name : null;
+        var clash = libFind(name);
+        var renamedOnto = clash >= 0 && (!oldName || oldName.toLowerCase() !== name.toLowerCase());
+        if (renamedOnto || (!ingEditing && pantry[name.toLowerCase()])) {
+          el('igErr').textContent = '“' + name + '” is already in your list. Edit that one instead.'; el('igName').focus(); return;
+        }
+
+        var item = { name: name, rate: rate, rUnit: ru };
+        var at = oldName ? libFind(oldName) : -1;
+        if (at >= 0) lib[at] = item; else lib.push(item);
+        saveLib();
+
+        var res = oldName ? repriceDishes(oldName, item, null) : { changed: [], skipped: 0 };
+        leaveSheet();
+        paintIngredients();
+        paintDishes();
+        var msg = 'Saved “' + name + '”.';
+        if (res.changed.length) msg += ' ' + res.changed.length + (res.changed.length === 1 ? ' dish' : ' dishes') + ' re-costed.';
+        toast(msg, 'good');
+        if (res.skipped) {
+          toast(res.skipped + (res.skipped === 1 ? ' dish measures' : ' dishes measure') + ' ' + name +
+                ' in a unit that does not go with ' + ru + ', so ' + (res.skipped === 1 ? 'it was' : 'they were') + ' left as they were.', 'bad');
+        }
+        persistRepriced(res.changed).then(function () { paintDishes(); if (view === 'ingredients') paintIngredients(); });
+      });
 
       /* ================= insights ================= */
       function paintInsights() {
@@ -2750,6 +3046,7 @@
         sb.auth.signOut().then(function () {
           try { localStorage.removeItem('hti_fcc_app_mode'); } catch (e) {}
           try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+          lsSet(LIB_CACHE, null); lsSet(LIB_DIRTY, null);
           user = null; dishes = []; loaded = false;
           if (openSheet) hideSheet(true);
           el('auPass').value = '';
@@ -3060,6 +3357,7 @@
         paintOnline();
 
         /* show whatever we had last time straight away, then go and refresh */
+        loadLocalLib();
         var cached = withPending(cachedDishes().filter(function (x) { return !x.local; }));
         if (cached.length) { dishes = cached; loaded = true; }
         else { loaded = false; }
@@ -3086,6 +3384,7 @@
         paintOnline();
 
         dishes = guestDishes();
+        loadLocalLib();
         loaded = true;
         paintDishes();
 
