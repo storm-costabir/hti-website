@@ -420,7 +420,7 @@
       left: 0; right: 0; bottom: 0;
       z-index: 45;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       height: calc(var(--tabh) + var(--safe));
       padding-bottom: var(--safe);
       background: rgba(255,255,255,.96);
@@ -486,7 +486,7 @@
         padding-bottom: 0;
         padding-top: 64px;
         grid-template-columns: 1fr;
-        grid-template-rows: repeat(4, 76px);
+        grid-template-rows: repeat(5, 76px);
         align-content: start;
         border-top: 0;
         border-right: 1px solid var(--line);
@@ -1055,6 +1055,9 @@
     .named .l { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 700; }
     .named .n { font-size: 14.5px; font-weight: 800; margin-top: 3px; word-break: break-word; }
     .named .v { font-size: 15px; font-weight: 800; white-space: nowrap; text-align: right; }
+    .ing-uses { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-top: 4px; line-height: 1.5; }
+    .ing-uses .linkbtn { font-size: 12.5px; }
+    .ing-prev { font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 3px; }
 
     .subhead {
       font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
@@ -1369,6 +1372,19 @@
         </div>
       </section>
 
+      <!-- ---------- VIEW: INGREDIENTS ---------- -->
+      <section class="view" id="view-ingredients">
+        <div class="vhead">
+          <h2>Ingredients</h2>
+          <p>Every ingredient in your saved dishes, with the latest price you paid.</p>
+        </div>
+        <div class="search" style="margin-bottom:12px">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input type="search" id="ingQ" placeholder="Search ingredients" autocomplete="off" aria-label="Search ingredients" />
+        </div>
+        <div id="ingList"></div>
+      </section>
+
       <!-- ---------- VIEW 3: INSIGHTS ---------- -->
       <section class="view" id="view-insights">
         <div class="vhead">
@@ -1417,6 +1433,9 @@
       </button>
       <button data-view="add" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add
+      </button>
+      <button data-view="ingredients" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.4 10.2a1 1 0 0 1-1 .8H7.4a1 1 0 0 1-1-.8L5 9z" /><path d="M9 9l3-5 3 5" /></svg>Ingredients
       </button>
       <button data-view="insights" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>Insights
@@ -1934,9 +1953,17 @@
             var rate = parseFloat(r && r.rate);
             if (!nm || !isFinite(rate) || rate <= 0) return;
             var k = nm.toLowerCase();
-            if (pantry[k]) return;                    /* keep the newest */
-            pantry[k] = { name: nm, rate: rate, rUnit: UNITS[r.rUnit] ? r.rUnit : 'kg',
-                          qUnit: UNITS[r.qUnit] ? r.qUnit : null, from: d.dish || '' };
+            var ru = UNITS[r.rUnit] ? r.rUnit : 'kg';
+            if (pantry[k]) {                          /* keep the newest price */
+              var p0 = pantry[k];
+              if (p0.uses.indexOf(d) < 0) p0.uses.push(d);
+              /* the most recent older price that differs, so a move is visible */
+              if (!p0.prev && (rate !== p0.rate || ru !== p0.rUnit)) p0.prev = { rate: rate, rUnit: ru };
+              return;
+            }
+            pantry[k] = { name: nm, rate: rate, rUnit: ru,
+                          qUnit: UNITS[r.qUnit] ? r.qUnit : null, from: d.dish || '',
+                          uses: [d], prev: null };
           });
         });
         var dl = el('pantryList');
@@ -2010,7 +2037,7 @@
       el('scrim').addEventListener('click', dismissSheet);
 
       /* ================= routing ================= */
-      var VIEWS = { dishes: 'My dishes', add: 'Cost a dish', insights: 'Insights', account: 'Account' };
+      var VIEWS = { dishes: 'My dishes', add: 'Cost a dish', ingredients: 'Ingredients', insights: 'Insights', account: 'Account' };
       var view = 'dishes';
 
       function setView(name, skipHash) {
@@ -2029,6 +2056,7 @@
         el('fab').classList.toggle('on', name === 'dishes');
         el('wizBar').classList.toggle('on', name === 'add');
         if (name === 'insights') paintInsights();
+        if (name === 'ingredients') paintIngredients();
         if (name === 'account') paintAuthUI();
         window.scrollTo(0, 0);
         /* again after the new view has been laid out, so a taller previous view
@@ -2497,6 +2525,65 @@
             : 'You are offline. “' + rec.dish + '” is kept on this device and will save when you are back online.', 'bad');
         });
       });
+
+      /* ================= ingredients =================
+         The pantry (built from saved dishes) laid out as a list: latest price,
+         the price before it if it moved, and the dishes that use it. Tapping a
+         dish opens it, so a price change can be carried through. */
+      function paintIngredients() {
+        buildPantry();
+        var box = el('ingList');
+        box.innerHTML = '';
+        var keys = Object.keys(pantry).sort();
+        if (!keys.length) {
+          var e0 = document.createElement('div');
+          e0.className = 'empty';
+          e0.innerHTML = '<h3>No ingredients yet</h3><p>Save a dish and every ingredient in it, with the price you paid, will be listed here.</p>';
+          var b0 = document.createElement('button');
+          b0.className = 'btn'; b0.type = 'button'; b0.textContent = 'Cost a dish';
+          b0.addEventListener('click', function () { startNew(); setView('add'); });
+          e0.appendChild(b0);
+          box.appendChild(e0);
+          return;
+        }
+        var q = (el('ingQ').value || '').trim().toLowerCase();
+        var shown = keys.filter(function (k) { return !q || k.indexOf(q) >= 0; });
+        var card = document.createElement('div');
+        card.className = 'card';
+        if (!shown.length) {
+          card.innerHTML = '<p style="color:var(--muted);font-size:13.5px;font-weight:500">No ingredient matches “' +
+            q.replace(/[<>&"]/g, '') + '”.</p>';
+        }
+        shown.forEach(function (k) {
+          var p = pantry[k];
+          var w = document.createElement('div');
+          w.className = 'named ing';
+          var a = document.createElement('div');
+          var n = document.createElement('div'); n.className = 'n'; n.textContent = p.name;
+          var l = document.createElement('div'); l.className = 'ing-uses';
+          l.appendChild(document.createTextNode(p.uses.length === 1 ? 'Used in ' : 'Used in ' + p.uses.length + ' dishes: '));
+          p.uses.forEach(function (d, i) {
+            if (i) l.appendChild(document.createTextNode(', '));
+            var lb = document.createElement('button');
+            lb.type = 'button'; lb.className = 'linkbtn';
+            lb.textContent = d.dish || 'Untitled dish';
+            lb.addEventListener('click', function () { openDish(d); });
+            l.appendChild(lb);
+          });
+          a.appendChild(n); a.appendChild(l);
+          var v = document.createElement('div'); v.className = 'v';
+          v.textContent = '₹' + pctText(p.rate) + ' / ' + p.rUnit;
+          if (p.prev) {
+            var pv = document.createElement('div'); pv.className = 'ing-prev';
+            pv.textContent = 'was ₹' + pctText(p.prev.rate) + ' / ' + p.prev.rUnit;
+            v.appendChild(pv);
+          }
+          w.appendChild(a); w.appendChild(v);
+          card.appendChild(w);
+        });
+        box.appendChild(card);
+      }
+      el('ingQ').addEventListener('input', paintIngredients);
 
       /* ================= insights ================= */
       function paintInsights() {
@@ -3019,6 +3106,7 @@
           cacheDishes(list);
           paintDishes();
           if (view === 'insights') paintInsights();
+          if (view === 'ingredients') paintIngredients();
         }, function (e) {
           loaded = true;
           paintDishes();
