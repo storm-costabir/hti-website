@@ -1027,6 +1027,8 @@
     .suggest > b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
     .suggest .btn { margin-left: auto; }
     .suggest + .suggest { margin-top: 8px; }
+    .sugg-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.45; font-weight: 500; }
+    .sugg-note:empty { display: none; }
     .grp-h { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
     .grp-h em {
       display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 20px;
@@ -1461,7 +1463,7 @@
               <b id="suggDlv">&#8377;0</b>
               <button class="btn ghost sm" id="useSuggDlv" type="button">Use this price</button>
             </div>
-            <p class="hint" id="suggNote"></p>
+            <p class="sugg-note" id="suggNote"></p>
             <p class="err" id="suggErr"></p>
           </div>
 
@@ -1976,10 +1978,58 @@
       }
       /* Optional overhead, always a percentage of the menu price. Blank, zero,
          rubbish and out-of-range all collapse to 0, which is "not using it". */
-      function overheadPct() {
-        var v = parseFloat(el('ohPct').value);
+      function numIn(id, max) {
+        var v = parseFloat(el(id).value);
         if (!isFinite(v) || v <= 0) return 0;
-        return Math.min(v, 99);
+        return max ? Math.min(v, max) : v;
+      }
+      function overheadPct() { return numIn('ohPct', 99); }
+
+      /* Every cost besides ingredients, as the wizard holds them now.
+         lb, oh, ap, pp are % of the price; pk and dp are rupees. */
+      function wizCosts() {
+        return { oh: numIn('ohPct', 99), lb: numIn('lbPct', 99), pk: numIn('pkRs'),
+                 ap: numIn('apPct', 99), pp: numIn('ppPct', 99), dp: numIn('dpRs') };
+      }
+      /* the same shape for a saved dish; old dishes have only oh */
+      function costsOf(d) {
+        function n(v) { v = parseFloat(v); return (isFinite(v) && v > 0) ? v : 0; }
+        var x = d.cx || {};
+        return { oh: n(d.oh), lb: n(x.lb), pk: n(x.pk), ap: n(x.ap), pp: n(x.pp), dp: n(x.dp) };
+      }
+      /* the extras that are saved with a dish (oh travels on its own, as before) */
+      function cxOf(c) { return { lb: c.lb, pk: c.pk, ap: c.ap, pp: c.pp, dp: c.dp }; }
+
+      /* What is left of one portion once everything is paid. */
+      function dineProfit(price, plate, c) {
+        return price - plate - price * (c.lb + c.oh) / 100;
+      }
+      function dlvProfit(dp, plate, c) {
+        return dp - plate - c.pk - dp * (c.lb + c.oh + c.ap) / 100;
+      }
+
+      /* Suggested prices. Rupee costs are divided by what is left of the price
+         once the % costs and the profit wanted are taken out, so the price
+         covers all of them. Rounded up to the next 5 rupees, as a menu would
+         be. With labour and overhead both blank the sum alone would price
+         a dish at 85% food cost, so only then the price is held to keep
+         ingredients at 35% (raised). Once either is entered, the person's
+         own costs decide. bad: the % add up so high that no price works. */
+      var FC_LIMIT = 35;
+      function suggestPrices(plate, c) {
+        var noKitchen = !(c.lb > 0) && !(c.oh > 0);
+        function one(cost, pcts) {
+          if (!(plate > 0)) return null;
+          var k = 1 - pcts / 100;
+          if (k < 0.05) return { bad: true, pcts: pcts };
+          var raw = cost / k, floor = noKitchen ? plate / (FC_LIMIT / 100) : 0;
+          var p = Math.ceil(Math.max(raw, floor) / 5) * 5;
+          return { price: p, raised: raw < floor, fc: plate / p * 100 };
+        }
+        return {
+          dine: one(plate, c.lb + c.oh + c.pp),
+          dlv: (c.pk > 0 || c.ap > 0) ? one(plate + c.pk, c.lb + c.oh + c.ap + c.pp) : null
+        };
       }
       /* 6 not 6.0, but 7.5 stays 7.5 */
       function pctText(v) {
@@ -2010,31 +2060,35 @@
         el('plateCost').textContent = money(plate);
 
         var price = parseFloat(el('sellPrice').value);
-        var ohPct = overheadPct();
+        var c = wizCosts(), ohPct = c.oh, kitPct = c.lb + c.oh;
         var pctEl = el('fcPct'), vEl = el('fcVerdict'), sEl = el('fcSub'),
             food = el('barFood'), ohBar = el('barOh'), prof = el('barProfit');
 
-        el('keyOh').hidden = !(ohPct > 0);
+        el('keyOh').hidden = !(kitPct > 0);
 
         if (batch > 0 && isFinite(price) && price > 0) {
           /* The headline stays the FOOD cost: ingredients over price, nothing
              else folded in, so it can still be read against the 28-35% bands
-             and compared dish to dish. Overhead is charged to the profit. */
+             and compared dish to dish. Labour and overhead come off the profit. */
           var pct = plate / price * 100;
-          var oh = price * ohPct / 100;
+          var kit = price * kitPct / 100;
           var gross = price - plate;
-          var profit = gross - oh;
+          var profit = gross - kit;
+          var kitName = c.lb > 0 && c.oh > 0 ? 'labour and overhead' : c.lb > 0 ? 'labour' : 'overhead';
           var col, msg, note;
           if (pct < 25)       { col = 'var(--good)'; msg = 'Very profitable.'; note = 'Just check your portion is not too small for the price you charge.'; }
           else if (pct <= 35) { col = 'var(--good)'; msg = 'Healthy. This is the normal range.'; note = 'Keep an eye on wastage and supplier rates to hold it here.'; }
           else if (pct <= 40) { col = 'var(--warn)'; msg = 'A bit high.'; note = 'Look at portion size and wastage before you raise the price.'; }
           else                { col = 'var(--bad)';  msg = 'Too high.'; note = 'At this level the dish is barely paying for itself.'; }
+          /* above 35% but the person's own costs still leave a profit: say
+             that, rather than "barely paying", which their figures contradict */
+          if (pct > 35 && kitPct > 0 && profit > 0) note = 'Ingredients take a big share of the price. You still make a profit, but a small rise in ingredient rates would eat into it.';
           if (gross < 0)      { col = 'var(--bad)';  msg = 'You are losing money on this dish.'; note = 'The ingredients cost more than you charge for it.'; }
-          else if (profit < 0){ col = 'var(--bad)';  msg = 'Nothing left once overhead is paid.'; note = 'Ingredients plus ' + pctText(ohPct) + '% overhead come to more than the menu price.'; }
+          else if (profit < 0){ col = 'var(--bad)';  msg = 'Nothing left once ' + kitName + ' is paid.'; note = 'Ingredients plus ' + pctText(kitPct) + '% ' + kitName + ' come to more than the menu price.'; }
 
-          if (ohPct > 0 && gross >= 0 && profit >= 0) {
-            note += ' Overhead at ' + pctText(ohPct) + '% takes ' + money2(oh) +
-                    ' a portion, leaving you ' + money2(profit) + '.';
+          if (kitPct > 0 && gross >= 0 && profit >= 0) {
+            note += ' ' + kitName.charAt(0).toUpperCase() + kitName.slice(1) + ' at ' + pctText(kitPct) + '% takes ' + money2(kit) +
+                    ' a portion, leaving you ' + money2(profit) + ' (' + pctText(profit / price * 100) + '%).';
           }
 
           pctEl.innerHTML = pct.toFixed(1) + '<small>%</small>';
@@ -2043,7 +2097,7 @@
           vEl.textContent = msg;
           sEl.textContent = note;
           var f = Math.max(0, Math.min(100, pct));
-          var o = Math.max(0, Math.min(100 - f, ohPct));
+          var o = Math.max(0, Math.min(100 - f, kitPct));
           food.style.width = f + '%';
           ohBar.style.width = o + '%';
           prof.style.width = (100 - f - o) + '%';
@@ -2058,16 +2112,50 @@
           prof.style.width = '0%';
         }
 
-        var tgt = parseFloat(el('targetPct').value);
-        el('suggPrice').textContent =
-          (batch > 0 && isFinite(tgt) && tgt > 0 && tgt < 100) ? money(plate / (tgt / 100)) : '₹0';
+        /* delivery: shown only once a delivery price is entered */
+        var dEl = el('dlvNote');
+        if (batch > 0 && c.dp > 0) {
+          var dpf = dlvProfit(c.dp, plate, c);
+          dEl.hidden = false;
+          dEl.textContent = 'On delivery apps at ' + money(c.dp) + ': ' +
+            (dpf >= 0 ? money2(dpf) + ' left for you (' + pctText(dpf / c.dp * 100) + '%)'
+                      : 'you lose ' + money2(-dpf)) +
+            ' after ' + (c.pk > 0 ? money2(c.pk) + ' packaging' : 'packaging') +
+            (c.ap > 0 ? ' and ' + pctText(c.ap) + '% commission' : '') + '.';
+          dEl.style.color = dpf < 0 ? 'var(--bad)' : '';
+        } else {
+          dEl.hidden = true;
+        }
 
-        buildReport(list, batch, n, plate, price, ohPct);
-        return { list: list, batch: batch, n: n, plate: plate, price: price, oh: ohPct, mismatch: mismatch };
+        var sg = suggestPrices(plate, c), noteBits = [];
+        el('suggErr').textContent = '';
+        el('suggPrice').textContent = '₹0';
+        if (sg.dine && sg.dine.bad) {
+          el('suggErr').textContent = 'Labour, overhead and profit add up to ' + pctText(sg.dine.pcts) +
+            '% of the price, which leaves nothing for the ingredients. Bring them down to get a suggestion.';
+        } else if (sg.dine) {
+          el('suggPrice').textContent = money(sg.dine.price);
+          if (sg.dine.raised) noteBits.push('Add labour and overhead for a price built from your own costs. Until then we keep ingredients at ' + FC_LIMIT + '% of the price.');
+          else if (sg.dine.fc > 40) noteBits.push('At this price ingredients are ' + Math.round(sg.dine.fc) + '% of it, above the usual ' + FC_LIMIT + '%. Check your labour and overhead figures.');
+        }
+        el('suggDlvBox').hidden = !sg.dlv || !!sg.dlv.bad;
+        if (sg.dlv && sg.dlv.bad && !(sg.dine && sg.dine.bad)) {
+          el('suggErr').textContent = 'With ' + pctText(c.ap) + '% commission your costs and profit add up to ' +
+            pctText(sg.dlv.pcts) + '% of the price, so no delivery price works. Bring them down to get one.';
+        } else if (sg.dlv && !sg.dlv.bad) {
+          el('suggDlv').textContent = money(sg.dlv.price);
+          noteBits.push('The delivery price also covers packaging and the app’s commission.');
+        } else if (batch > 0) {
+          noteBits.push('Add packaging or app commission above to get a delivery app price too.');
+        }
+        el('suggNote').textContent = noteBits.join(' ');
+
+        buildReport(list, batch, n, plate, price, c);
+        return { list: list, batch: batch, n: n, plate: plate, price: price, oh: ohPct, cx: cxOf(c), mismatch: mismatch };
       }
 
       /* shared renderer for the step 4 report and the dish detail sheet */
-      function paintBreakdown(tbody, totalsBox, rows, batch, n, plate, price, ohPct) {
+      function paintBreakdown(tbody, totalsBox, rows, batch, n, plate, price, c) {
         tbody.innerHTML = '';
         var real = rows.filter(function (i) { return i.cost && i.cost > 0; });
         if (!real.length) {
@@ -2087,18 +2175,21 @@
         var list = [['Whole batch', money(batch)], ['Portions from this batch', String(n)],
                     ['Cost of one portion', money(plate), 'head']];
         if (isFinite(price) && price > 0 && batch > 0) {
-          list.push(['Menu price per portion', money(price)]);
+          list.push(['Menu price per portion', money(price), 'head']);
           list.push(['Food cost', (plate / price * 100).toFixed(1) + '%']);
-          var ohp = (isFinite(ohPct) && ohPct > 0) ? ohPct : 0;
-          if (ohp > 0) {
-            var ohRs = price * ohp / 100;
-            list.push(['Overhead at ' + pctText(ohp) + '% of the price', money2(ohRs)]);
-            list.push(['Profit per portion after overhead', money(price - plate - ohRs)]);
-            list.push(['Profit on the batch after overhead', money((price - plate - ohRs) * n)]);
-          } else {
-            list.push(['Profit per portion', money(price - plate)]);
-            list.push(['Profit on the batch', money((price - plate) * n)]);
-          }
+          if (c.lb > 0) list.push(['Labour at ' + pctText(c.lb) + '% of the price', money2(price * c.lb / 100)]);
+          if (c.oh > 0) list.push(['Overhead at ' + pctText(c.oh) + '% of the price', money2(price * c.oh / 100)]);
+          var pf = dineProfit(price, plate, c), after = (c.lb > 0 || c.oh > 0) ? ' after all costs' : '';
+          list.push(['Profit per portion' + after, money(pf) + ' (' + pctText(pf / price * 100) + '%)']);
+          list.push(['Profit on the batch' + after, money(pf * n)]);
+        }
+        if (c.dp > 0 && batch > 0) {
+          list.push(['Delivery app price', money(c.dp), 'head']);
+          if (c.pk > 0) list.push(['Packaging', money2(c.pk)]);
+          if (c.ap > 0) list.push(['App commission at ' + pctText(c.ap) + '%', money2(c.dp * c.ap / 100)]);
+          if (c.lb > 0 || c.oh > 0) list.push(['Labour and overhead', money2(c.dp * (c.lb + c.oh) / 100)]);
+          var dpf = dlvProfit(c.dp, plate, c);
+          list.push(['Profit per delivery portion', money(dpf) + ' (' + pctText(dpf / c.dp * 100) + '%)']);
         }
         totalsBox.innerHTML = '';
         list.forEach(function (r) {
@@ -2110,10 +2201,10 @@
         });
       }
 
-      function buildReport(list, batch, n, plate, price, ohPct) {
+      function buildReport(list, batch, n, plate, price, c) {
         el('repDish').textContent = dishName() || 'Untitled dish';
         el('repYield').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions');
-        paintBreakdown(el('repRows'), el('repTotals'), list, batch, n, plate, price, ohPct);
+        paintBreakdown(el('repRows'), el('repTotals'), list, batch, n, plate, price, c);
       }
 
       function reportText() {
@@ -2132,12 +2223,17 @@
         if (isFinite(s.price) && s.price > 0 && s.batch > 0) {
           L.push('Menu price: ' + money(s.price));
           L.push('Food cost: ' + (s.plate / s.price * 100).toFixed(1) + '%');
-          if (s.oh > 0) {
-            var ohRs = s.price * s.oh / 100;
-            L.push('Overhead (' + pctText(s.oh) + '% of price): ' + money2(ohRs));
-            L.push('Profit per portion after overhead: ' + money(s.price - s.plate - ohRs));
-          } else {
-            L.push('Profit per portion: ' + money(s.price - s.plate));
+          var c = wizCosts();
+          if (c.lb > 0) L.push('Labour (' + pctText(c.lb) + '% of price): ' + money2(s.price * c.lb / 100));
+          if (c.oh > 0) L.push('Overhead (' + pctText(c.oh) + '% of price): ' + money2(s.price * c.oh / 100));
+          L.push('Profit per portion' + ((c.lb > 0 || c.oh > 0) ? ' after all costs' : '') + ': ' +
+                 money(dineProfit(s.price, s.plate, c)));
+          if (c.dp > 0) {
+            L.push('');
+            L.push('Delivery app price: ' + money(c.dp));
+            if (c.pk > 0) L.push('Packaging: ' + money2(c.pk));
+            if (c.ap > 0) L.push('App commission (' + pctText(c.ap) + '%): ' + money2(c.dp * c.ap / 100));
+            L.push('Profit per delivery portion: ' + money(dlvProfit(c.dp, s.plate, c)));
           }
         }
         L.push('');
@@ -2183,20 +2279,33 @@
          saved before overhead existed simply have no such entry and read back
          as 0, and any reader that does not know about it sees one extra row
          with no name, rate or quantity, which it already skips. */
-      function packRows(rows, oh) {
-        return (oh > 0) ? rows.concat([{ __meta: 1, oh: oh }]) : rows.slice();
+      /* Labour, packaging, app commission, profit wanted and the delivery
+         price (cx) ride in the same meta entry, for the same reason. */
+      var CX_KEYS = ['lb', 'pk', 'ap', 'pp', 'dp'];
+      function packRows(rows, oh, cx) {
+        var meta = { __meta: 1 }, any = false;
+        if (oh > 0) { meta.oh = oh; any = true; }
+        CX_KEYS.forEach(function (k) {
+          var v = cx ? parseFloat(cx[k]) : 0;
+          if (isFinite(v) && v > 0) { meta[k] = v; any = true; }
+        });
+        return any ? rows.concat([meta]) : rows.slice();
       }
       function unpackRows(stored) {
-        var rows = [], oh = 0;
+        var rows = [], oh = 0, cx = {};
         (stored || []).forEach(function (r) {
           if (r && r.__meta) {
             var v = parseFloat(r.oh);
             if (isFinite(v) && v > 0) oh = v;
+            CX_KEYS.forEach(function (k) {
+              var x = parseFloat(r[k]);
+              if (isFinite(x) && x > 0) cx[k] = x;
+            });
           } else {
             rows.push(r);
           }
         });
-        return { rows: rows, oh: oh };
+        return { rows: rows, oh: oh, cx: cx };
       }
 
       /* The ingredient list (name, rate, unit) has no table of its own: it is
@@ -2222,7 +2331,7 @@
                  time, so the card and the detail sheet always agree */
               var calcPlate = plateOfRows(u.rows, d.portions);
               return { id: d.id, dish: d.dish, n: d.portions, price: d.menu_price,
-                       plate: (u.rows.length && calcPlate > 0) ? calcPlate : d.plate_cost, rows: u.rows, oh: u.oh };
+                       plate: (u.rows.length && calcPlate > 0) ? calcPlate : d.plate_cost, rows: u.rows, oh: u.oh, cx: u.cx };
             });
           });
       }
@@ -2231,7 +2340,7 @@
         return sb.from('fcc_dishes').upsert({
           user_id: user.id, dish: rec.dish, portions: rec.n,
           menu_price: rec.price, plate_cost: rec.plate,
-          ingredients: packRows(rec.rows, rec.oh),
+          ingredients: packRows(rec.rows, rec.oh, rec.cx),
           updated_at: new Date().toISOString()
         }, { onConflict: 'user_id,dish' })
           .then(function (r) { if (r.error) throw r.error; return true; });
@@ -2498,12 +2607,12 @@
         if (!user || !sb) { cacheDishes(dishes); return Promise.resolve(); }
         var chain = Promise.resolve(), failed = 0;
         list.forEach(function (d) {
-          var rec = { dish: d.dish, n: d.n, price: d.price, plate: d.plate, oh: d.oh, rows: d.rows };
+          var rec = { dish: d.dish, n: d.n, price: d.price, plate: d.plate, oh: d.oh, cx: d.cx, rows: d.rows };
           chain = chain.then(function () {
             if (d.local) { addPending(d); return; }
             return cloudSave(rec).catch(function () { failed++; addPending({ local: true,
               lid: 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-              dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate, oh: rec.oh, rows: rec.rows }); });
+              dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate, oh: rec.oh, cx: rec.cx, rows: rec.rows }); });
           });
         });
         return chain.then(function () {
@@ -2671,15 +2780,15 @@
         if (!plate) return null;
         return plate / d.price * 100;
       }
-      /* what is actually left on the plate, so overhead is charged here too */
-      function ohRsOf(d) {
-        var p = parseFloat(d.oh);
-        if (!isFinite(p) || p <= 0 || !d.price || !isFinite(d.price)) return 0;
-        return d.price * p / 100;
-      }
+      /* what is actually left on the plate, so labour and overhead are
+         charged here too; this is the dine-in figure */
       function marginOf(d) {
         if (!d.price || !isFinite(d.price)) return null;
-        return d.price - plateOf(d) - ohRsOf(d);
+        return dineProfit(d.price, plateOf(d), costsOf(d));
+      }
+      function dlvMarginOf(d) {
+        var c = costsOf(d);
+        return c.dp > 0 ? dlvProfit(c.dp, plateOf(d), c) : null;
       }
       function bandOf(pct) {
         if (pct === null) return 'none';
@@ -2861,10 +2970,9 @@
         if (!rows.length && d.plate) batch = d.plate * n;
         var plate = batch / n;
         var price = (d.price && isFinite(d.price) && d.price > 0) ? d.price : null;
-        var ohp = parseFloat(d.oh); if (!isFinite(ohp) || ohp <= 0) ohp = 0;
+        var dc = costsOf(d), kitp = dc.lb + dc.oh;
         var pct = (price && plate) ? plate / price * 100 : null, bd = bandOf(pct);
-        var ohRs = price ? price * ohp / 100 : 0;
-        var profit = price ? price - plate - ohRs : null;
+        var profit = price ? dineProfit(price, plate, dc) : null;
 
         el('dsSub').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions') +
           (rows.length ? ' · ' + rows.length + (rows.length === 1 ? ' ingredient' : ' ingredients') : '');
@@ -2885,8 +2993,15 @@
         st.appendChild(stat('Sells at', price ? money(price) : '—', price ? 'menu price' : 'not set'));
         st.appendChild(stat('Food cost', pct === null ? '—' : pct.toFixed(1) + '%', 'aim for 35% or less', pct === null ? '' : bd));
         st.appendChild(stat('Profit', profit === null ? '—' : money(profit),
-          ohp > 0 ? 'each, after ' + pctText(ohp) + '% overhead' : (price ? 'per portion' : ''),
+          kitp > 0 ? 'each, after ' + pctText(kitp) + '% ' + (dc.lb > 0 && dc.oh > 0 ? 'labour & overhead' : dc.lb > 0 ? 'labour' : 'overhead')
+                   : (price ? 'per portion' : ''),
           profit !== null && profit < 0 ? 'bad' : ''));
+        if (dc.dp > 0 && plate) {
+          var dpf = dlvProfit(dc.dp, plate, dc);
+          st.appendChild(stat('Delivery apps', money(dc.dp), 'menu price there'));
+          st.appendChild(stat('Delivery profit', money(dpf), 'each, after packaging' + (dc.ap > 0 ? ' & ' + pctText(dc.ap) + '% commission' : ''),
+            dpf < 0 ? 'bad' : ''));
+        }
 
         el('dsBatchNote').textContent = 'for the whole batch';
         var box = el('dsRows'); box.innerHTML = '';
@@ -3004,8 +3119,8 @@
         el('dishName').value = '';
         el('portions').value = 4;
         el('sellPrice').value = '';
-        el('ohPct').value = '';
-        el('targetPct').value = 30;
+        ['ohPct', 'lbPct', 'pkRs', 'apPct', 'dpRs'].forEach(function (id) { el(id).value = ''; });
+        el('ppPct').value = 15;
         el('errDish').textContent = ''; el('errRows').textContent = '';
         loadRows([{}, {}, {}]);
         go(1);
@@ -3018,7 +3133,14 @@
         el('dishName').value = asCopy ? ((d.dish || 'Dish') + ' (copy)') : (d.dish || '');
         el('portions').value = d.n || 1;
         el('sellPrice').value = (d.price != null ? d.price : '');
-        el('ohPct').value = (d.oh > 0 ? d.oh : '');
+        var c = costsOf(d);
+        el('ohPct').value = (c.oh > 0 ? c.oh : '');
+        el('lbPct').value = (c.lb > 0 ? c.lb : '');
+        el('pkRs').value  = (c.pk > 0 ? c.pk : '');
+        el('apPct').value = (c.ap > 0 ? c.ap : '');
+        el('dpRs').value  = (c.dp > 0 ? c.dp : '');
+        /* dishes saved before this had no profit target: start them at 15 */
+        el('ppPct').value = (d.cx && d.cx.pp > 0) ? d.cx.pp : 15;
         el('errDish').textContent = ''; el('errRows').textContent = '';
         loadRows(d.rows || []);
         go(1);
@@ -3034,9 +3156,16 @@
       });
 
       el('useSugg').addEventListener('click', function () {
-        var s = calc(), t = parseFloat(el('targetPct').value);
-        if (s.batch > 0 && isFinite(t) && t > 0 && t < 100) {
-          el('sellPrice').value = Math.round(s.plate / (t / 100));
+        var s = calc(), sg = suggestPrices(s.plate, wizCosts());
+        if (s.batch > 0 && sg.dine && !sg.dine.bad) {
+          el('sellPrice').value = sg.dine.price;
+          calc();
+        }
+      });
+      el('useSuggDlv').addEventListener('click', function () {
+        var s = calc(), sg = suggestPrices(s.plate, wizCosts());
+        if (s.batch > 0 && sg.dlv && !sg.dlv.bad) {
+          el('dpRs').value = sg.dlv.price;
           calc();
         }
       });
@@ -3048,7 +3177,7 @@
         this.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
 
-      ['dishName', 'portions', 'sellPrice', 'ohPct', 'targetPct'].forEach(function (id) {
+      ['dishName', 'portions', 'sellPrice', 'ohPct', 'lbPct', 'pkRs', 'apPct', 'ppPct', 'dpRs'].forEach(function (id) {
         el(id).addEventListener('input', calc);
       });
 
@@ -3070,7 +3199,7 @@
 
         var s = calc();
         var rec = {
-          dish: dishName(), n: s.n, plate: s.plate, oh: s.oh,
+          dish: dishName(), n: s.n, plate: s.plate, oh: s.oh, cx: s.cx,
           price: isFinite(s.price) ? s.price : null,
           rows: s.list.filter(function (i) { return i.name || i.rate || i.qty; })
                       .map(function (i) { return { name: i.name, rate: i.rate, rUnit: i.rUnit, qty: i.qty, qUnit: i.qUnit }; })
@@ -3084,7 +3213,7 @@
             local: true,
             lid: editingLid || ('l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)),
             dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate,
-            oh: rec.oh, rows: rec.rows
+            oh: rec.oh, cx: rec.cx, rows: rec.rows
           };
           var gat = -1;
           for (var gi = 0; gi < dishes.length; gi++) {
@@ -3109,7 +3238,7 @@
 
         /* optimistic: show it straight away, reconcile with the server after */
         var localRec = { id: wasEditing, dish: rec.dish, n: rec.n, price: rec.price,
-                         plate: rec.plate, oh: rec.oh, rows: rec.rows };
+                         plate: rec.plate, oh: rec.oh, cx: rec.cx, rows: rec.rows };
         var at = -1;
         for (var i = 0; i < dishes.length; i++) {
           if ((wasEditing && dishes[i].id === wasEditing) ||
@@ -3150,7 +3279,7 @@
           if (wasLid) setPending(guestDishes().filter(function (x) { return x.lid !== wasLid; }));
           var keep = { local: true, lid: wasLid || ('l' + Date.now().toString(36)),
                        dish: rec.dish, n: rec.n, price: rec.price, plate: rec.plate,
-                       oh: rec.oh, rows: rec.rows };
+                       oh: rec.oh, cx: rec.cx, rows: rec.rows };
           addPending(keep);
           dishes = withPending(snapshot.filter(function (x) { return !x.local; }));
           paintDishes();
@@ -3685,10 +3814,11 @@
 
       el('btnExport').addEventListener('click', function () {
         if (!dishes.length) { toast('Nothing to export yet.', 'bad'); return; }
-        var head = ['Dish', 'Portions per batch', 'Cost per portion', 'Menu price', 'Overhead %', 'Margin per portion', 'Food cost %', 'Ingredients'];
+        var head = ['Dish', 'Portions per batch', 'Cost per portion', 'Menu price', 'Labour %', 'Overhead %', 'Margin per portion', 'Food cost %',
+                    'Delivery app price', 'Packaging per portion', 'App commission %', 'Delivery margin per portion', 'Ingredients'];
         var lines = [head.map(csvCell).join(',')];
         dishes.forEach(function (d) {
-          var pct = pctOf(d), mg = marginOf(d);
+          var pct = pctOf(d), mg = marginOf(d), c = costsOf(d), dm = dlvMarginOf(d);
           var ing = (d.rows || []).map(function (r) {
             return (r.name || 'Ingredient') + ' ' + r.qty + r.qUnit + ' @ ' + r.rate + '/' + r.rUnit;
           }).join('; ');
@@ -3697,9 +3827,14 @@
             d.n || 1,
             plateOf(d).toFixed(2),
             (d.price != null ? d.price : ''),
-            (d.oh > 0 ? pctText(d.oh) : ''),
+            (c.lb > 0 ? pctText(c.lb) : ''),
+            (c.oh > 0 ? pctText(c.oh) : ''),
             (mg === null ? '' : mg.toFixed(2)),
             (pct === null ? '' : pct.toFixed(1)),
+            (c.dp > 0 ? c.dp : ''),
+            (c.pk > 0 ? c.pk : ''),
+            (c.ap > 0 ? pctText(c.ap) : ''),
+            (dm === null ? '' : dm.toFixed(2)),
             ing
           ].map(csvCell).join(','));
         });
@@ -3994,7 +4129,7 @@
         pending.forEach(function (d) {
           chain = chain.then(function () {
             return cloudSave({ dish: d.dish, n: d.n, price: d.price, plate: d.plate,
-                               oh: d.oh, rows: d.rows })
+                               oh: d.oh, cx: d.cx, rows: d.rows })
               .then(function () { removePending(d); saved++; },
                     function (e) { lastErr = e; });
           });
