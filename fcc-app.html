@@ -3030,7 +3030,8 @@
         }
         line('Whole batch · ' + n + (n === 1 ? ' portion' : ' portions'), money(batch), 'tot');
         if (price) {
-          if (ohp > 0) line('Overhead per portion (' + pctText(ohp) + '% of price)', money2(ohRs));
+          if (dc.lb > 0) line('Labour per portion (' + pctText(dc.lb) + '% of price)', money2(price * dc.lb / 100));
+          if (dc.oh > 0) line('Overhead per portion (' + pctText(dc.oh) + '% of price)', money2(price * dc.oh / 100));
           line('Profit on the whole batch', money(profit * n));
         }
 
