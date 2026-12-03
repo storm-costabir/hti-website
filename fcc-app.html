@@ -1071,7 +1071,9 @@
     }
     .rep-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .rep-label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .rep-head h3 { font-size: 19px; margin-top: 4px; letter-spacing: -.02em; word-break: break-word; }
+    .rep-head h3 { font-size: clamp(24px, 4.2vw, 34px); font-weight: 800; margin-top: 6px; letter-spacing: -.03em; line-height: 1.1; word-break: break-word; animation: rise .5s ease both; }
+    .rep-head { margin-bottom: 22px; }
+    .rep-sub { display: inline-block; margin-top: 10px !important; background: var(--bg); border-radius: 999px; padding: 5px 12px; color: var(--ink) !important; font-size: 12.5px !important; }
     .rep-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; }
     .rep-brand { font-size: 12px; font-weight: 800; color: var(--red); letter-spacing: .04em; }
     .rep-foot { font-size: 11px; color: var(--muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.5; font-weight: 500; }
@@ -1093,6 +1095,81 @@
     .srow.pf { border-top: 1px solid var(--line); margin-top: 2px; padding-top: 9px; font-weight: 800; }
     .srow.pf b { color: var(--good); font-size: 14.5px; }
     .srow.loss b, .srow.loss span { color: var(--bad); }
+
+    /* ---- 3D donut: where the price goes (step 3, report, dish detail) ---- */
+    .dn-host { perspective: 900px; display: grid; place-items: center; }
+    .dn3d { width: 100%; max-width: 250px; transition: transform .25s ease-out; transform-style: preserve-3d;
+      animation: dn-in 1s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes dn-in { from { opacity: 0; transform: rotateX(58deg) rotateZ(-50deg) scale(.75); } to { opacity: 1; transform: none; } }
+    .dn { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 18px 18px rgba(17,17,17,.16)); }
+    .dn-track { fill: none; stroke: var(--bg); stroke-width: 30; }
+    .dn-seg { fill: none; stroke-width: 30; cursor: pointer; transition: stroke-dasharray .7s cubic-bezier(.2,.8,.2,1), stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1), stroke-width .2s ease, opacity .2s ease; }
+    .dn-seg.on { stroke-width: 38; }
+    .dn.has-hot .dn-seg:not(.on) { opacity: .28; }
+    .dn-mid { fill: #111; transition: transform .25s ease; transform-origin: 100px 100px; }
+    .dn.has-hot .dn-mid { transform: scale(1.05); }
+    .dn-mid, .dn-big, .dn-small { pointer-events: none; }
+    .dn-big { fill: #fff; font: 800 27px Montserrat, sans-serif; letter-spacing: -.03em; text-anchor: middle; dominant-baseline: central; }
+    .dn-small { fill: rgba(255,255,255,.72); font: 700 8.5px Montserrat, sans-serif; letter-spacing: .1em; text-transform: uppercase; text-anchor: middle; dominant-baseline: central; }
+    .dn-legend { margin-top: 10px; }
+    .dn-legend .srow { border-radius: 10px; padding: 7px 8px; margin: 0 -8px; cursor: pointer; transition: background .15s ease; }
+    .dn-legend .srow.pf { border-top: 0; margin-top: 4px; padding-top: 7px; box-shadow: inset 0 1px 0 var(--line); border-radius: 0 0 10px 10px; }
+    .dn-legend .srow.on { background: var(--bg); }
+    .dn-legend.has-hot .srow:not(.on) { opacity: .45; }
+    .cz-hint { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; margin-top: 10px; }
+    .cz-hint svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; animation: tap 2.4s ease-in-out infinite; }
+    @keyframes tap { 0%,60%,100% { transform: none; } 30% { transform: translateY(-3px) scale(1.06); } 45% { transform: translateY(1px) scale(.9); } }
+
+    /* food cost gauge: answers "is 74% high?" at a glance */
+    .fcg { margin-top: 30px; text-align: left; }
+    .verdictbox .dn-legend { text-align: left; }
+    .fcg-track { position: relative; height: 10px; border-radius: 999px; display: flex; overflow: visible; }
+    .fcg-track > i { display: block; height: 100%; }
+    .fcg-track > i:first-child { border-radius: 999px 0 0 999px; }
+    .fcg-track > i:nth-child(3) { border-radius: 0 999px 999px 0; }
+    .fcg-pin { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #111;
+      border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: left .7s cubic-bezier(.2,.8,.2,1); }
+    .fcg-pin b { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); background: #111; color: #fff; font-size: 11px; font-weight: 800;
+      padding: 3px 7px; border-radius: 6px; white-space: nowrap; }
+    .fcg-ticks { position: relative; height: 16px; margin-top: 6px; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .fcg-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .fcg-ticks span:first-child { transform: none; }
+    .fcg-ticks span:last-child { transform: translateX(-100%); }
+    .fcg-cap { font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.5; margin-top: 4px; }
+    .fcg-cap b { color: var(--ink); }
+
+    /* the costing hero, in the shape of the T3 audit report */
+    .cz-hero { display: grid; gap: 20px; align-items: center; }
+    .cz-chart { min-width: 0; }
+    .cz-tabs { display: flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: 999px; width: max-content; margin: 0 auto 14px; }
+    .cz-tabs button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .cz-tabs button.on { background: #111; color: #fff; }
+    .cz-sum { font-size: 15px; line-height: 1.55; color: var(--muted); font-weight: 500; }
+    .cz-sum b { color: var(--ink); font-weight: 800; }
+    .cz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+    .cz-stat { background: var(--bg); border-radius: 14px; padding: 12px 14px; min-width: 0; animation: rise .5s ease both; }
+    .cz-stat b { display: block; font-size: 22px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+    .cz-stat span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .cz-stat.good b { color: var(--good); } .cz-stat.bad b { color: var(--bad); }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .ds-ing { animation: rise .45s ease both; }
+    .ds-ing .bar i { transform-origin: left; animation: fillx .9s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes fillx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @media (min-width: 760px) {
+      .report .cz-hero { grid-template-columns: 290px 1fr; gap: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dn3d, .cz-stat, .ds-ing, .ds-ing .bar i, .cz-hint svg { animation: none !important; }
+      .dn-seg, .fcg-pin { transition: none !important; }
+    }
+
+    /* step 3 verdict, rebuilt around the donut and the gauge */
+    .vb-grid { display: grid; gap: 16px; align-items: center; text-align: left; }
+    .vb-chart .dn3d { max-width: 200px; }
+    .vb-eyebrow { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    .vb-eyebrow span { text-transform: none; letter-spacing: 0; font-weight: 600; }
+    .verdictbox .vb-text .big { margin-top: 6px; }
+    @media (min-width: 640px) { .vb-grid { grid-template-columns: 210px 1fr; gap: 26px; } }
 
     .wizbar {
       position: fixed;
@@ -1157,9 +1234,30 @@
     .named.ing { cursor: pointer; }
     .named.ing:hover .n { color: var(--red); }
     .ig-duo { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
-    #ingCats { margin-bottom: 12px; }
-    @media (min-width: 560px) { #ingCats { flex-wrap: wrap; overflow: visible; } }
-    #ingCats .chip .k { font-weight: 600; opacity: .6; margin-left: 5px; }
+    /* category filter: a button that opens a list, beside the search */
+    .ing-tools { display: flex; gap: 8px; margin-bottom: 12px; align-items: stretch; }
+    .ing-tools .search { flex: 1 1 auto; min-width: 0; }
+    .catdd { position: relative; flex: none; }
+    .catdd-btn { height: 100%; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card);
+      border-radius: 12px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
+    .catdd-btn:hover, .catdd-btn[aria-expanded="true"] { border-color: var(--ink); }
+    .catdd-btn.set { background: #111; color: #fff; border-color: #111; }
+    .catdd-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    .catdd-btn .chev { width: 14px; height: 14px; transition: transform .2s ease; }
+    .catdd-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .catdd-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; width: 260px; max-height: 360px; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px rgba(17,17,17,.16); padding: 6px;
+      transform-origin: top right; animation: ddIn .16s ease both; }
+    @keyframes ddIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+    .catdd-opt { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: transparent; text-align: left; font: inherit;
+      font-size: 14px; font-weight: 600; color: var(--ink); padding: 9px 10px; border-radius: 9px; cursor: pointer; }
+    .catdd-opt:hover, .catdd-opt.kb { background: var(--bg); }
+    .catdd-opt i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .catdd-opt span { flex: 1; }
+    .catdd-opt em { font-style: normal; font-size: 12px; color: var(--muted); font-weight: 700; }
+    .catdd-opt[aria-selected="true"] { font-weight: 800; }
+    .catdd-opt[aria-selected="true"]::after { content: ""; width: 6px; height: 11px; border: solid var(--red); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); margin: -3px 2px 0 2px; }
+    @media (max-width: 479px) { .catdd-btn .lbl-long { display: none; } .catdd-list { width: min(280px, calc(100vw - 32px)); } }
     .ing-grp { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
       font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
       padding: 16px 0 6px; border-bottom: 1px solid var(--line); }
@@ -1435,7 +1533,7 @@
                is wrong the moment the price changes. Packaging is rupees: a box
                costs the same whatever the dish sells for. -->
           <div class="subfld">
-            <div class="grp-h">Kitchen costs <em>optional</em></div>
+            <div class="grp-h">Costs <em>optional</em></div>
             <div class="fld">
               <label for="lbPct">Labour %</label>
               <div class="pct"><input type="number" id="lbPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
@@ -1450,34 +1548,35 @@
           </div>
 
           <div class="subfld">
-            <div class="grp-h">Delivery apps <em>optional</em></div>
+            <div class="grp-h">Delivery <em>optional</em></div>
             <div class="fld">
               <label for="pkRs">Packaging per portion</label>
               <div class="rupee"><span>&#8377;</span><input type="number" id="pkRs" min="0" step="any" placeholder="0" class="narrow" /></div>
-              <p class="hint">Box, lid, bag and cutlery for one delivery order.</p>
+              <p class="hint">Box, lid, bag and cutlery for one delivery order, whether you deliver yourself or through an app.</p>
             </div>
             <div class="fld">
-              <label for="apPct">App commission %</label>
+              <label for="apPct">Delivery commission %</label>
               <div class="pct"><input type="number" id="apPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
-              <p class="hint">Swiggy and Zomato usually take 18% to 30% of the price.</p>
+              <p class="hint">Swiggy and Zomato usually take 18% to 30% of the price. Leave it at 0 if you deliver yourself.</p>
             </div>
           </div>
 
           <!-- Always on screen, never behind a tab. Somebody with no price yet
                should not have to find a switch before we can help them. -->
           <div class="subfld">
+            <div class="grp-h">Our price suggestion</div>
             <div class="fld">
-              <label for="ppPct">Profit you want %</label>
+              <label for="ppPct">How much profit do you want to make? (%)</label>
               <div class="pct"><input type="number" id="ppPct" value="15" min="0" max="99" step="any" /><span>%</span></div>
-              <p class="hint">What is left for you after every cost. Most restaurants make 10% to 20%.</p>
+              <p class="hint">The share of the price you want to keep after every cost above. Most restaurants keep 10% to 20%. We use it to suggest a price below.</p>
             </div>
             <div class="suggest">
-              <span>Dine-in: charge about</span>
+              <span>Suggested dine-in price</span>
               <b id="suggPrice">&#8377;0</b>
               <button class="btn ghost sm" id="useSugg" type="button">Use this price</button>
             </div>
             <div class="suggest" id="suggDlvBox" hidden>
-              <span>Delivery apps: charge about</span>
+              <span>Suggested delivery price</span>
               <b id="suggDlv">&#8377;0</b>
               <button class="btn ghost sm" id="useSuggDlv" type="button">Use this price</button>
             </div>
@@ -1491,27 +1590,24 @@
             <p class="hint">Use the price before GST.</p>
           </div>
           <div class="fld">
-            <label for="dpRs">Your price on delivery apps <em>optional</em></label>
+            <label for="dpRs">Your delivery price <em>optional</em></label>
             <div class="rupee"><span>&#8377;</span><input type="number" id="dpRs" min="0" step="any" placeholder="0" class="narrow" /></div>
-            <p class="hint">Leave blank if you do not sell on Swiggy or Zomato.</p>
+            <p class="hint">Leave blank if you do not deliver.</p>
           </div>
 
           <div class="verdictbox">
-            <div class="big" id="fcPct">&mdash;</div>
-            <div class="vtext" id="fcVerdict">Enter a price to see your food cost.</div>
-            <div class="vnote" id="fcSub"></div>
-            <div class="bar">
-              <i class="food" id="barFood" style="width:0%"></i>
-              <i class="oh" id="barOh" style="width:0%"></i>
-              <i class="profit" id="barProfit" style="width:0%"></i>
-              <span class="marker"></span>
+            <div class="vb-grid">
+              <div class="vb-chart" id="vbChart"></div>
+              <div class="vb-text">
+                <div class="vb-eyebrow">Food cost <span>· ingredients as a share of your menu price</span></div>
+                <div class="big" id="fcPct">&mdash;</div>
+                <div class="vtext" id="fcVerdict">Enter a price to see your food cost.</div>
+                <div id="fcGauge"></div>
+                <div class="vnote" id="fcSub"></div>
+              </div>
             </div>
-            <div class="bar-key">
-              <span><i style="background:var(--red)"></i>Ingredients</span>
-              <span id="keyOh" hidden><i style="background:var(--warn)"></i>Labour &amp; overhead</span>
-              <span><i style="background:var(--good)"></i>Left for you</span>
-              <span><i class="dash"></i>35% limit</span>
-            </div>
+            <div id="vbLegend"></div>
+            <p class="cz-hint" id="vbHint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4.5 1a2 2 0 0 1 1.5 2.2L18 19a3 3 0 0 1-3 2.5h-3.6a3 3 0 0 1-2.4-1.2L5.5 16a1.6 1.6 0 0 1 2.3-2.2L9 15" /></svg>Hover or tap a slice or a row to see it</p>
             <div class="vnote dlv" id="dlvNote" hidden></div>
           </div>
         </div>
@@ -1523,7 +1619,7 @@
           <div class="report">
             <div class="rep-head">
               <div>
-                <div class="rep-label">Recipe costing</div>
+                <div class="rep-label">Recipe costing · HTI Food Cost Calculator</div>
                 <h3 id="repDish">&mdash;</h3>
                 <div class="rep-sub" id="repYield"></div>
               </div>
@@ -1532,11 +1628,7 @@
                 <span class="pill" id="repPill"></span>
               </div>
             </div>
-            <div class="ds-stats" id="repStats"></div>
-            <div class="ds-label"><span>Ingredients</span><span>for the whole batch</span></div>
-            <div class="ds-ings" id="repRows"></div>
-            <div class="ds-foot" id="repTotals"></div>
-            <div id="repSplit"></div>
+            <div class="cz" id="repCosting"></div>
             <p class="rep-foot">Costed with the HTI Food Cost Calculator &mdash; prices exclude GST.</p>
           </div>
           <div class="sheetacts">
@@ -1559,11 +1651,20 @@
             <button class="btn sm" id="ingAdd" type="button">+ Add ingredient</button>
           </div>
         </div>
-        <div class="search" style="margin-bottom:12px">
+        <div class="ing-tools">
+        <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input type="search" id="ingQ" placeholder="Search ingredients" autocomplete="off" aria-label="Search ingredients" />
         </div>
-        <div class="chips" id="ingCats" role="group" aria-label="Filter by category"></div>
+        <div class="catdd" id="catDD">
+          <button type="button" class="catdd-btn" id="catBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="catList">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" /></svg>
+            <span id="catLbl">All<span class="lbl-long"> categories</span></span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          <div class="catdd-list" id="catList" role="listbox" aria-label="Category" hidden></div>
+        </div>
+        </div>
         <div id="ingList"></div>
       </section>
 
@@ -1650,11 +1751,7 @@
       </div>
       <span class="pill" id="dsPill"></span>
     </div>
-    <div class="ds-stats" id="dsStats"></div>
-    <div class="ds-label"><span>Ingredients</span><span id="dsBatchNote"></span></div>
-    <div class="ds-ings" id="dsRows"></div>
-    <div class="ds-foot" id="dsTotals"></div>
-    <div id="dsSplit"></div>
+    <div class="cz" id="dsCosting"></div>
     <div class="sheetacts">
       <button class="btn ghost" id="dsEdit" type="button">Edit</button>
       <button class="btn ghost" id="dsDup" type="button">Duplicate</button>
@@ -2083,10 +2180,7 @@
 
         var price = parseFloat(el('sellPrice').value);
         var c = wizCosts(), ohPct = c.oh, kitPct = c.lb + c.oh;
-        var pctEl = el('fcPct'), vEl = el('fcVerdict'), sEl = el('fcSub'),
-            food = el('barFood'), ohBar = el('barOh'), prof = el('barProfit');
-
-        el('keyOh').hidden = !(kitPct > 0);
+        var pctEl = el('fcPct'), vEl = el('fcVerdict'), sEl = el('fcSub');
 
         if (batch > 0 && isFinite(price) && price > 0) {
           /* The headline stays the FOOD cost: ingredients over price, nothing
@@ -2100,8 +2194,8 @@
           var col, msg, note;
           if (pct < 25)       { col = 'var(--good)'; msg = 'Very profitable.'; note = 'Just check your portion is not too small for the price you charge.'; }
           else if (pct <= 35) { col = 'var(--good)'; msg = 'Healthy. This is the normal range.'; note = 'Keep an eye on wastage and supplier rates to hold it here.'; }
-          else if (pct <= 40) { col = 'var(--warn)'; msg = 'A bit high.'; note = 'Look at portion size and wastage before you raise the price.'; }
-          else                { col = 'var(--bad)';  msg = 'Too high.'; note = 'At this level the dish is barely paying for itself.'; }
+          else if (pct <= 40) { col = 'var(--warn)'; msg = 'A bit high. Aim for 35% or less.'; note = 'Look at portion size and wastage before you raise the price.'; }
+          else                { col = 'var(--bad)';  msg = 'Too high. Aim for 35% or less.'; note = 'At this level the dish is barely paying for itself.'; }
           /* above 35% but the person's own costs still leave a profit: say
              that, rather than "barely paying", which their figures contradict */
           if (pct > 35 && kitPct > 0 && profit > 0) note = 'Ingredients take a big share of the price. You still make a profit, but a small rise in ingredient rates would eat into it.';
@@ -2118,20 +2212,20 @@
           vEl.style.color = col;
           vEl.textContent = msg;
           sEl.textContent = note;
-          var f = Math.max(0, Math.min(100, pct));
-          var o = Math.max(0, Math.min(100 - f, kitPct));
-          food.style.width = f + '%';
-          ohBar.style.width = o + '%';
-          prof.style.width = (100 - f - o) + '%';
+          gauge(el('fcGauge'), pct, price, plate);
+          donut(el('vbChart'), el('vbLegend'), priceParts('dine', plate, price, c), price,
+                { big: pct.toFixed(0) + '%', small: 'food cost' });
+          el('vbHint').hidden = false;
         } else {
           pctEl.textContent = '—';
           pctEl.style.color = 'var(--ink)';
           vEl.style.color = 'var(--muted)';
           vEl.textContent = 'Enter a price to see your food cost.';
           sEl.textContent = '';
-          food.style.width = '0%';
-          ohBar.style.width = '0%';
-          prof.style.width = '0%';
+          gauge(el('fcGauge'), null);
+          donut(el('vbChart'), el('vbLegend'), [], 0, { big: '—', small: 'food cost' });
+          el('vbLegend').innerHTML = '';
+          el('vbHint').hidden = true;
         }
 
         /* delivery: shown only once a delivery price is entered */
@@ -2139,7 +2233,7 @@
         if (batch > 0 && c.dp > 0) {
           var dpf = dlvProfit(c.dp, plate, c);
           dEl.hidden = false;
-          dEl.textContent = 'On delivery apps at ' + money(c.dp) + ': ' +
+          dEl.textContent = 'On delivery at ' + money(c.dp) + ': ' +
             (dpf >= 0 ? money2(dpf) + ' left for you (' + pctText(dpf / c.dp * 100) + '%)'
                       : 'you lose ' + money2(-dpf)) +
             ' after ' + (c.pk > 0 ? money2(c.pk) + ' packaging' : 'packaging') +
@@ -2166,9 +2260,9 @@
             pctText(sg.dlv.pcts) + '% of the price, so no delivery price works. Bring them down to get one.';
         } else if (sg.dlv && !sg.dlv.bad) {
           el('suggDlv').textContent = money(sg.dlv.price);
-          noteBits.push('The delivery price also covers packaging and the app’s commission.');
+          noteBits.push('The delivery price also covers packaging and the delivery commission.');
         } else if (batch > 0) {
-          noteBits.push('Add packaging or app commission above to get a delivery app price too.');
+          noteBits.push('Add packaging or a delivery commission above to get a delivery price too.');
         }
         el('suggNote').textContent = noteBits.join(' ');
 
@@ -2176,118 +2270,302 @@
         return { list: list, batch: batch, n: n, plate: plate, price: price, oh: ohPct, cx: cxOf(c), mismatch: mismatch };
       }
 
-      /* Shared renderer for the step 4 report and the dish detail sheet, so the
-         two always read the same: a status pill, four headline tiles, the
-         ingredients by cost with their share of it, the batch total, and a bar
-         of where the menu price (and the delivery price) goes. */
-      var SPLIT_COL = { food: "var(--red)", lb: "#4f74d9", oh: "#9a9aa3", pk: "#b08a3e", ap: "#7a5ce0", pf: "var(--good)" };
-      function paintCosting(ids, rows, batch, n, plate, price, c) {
-        price = (isFinite(price) && price > 0) ? price : null;
-        var pct = (price && plate > 0) ? plate / price * 100 : null, bd = bandOf(pct);
-        var kitp = c.lb + c.oh;
-        var profit = price ? dineProfit(price, plate, c) : null;
-
-        var pill = el(ids.pill);
-        pill.className = "pill " + bd;
-        pill.textContent = !(plate > 0) ? "No costs yet" : pct === null ? "No price" : bd === "good" ? "Healthy" : bd === "warn" ? "Watch it" : "Too high";
-
-        function stat(label, val, small, cls) {
-          var w = document.createElement("div"); w.className = "ds-stat" + (cls ? " " + cls : "");
-          var x = document.createElement("span"); x.textContent = label;
-          var y = document.createElement("b"); y.textContent = val;
-          w.appendChild(x); w.appendChild(y);
-          if (small) { var z = document.createElement("small"); z.textContent = small; w.appendChild(z); }
-          return w;
+      /* ---- the 3D donut: where one portion's price goes ----
+         Used by the price step (updated in place on every keystroke, so the
+         slices glide instead of redrawing), the report and the dish detail.
+         Hover or tap a slice, or its legend row, and the black centre shows
+         that slice's rupees and share. With a mouse the chart tilts in 3D. */
+      var SPLIT_COL = { food: '#e31e24', lb: '#4f74d9', oh: '#9a9aa3', pk: '#c08a2e', ap: '#7a5ce0', pf: '#0f9d58' };
+      var DN_R = 78, DN_C = 2 * Math.PI * DN_R, SVGNS = 'http://www.w3.org/2000/svg';
+      var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function svgEl(tag, attrs) {
+        var e = document.createElementNS(SVGNS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        return e;
+      }
+      function donut(host, legend, parts, total, center) {
+        var st = host._dn;
+        if (!st || !host.contains(st.wrap)) {
+          host.innerHTML = '';
+          host.classList.add('dn-host');
+          var wrap = document.createElement('div'); wrap.className = 'dn3d';
+          var svg = svgEl('svg', { viewBox: '0 0 200 200', 'class': 'dn', role: 'img' });
+          svg.appendChild(svgEl('circle', { cx: 100, cy: 100, r: DN_R, 'class': 'dn-track' }));
+          var g = svgEl('g', { transform: 'rotate(-90 100 100)' });
+          svg.appendChild(g);
+          svg.appendChild(svgEl('circle', { cx: 100, cy: 100, r: 58, 'class': 'dn-mid' }));
+          var t1 = svgEl('text', { x: 100, y: 95, 'class': 'dn-big' });
+          var t2 = svgEl('text', { x: 100, y: 121, 'class': 'dn-small' });
+          svg.appendChild(t1); svg.appendChild(t2);
+          wrap.appendChild(svg); host.appendChild(wrap);
+          if (!REDUCED) {
+            wrap.addEventListener('pointermove', function (e) {
+              if (e.pointerType !== 'mouse') return;
+              var r = wrap.getBoundingClientRect();
+              var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+              wrap.style.transform = 'rotateX(' + (-y * 22).toFixed(1) + 'deg) rotateY(' + (x * 22).toFixed(1) + 'deg)';
+            });
+            wrap.addEventListener('pointerleave', function () { wrap.style.transform = ''; });
+          }
+          st = host._dn = { wrap: wrap, svg: svg, g: g, t1: t1, t2: t2, segs: {}, hot: null };
         }
-        var st = el(ids.stats); st.innerHTML = "";
-        st.appendChild(stat("Cost", money(plate), "per portion"));
-        st.appendChild(stat("Sells at", price ? money(price) : "—", price ? "menu price" : "not set"));
-        st.appendChild(stat("Food cost", pct === null ? "—" : pct.toFixed(1) + "%", "aim for 35% or less", pct === null ? "" : bd));
-        st.appendChild(stat("Profit", profit === null ? "—" : money(profit),
-          kitp > 0 ? "each, after " + (c.lb > 0 && c.oh > 0 ? "labour & overhead" : c.lb > 0 ? "labour" : "overhead")
-                   : (price ? "per portion" : ""),
-          profit !== null && profit < 0 ? "bad" : ""));
+        st.parts = parts; st.total = total; st.center = center; st.legend = legend;
 
-        var shown = rows.filter(function (r) { return (r.name || "").trim() || r.cost; });
-        var box = el(ids.rows); box.innerHTML = "";
-        shown.slice().sort(function (p, q) { return (q.cost || 0) - (p.cost || 0); }).forEach(function (r) {
-          var w = document.createElement("div"); w.className = "ds-ing" + (r.cost === null ? " bad" : "");
-          var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = r.name || "Ingredient";
-          var co = document.createElement("div"); co.className = "c"; co.textContent = r.cost ? money2(r.cost) : "—";
-          var how = document.createElement("div"); how.className = "how";
-          how.textContent = r.cost === null ? "Units do not match (" + r.qUnit + " used, bought per " + r.rUnit + ")"
-            : (r.qty ? r.qty + " " + r.qUnit + " × " : "") + "₹" + pctText(r.rate) + " / " + r.rUnit;
-          var share = (batch > 0 && r.cost) ? r.cost / batch * 100 : 0;
-          var sh = document.createElement("div"); sh.className = "sh"; sh.textContent = share ? Math.round(share) + "% of cost" : "";
-          var bar = document.createElement("div"); bar.className = "bar";
-          var bi = document.createElement("i"); bi.style.width = Math.max(share ? 2 : 0, share) + "%"; bar.appendChild(bi);
-          w.appendChild(nm); w.appendChild(co); w.appendChild(how); w.appendChild(sh); w.appendChild(bar);
-          box.appendChild(w);
+        var pos = parts.filter(function (p) { return p.v > 0; });
+        var sum = pos.reduce(function (s, p) { return s + p.v; }, 0);
+        var scale = Math.max(total || 0, sum) || 1;
+        var start = 0, seen = {};
+        pos.forEach(function (p) {
+          var len = p.v / scale * DN_C, gap = pos.length > 1 ? 1.6 : 0;
+          var c = st.segs[p.k];
+          if (!c) {
+            c = st.segs[p.k] = svgEl('circle', { cx: 100, cy: 100, r: DN_R, 'class': 'dn-seg' });
+            c.style.strokeDasharray = '0 ' + DN_C;
+            c.style.strokeDashoffset = -start;
+            c.addEventListener('pointerenter', function () { dnHot(st, p.k); });
+            c.addEventListener('pointerleave', function () { dnHot(st, null); });
+            c.addEventListener('click', function (e) { e.stopPropagation(); dnHot(st, st.hot === p.k ? null : p.k); });
+            st.g.appendChild(c);
+            c.getBoundingClientRect();   /* commit the empty state so the first draw sweeps round */
+          }
+          c.style.stroke = SPLIT_COL[p.k];
+          c.style.strokeDasharray = Math.max(0, len - gap).toFixed(2) + ' ' + DN_C.toFixed(2);
+          c.style.strokeDashoffset = (-start).toFixed(2);
+          var tt = c.querySelector('title') || c.appendChild(svgEl('title', {}));
+          tt.textContent = p.t + ': ' + money2(p.v);
+          start += len; seen[p.k] = 1;
         });
-        if (!shown.length) box.innerHTML = "<div class=\"ds-ing\"><div class=\"how\">No ingredients added yet.</div></div>";
+        Object.keys(st.segs).forEach(function (k) {
+          if (!seen[k]) { st.segs[k].remove(); delete st.segs[k]; }
+        });
+        st.svg.setAttribute('aria-label', parts.map(function (p) { return p.t + ' ' + money2(p.v); }).join(', '));
 
-        var foot = el(ids.foot); foot.innerHTML = "";
-        function line(t, v, cls) {
-          var dv = document.createElement("div"); if (cls) dv.className = cls;
-          var x = document.createElement("span"); x.textContent = t;
-          var y = document.createElement("span"); y.textContent = v;
-          dv.appendChild(x); dv.appendChild(y); foot.appendChild(dv);
-        }
-        line("Whole batch · " + n + (n === 1 ? " portion" : " portions"), money(batch), "tot");
-        if (n > 1) line("Cost of one portion", money(plate));
-        if (profit !== null && plate > 0 && n > 1) line("Profit on the whole batch", money(profit * n));
-
-        /* where the price goes */
-        var sp = el(ids.split); sp.innerHTML = "";
-        function split(title, total, parts) {
-          var wrap = document.createElement("div"); wrap.className = "split";
-          var h = document.createElement("div"); h.className = "split-h";
-          var ht = document.createElement("span"); ht.textContent = title;
-          var hv = document.createElement("b"); hv.textContent = money(total);
-          h.appendChild(ht); h.appendChild(hv); wrap.appendChild(h);
-          var costSum = parts.reduce(function (s, p) { return s + (p.k === "pf" ? 0 : p.v); }, 0);
-          var scale = Math.max(total, costSum);
-          var sb = document.createElement("div"); sb.className = "sbar";
+        if (legend) {
+          legend.innerHTML = '';
+          legend.classList.add('dn-legend');
           parts.forEach(function (p) {
-            if (!(p.v > 0)) return;
-            var i = document.createElement("i"); i.style.width = (p.v / scale * 100) + "%"; i.style.background = SPLIT_COL[p.k];
-            i.title = p.t; sb.appendChild(i);
-          });
-          wrap.appendChild(sb);
-          parts.forEach(function (p) {
-            var loss = p.k === "pf" && p.v < 0;
-            var r = document.createElement("div"); r.className = "srow" + (p.k === "pf" ? " pf" : "") + (loss ? " loss" : "");
-            var d = document.createElement("i"); d.style.background = loss ? "var(--bad)" : SPLIT_COL[p.k];
-            var t = document.createElement("span"); t.textContent = loss ? "Loss" : p.t;
-            var v = document.createElement("b"); v.textContent = loss ? "−" + money2(-p.v) : money2(p.v);
-            var pc = document.createElement("em"); pc.textContent = pctText(Math.abs(p.v) / total * 100) + "%";
+            var loss = p.k === 'pf' && p.v < 0;
+            var r = document.createElement('div');
+            r.className = 'srow' + (p.k === 'pf' ? ' pf' : '') + (loss ? ' loss' : '');
+            r.setAttribute('data-k', p.k);
+            var d = document.createElement('i'); d.style.background = loss ? 'var(--bad)' : SPLIT_COL[p.k];
+            var t = document.createElement('span'); t.textContent = loss ? 'You lose' : p.t;
+            var v = document.createElement('b'); v.textContent = loss ? '−' + money2(-p.v) : money2(p.v);
+            var pc = document.createElement('em'); pc.textContent = total > 0 ? pctText(Math.abs(p.v) / total * 100) + '%' : '';
             r.appendChild(d); r.appendChild(t); r.appendChild(v); r.appendChild(pc);
-            wrap.appendChild(r);
+            r.addEventListener('pointerenter', function () { dnHot(st, p.v > 0 ? p.k : null); });
+            r.addEventListener('pointerleave', function () { dnHot(st, null); });
+            legend.appendChild(r);
           });
-          sp.appendChild(wrap);
         }
+        dnHot(st, st.hot && seen[st.hot] ? st.hot : null);
+      }
+      function dnHot(st, k) {
+        st.hot = k;
+        st.svg.classList.toggle('has-hot', !!k);
+        Object.keys(st.segs).forEach(function (s) { st.segs[s].classList.toggle('on', s === k); });
+        if (st.legend) {
+          st.legend.classList.toggle('has-hot', !!k);
+          [].forEach.call(st.legend.children, function (r) { r.classList.toggle('on', r.getAttribute('data-k') === k); });
+        }
+        var p = k && st.parts.filter(function (x) { return x.k === k; })[0];
+        if (p) {
+          st.t1.textContent = money(p.v);
+          st.t2.textContent = p.short || p.t;
+        } else {
+          st.t1.textContent = st.center.big;
+          st.t2.textContent = st.center.small;
+        }
+      }
+
+      /* ---- food cost gauge ----
+         The bare number "74%" meant little on its own. The gauge puts it on
+         a scale people already know: green up to 35%, amber to 40%, red past
+         it, with a pin that slides to the dish's figure. */
+      var FCG_MAX = 60;
+      function gauge(host, pct, price, plate) {
+        var st = host._g;
+        if (!st) {
+          host.innerHTML = '';
+          host.className = 'fcg';
+          var tr = document.createElement('div'); tr.className = 'fcg-track';
+          [[35, '#0f9d58'], [5, '#d98600'], [20, '#e31e24']].forEach(function (z) {
+            var i = document.createElement('i'); i.style.width = (z[0] / FCG_MAX * 100) + '%'; i.style.background = z[1]; tr.appendChild(i);
+          });
+          var pin = document.createElement('span'); pin.className = 'fcg-pin'; pin.style.left = '0%';
+          var pb = document.createElement('b'); pin.appendChild(pb); tr.appendChild(pin);
+          var ticks = document.createElement('div'); ticks.className = 'fcg-ticks';
+          [[0, '0%'], [35, '35%'], [40, '40%'], [FCG_MAX, '60%+']].forEach(function (t) {
+            var s = document.createElement('span'); s.style.left = (t[0] / FCG_MAX * 100) + '%'; s.textContent = t[1]; ticks.appendChild(s);
+          });
+          var cap = document.createElement('p'); cap.className = 'fcg-cap';
+          host.appendChild(tr); host.appendChild(ticks); host.appendChild(cap);
+          st = host._g = { pin: pin, pb: pb, cap: cap };
+          pin.getBoundingClientRect();
+        }
+        if (pct === null || !isFinite(pct)) {
+          host.hidden = true; return;
+        }
+        host.hidden = false;
+        var at = Math.min(pct, FCG_MAX) / FCG_MAX * 100;
+        st.pin.style.left = at + '%';
+        /* keep the label inside the card at either end of the scale */
+        st.pb.style.transform = 'translateX(' + (at > 88 ? -88 : at < 10 ? -12 : -50) + '%)';
+        st.pb.textContent = pct.toFixed(1) + '%';
+        var fair = price * .35;
+        st.cap.innerHTML = 'Food cost is the share of the menu price spent on ingredients: <b>' + escHtml(money2(plate)) +
+          ' of ' + escHtml(money(price)) + '</b>. Most restaurants aim for <b>28% to 35%</b>' +
+          (pct > 35 ? ', which here would be ' + escHtml(money2(fair)) + ' or less.' : '.');
+      }
+
+      function bandWord(pct) {
+        return pct === null ? 'No price' : pct <= 35 ? 'Healthy' : pct <= 40 ? 'Watch it' : 'Too high';
+      }
+      function setPill(pill, plate, pct) {
+        pill.className = 'pill ' + bandOf(pct);
+        pill.textContent = !(plate > 0) ? 'No costs yet' : bandWord(pct);
+      }
+
+      /* The parts of one portion's price, for a channel: dine-in or delivery. */
+      function priceParts(ch, plate, price, c) {
+        if (ch === 'dlv') {
+          var dp = c.dp, kit = c.lb + c.oh, a = [{ k: 'food', t: 'Ingredients', v: plate }];
+          if (c.pk > 0) a.push({ k: 'pk', t: 'Packaging', v: c.pk });
+          if (c.ap > 0) a.push({ k: 'ap', t: 'Commission (' + pctText(c.ap) + '%)', short: 'Commission', v: dp * c.ap / 100 });
+          if (kit > 0) a.push({ k: 'lb', t: 'Labour & overhead (' + pctText(kit) + '%)', short: 'Labour & overhead', v: dp * kit / 100 });
+          a.push({ k: 'pf', t: 'Your profit', v: dlvProfit(dp, plate, c) });
+          return a;
+        }
+        var b = [{ k: 'food', t: 'Ingredients', v: plate }];
+        if (c.lb > 0) b.push({ k: 'lb', t: 'Labour (' + pctText(c.lb) + '%)', short: 'Labour', v: price * c.lb / 100 });
+        if (c.oh > 0) b.push({ k: 'oh', t: 'Overhead (' + pctText(c.oh) + '%)', short: 'Overhead', v: price * c.oh / 100 });
+        b.push({ k: 'pf', t: 'Your profit', v: dineProfit(price, plate, c) });
+        return b;
+      }
+
+      /* Shared renderer for the step 4 report and the dish detail sheet, in
+         the shape of the T3 audit report: an interactive chart beside a plain
+         sentence, the food cost gauge and four stat cards; then the
+         ingredients by cost, each bar filling in turn. */
+      function paintCosting(host, rows, batch, n, plate, price, c) {
+        price = (isFinite(price) && price > 0) ? price : null;
+        var pct = (price && plate > 0) ? plate / price * 100 : null;
+        var profit = price ? dineProfit(price, plate, c) : null;
+        var kitp = c.lb + c.oh;
+        host.innerHTML = '';
+
+        function div(cls, parent) { var d = document.createElement('div'); if (cls) d.className = cls; if (parent) parent.appendChild(d); return d; }
+
+        var hero = div('cz-hero', host);
+        var chart = div('cz-chart', hero), side = div('cz-side', hero);
+
+        /* sentence first: what the numbers mean, in words */
+        var sum = document.createElement('p'); sum.className = 'cz-sum';
+        if (!(plate > 0)) {
+          sum.textContent = 'Add ingredients with a rate and an amount to see what this dish costs.';
+        } else if (!price) {
+          sum.innerHTML = 'One portion costs <b>' + escHtml(money2(plate)) + '</b> in ingredients. Add a menu price to see your food cost and profit.';
+        } else {
+          var word = pct <= 35 ? 'healthy' : pct <= 40 ? 'a little high' : 'too high';
+          sum.innerHTML = 'Ingredients take <b>' + escHtml(money2(plate)) + '</b> of your <b>' + escHtml(money(price)) + '</b> menu price, ' +
+            '<b>' + pct.toFixed(1) + '%</b>. That is ' + word + '. ' +
+            (profit >= 0 ? 'You keep <b>' + escHtml(money2(profit)) + '</b> a portion' + (kitp > 0 ? ' after labour and overhead.' : '.')
+                         : 'You <b>lose ' + escHtml(money2(-profit)) + '</b> on every portion.');
+        }
+        side.appendChild(sum);
+        if (price && plate > 0) gauge(div('', side), pct, price, plate);
+
+        var stats = div('cz-stats', side);
+        function stat(v, l, cls, i) {
+          var s = div('cz-stat' + (cls ? ' ' + cls : ''), stats);
+          s.style.animationDelay = (i * 70) + 'ms';
+          var b = document.createElement('b'); b.textContent = v;
+          var sp = document.createElement('span'); sp.textContent = l;
+          s.appendChild(b); s.appendChild(sp);
+        }
+        stat(money(plate), 'Cost of one portion', '', 0);
+        stat(price ? money(price) : '—', price ? 'Menu price' : 'No menu price yet', '', 1);
+        stat(profit === null ? '—' : money(profit), 'Profit per portion', profit === null ? '' : profit < 0 ? 'bad' : 'good', 2);
+        stat(money(batch), 'Whole batch · ' + n + (n === 1 ? ' portion' : ' portions'), '', 3);
+
+        /* the chart, with a Dine-in / Delivery switch when there is a delivery price */
+        var legend = document.createElement('div');
         if (price && plate > 0) {
-          var dine = [{ k: "food", t: "Ingredients", v: plate }];
-          if (c.lb > 0) dine.push({ k: "lb", t: "Labour (" + pctText(c.lb) + "%)", v: price * c.lb / 100 });
-          if (c.oh > 0) dine.push({ k: "oh", t: "Overhead (" + pctText(c.oh) + "%)", v: price * c.oh / 100 });
-          dine.push({ k: "pf", t: "Your profit", v: profit });
-          split("Where the menu price goes", price, dine);
+          var dnHost = document.createElement('div');
+          var ch = 'dine';
+          var showCh = function () {
+            var tot = ch === 'dlv' ? c.dp : price;
+            donut(dnHost, legend, priceParts(ch, plate, price, c), tot,
+                  { big: (plate / tot * 100).toFixed(0) + '%', small: 'food cost' });
+          };
+          if (c.dp > 0) {
+            var tabs = div('cz-tabs', chart);
+            tabs.setAttribute('role', 'tablist');
+            [['dine', 'Dine-in ' + money(price)], ['dlv', 'Delivery ' + money(c.dp)]].forEach(function (t) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.textContent = t[1];
+              b.className = t[0] === ch ? 'on' : '';
+              b.setAttribute('role', 'tab');
+              b.addEventListener('click', function () {
+                ch = t[0];
+                [].forEach.call(tabs.children, function (x) { x.classList.toggle('on', x === b); });
+                showCh();
+              });
+              tabs.appendChild(b);
+            });
+          }
+          chart.appendChild(dnHost);
+          var hint = div('cz-hint', chart);
+          hint.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5l4.5 1a2 2 0 0 1 1.5 2.2L18 19a3 3 0 0 1-3 2.5h-3.6a3 3 0 0 1-2.4-1.2L5.5 16a1.6 1.6 0 0 1 2.3-2.2L9 15" /></svg>Hover or tap a slice to see it';
+          chart.appendChild(legend);
+          showCh();
+        } else {
+          hero.classList.add('no-chart');
+          chart.remove();
         }
-        if (c.dp > 0 && plate > 0) {
-          var dl = [{ k: "food", t: "Ingredients", v: plate }];
-          if (c.pk > 0) dl.push({ k: "pk", t: "Packaging", v: c.pk });
-          if (c.ap > 0) dl.push({ k: "ap", t: "App commission (" + pctText(c.ap) + "%)", v: c.dp * c.ap / 100 });
-          if (kitp > 0) dl.push({ k: "lb", t: "Labour & overhead", v: c.dp * kitp / 100 });
-          dl.push({ k: "pf", t: "Your profit", v: dlvProfit(c.dp, plate, c) });
-          split("On delivery apps", c.dp, dl);
+
+        /* ingredients, dearest first */
+        var lab = div('ds-label', host);
+        lab.innerHTML = '<span>Ingredients</span><span>for the whole batch</span>';
+        var box = div('ds-ings', host);
+        var shown = rows.filter(function (r) { return (r.name || '').trim() || r.cost; });
+        shown.slice().sort(function (p, q) { return (q.cost || 0) - (p.cost || 0); }).forEach(function (r, i) {
+          var w = div('ds-ing' + (r.cost === null ? ' bad' : ''), box);
+          w.style.animationDelay = (120 + i * 60) + 'ms';
+          var nm = div('nm', w); nm.textContent = r.name || 'Ingredient';
+          var co = div('c', w); co.textContent = r.cost ? money2(r.cost) : '—';
+          var how = div('how', w);
+          how.textContent = r.cost === null ? 'Units do not match (' + r.qUnit + ' used, bought per ' + r.rUnit + ')'
+            : (r.qty ? r.qty + ' ' + r.qUnit + ' × ' : '') + '₹' + pctText(r.rate) + ' / ' + r.rUnit;
+          var share = (batch > 0 && r.cost) ? r.cost / batch * 100 : 0;
+          var sh = div('sh', w); sh.textContent = share ? (share < 1 ? 'under 1%' : Math.round(share) + '%') + ' of cost' : '';
+          var bar = div('bar', w);
+          var bi = document.createElement('i'); bi.style.width = Math.max(share ? 2 : 0, share) + '%';
+          bi.style.animationDelay = (250 + i * 60) + 'ms';
+          bar.appendChild(bi);
+          if (r.cost && n > 0) w.title = r.name + ': ' + money2(r.cost / n) + ' a portion';
+        });
+        if (!shown.length) box.innerHTML = '<div class="ds-ing"><div class="how">No ingredients added yet.</div></div>';
+
+        var foot = div('ds-foot', host);
+        var tl = div('tot', foot);
+        tl.innerHTML = '<span></span><span></span>';
+        tl.firstChild.textContent = 'Whole batch · ' + n + (n === 1 ? ' portion' : ' portions');
+        tl.lastChild.textContent = money(batch);
+        if (profit !== null && plate > 0 && n > 1) {
+          var pl = div('', foot); pl.innerHTML = '<span>Profit on the whole batch</span><span></span>';
+          pl.lastChild.textContent = money(profit * n);
         }
       }
 
       function buildReport(list, batch, n, plate, price, c) {
-        el("repDish").textContent = dishName() || "Untitled dish";
-        el("repYield").textContent = "Makes " + n + (n === 1 ? " portion" : " portions");
-        paintCosting({ pill: "repPill", stats: "repStats", rows: "repRows", foot: "repTotals", split: "repSplit" },
-                     list, batch, n, plate, price, c);
+        el('repDish').textContent = dishName() || 'Untitled dish';
+        el('repYield').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions');
+        var pr = (isFinite(price) && price > 0) ? price : null;
+        setPill(el('repPill'), plate, pr && plate > 0 ? plate / pr * 100 : null);
+        /* calc() runs on every keystroke; only draw the report while it is on screen */
+        if (current !== LAST) return;
+        paintCosting(el('repCosting'), list, batch, n, plate, price, c);
       }
 
       function reportText() {
@@ -2313,9 +2591,9 @@
                  money(dineProfit(s.price, s.plate, c)));
           if (c.dp > 0) {
             L.push('');
-            L.push('Delivery app price: ' + money(c.dp));
+            L.push('Delivery price: ' + money(c.dp));
             if (c.pk > 0) L.push('Packaging: ' + money2(c.pk));
-            if (c.ap > 0) L.push('App commission (' + pctText(c.ap) + '%): ' + money2(c.dp * c.ap / 100));
+            if (c.ap > 0) L.push('Delivery commission (' + pctText(c.ap) + '%): ' + money2(c.dp * c.ap / 100));
             L.push('Profit per delivery portion: ' + money(dlvProfit(c.dp, s.plate, c)));
           }
         }
@@ -3055,12 +3333,11 @@
         var price = (d.price && isFinite(d.price) && d.price > 0) ? d.price : null;
         el('dsSub').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions') +
           (rows.length ? ' · ' + rows.length + (rows.length === 1 ? ' ingredient' : ' ingredients') : '');
-        el('dsBatchNote').textContent = 'for the whole batch';
-        paintCosting({ pill: 'dsPill', stats: 'dsStats', rows: 'dsRows', foot: 'dsTotals', split: 'dsSplit' },
-                     rows, batch, n, plate, price, costsOf(d));
-
+        setPill(el('dsPill'), plate, price && plate > 0 ? plate / price * 100 : null);
         el('dsConfirm').classList.remove('on');
+        /* shown first, so the chart's sweep and the bars' fill play on screen */
         showSheet('sheetDish');
+        paintCosting(el('dsCosting'), rows, batch, n, plate, price, costsOf(d));
       }
 
       el('dsEdit').addEventListener('click', function () {
@@ -3337,39 +3614,27 @@
           b0.addEventListener('click', function () { openIng(null); });
           e0.appendChild(b0);
           box.appendChild(e0);
-          el('ingCats').innerHTML = ''; el('ingCats').hidden = true;
+          el('catDD').hidden = true;
           return;
         }
         var q = (el('ingQ').value || '').trim().toLowerCase();
         var bySearch = keys.filter(function (k) { return !q || k.indexOf(q) >= 0; });
 
-        /* category chips: only the categories that have something in them */
+        /* category filter: every category, with how many ingredients each holds */
         var counts = {};
         bySearch.forEach(function (k) { var c = catOf(pantry[k]); counts[c] = (counts[c] || 0) + 1; });
-        if (ingCat !== 'all' && !counts[ingCat]) ingCat = 'all';
-        var bar = el('ingCats');
-        bar.innerHTML = '';
-        var present = CATS.filter(function (c) { return counts[c[0]]; });
-        bar.hidden = present.length < 2 && ingCat === 'all';
-        [['all', 'All', bySearch.length]].concat(present.map(function (c) { return [c[0], c[0], counts[c[0]]]; }))
-          .forEach(function (c) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'chip' + (ingCat === c[0] ? ' on' : '');
-            b.setAttribute('aria-pressed', ingCat === c[0] ? 'true' : 'false');
-            b.textContent = c[1];
-            var k = document.createElement('span'); k.className = 'k'; k.textContent = c[2];
-            b.appendChild(k);
-            b.addEventListener('click', function () { ingCat = c[0]; paintIngredients(); });
-            bar.appendChild(b);
-          });
+        el('catDD').hidden = false;
+        paintCatList(counts, bySearch.length);
 
         var shown = bySearch.filter(function (k) { return ingCat === 'all' || catOf(pantry[k]) === ingCat; });
         var card = document.createElement('div');
         card.className = 'card';
         if (!shown.length) {
-          card.innerHTML = '<p style="color:var(--muted);font-size:13.5px;font-weight:500">No ingredient matches “' +
-            q.replace(/[<>&"]/g, '') + '”.</p>';
+          var why = document.createElement('p');
+          why.style.cssText = 'color:var(--muted);font-size:13.5px;font-weight:500';
+          why.textContent = q ? 'No ingredient matches “' + q + '”' + (ingCat !== 'all' ? ' in ' + ingCat : '') + '.'
+                              : 'Nothing in ' + ingCat + ' yet. Edit an ingredient to move it here.';
+          card.appendChild(why);
         }
         /* grouped by category, in the fixed category order, A to Z inside each */
         var rank = {};
@@ -3425,6 +3690,48 @@
         box.appendChild(card);
       }
       var ingCat = 'all';
+      function paintCatList(counts, total) {
+        var list = el('catList');
+        list.innerHTML = '';
+        [['all', 'All categories', total, '#111']].concat(CATS.map(function (c) { return [c[0], c[0], counts[c[0]] || 0, c[1]]; }))
+          .forEach(function (c) {
+            var o = document.createElement('button');
+            o.type = 'button'; o.className = 'catdd-opt';
+            o.setAttribute('role', 'option');
+            o.setAttribute('aria-selected', ingCat === c[0] ? 'true' : 'false');
+            if (!c[2] && c[0] !== 'all') o.style.opacity = '.5';
+            var d = document.createElement('i'); d.style.background = c[3];
+            var t = document.createElement('span'); t.textContent = c[1];
+            var n = document.createElement('em'); n.textContent = c[2];
+            o.appendChild(d); o.appendChild(t); o.appendChild(n);
+            o.addEventListener('click', function () { ingCat = c[0]; closeCats(true); paintIngredients(); });
+            list.appendChild(o);
+          });
+        var btn = el('catBtn');
+        btn.classList.toggle('set', ingCat !== 'all');
+        el('catLbl').innerHTML = ingCat === 'all' ? 'All<span class="lbl-long"> categories</span>' : escHtml(ingCat);
+      }
+      function openCats() {
+        el('catList').hidden = false;
+        el('catBtn').setAttribute('aria-expanded', 'true');
+        var sel = el('catList').querySelector('[aria-selected="true"]') || el('catList').firstChild;
+        if (sel) sel.focus();
+      }
+      function closeCats(refocus) {
+        if (el('catList').hidden) return;
+        el('catList').hidden = true;
+        el('catBtn').setAttribute('aria-expanded', 'false');
+        if (refocus) el('catBtn').focus();
+      }
+      el('catBtn').addEventListener('click', function () { el('catList').hidden ? openCats() : closeCats(); });
+      el('catList').addEventListener('keydown', function (e) {
+        var opts = [].slice.call(this.children), i = opts.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus(); }
+        else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeCats(true); }
+        else if (e.key === 'Tab') closeCats();
+      });
+      document.addEventListener('click', function (e) { if (!el('catDD').contains(e.target)) closeCats(); });
       el('ingQ').addEventListener('input', paintIngredients);
       (function () {
         var s = el('igCat');
@@ -3575,16 +3882,54 @@
           var ws = X.utils.aoa_to_sheet(data);
           ws['!cols'] = [{ wch: 28 }, { wch: 12 }, { wch: 10 }, { wch: 22 }];
           /* a second sheet lists the categories, so people can copy the exact words */
-          var cs = X.utils.aoa_to_sheet([['Categories you can use']].concat(CATS.map(function (c) { return [c[0]]; })));
-          cs['!cols'] = [{ wch: 26 }];
+          var cs = X.utils.aoa_to_sheet([['Categories', 'Units']].concat(CATS.map(function (c, i) { return [c[0], UNIT_LIST[i] || '']; })));
+          cs['!cols'] = [{ wch: 26 }, { wch: 10 }];
           var wb = X.utils.book_new();
           X.utils.book_append_sheet(wb, ws, 'Ingredients');
           X.utils.book_append_sheet(wb, cs, 'Categories');
-          X.writeFile(wb, have.length ? 'my-ingredients.xlsx' : 'ingredients-template.xlsx');
+          saveXlsxWithLists(X, wb, have.length ? 'my-ingredients.xlsx' : 'ingredients-template.xlsx');
         }, function () {
           el('imErr').textContent = 'Could not load the Excel tools. Check your connection and try again.';
         }).then(function () { b.disabled = false; });
       });
+
+      /* Unit and Category are pick-lists in the downloaded file, so nobody can
+         type "pinch" or "Misc stuff". The free SheetJS build cannot write
+         Excel data validation, so the rules are added to the sheet XML inside
+         the .xlsx (a zip) before it is saved. The lists point at the
+         Categories sheet, which also keeps "&" out of a literal list. */
+      var UNIT_LIST = ['kg', 'g', 'litre', 'ml', 'piece', 'dozen'];
+      function saveXlsxWithLists(X, wb, name) {
+        var out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+        try {
+          var zip = X.CFB.read(new Uint8Array(out), { type: 'array' });
+          var path = '/xl/worksheets/sheet1.xml';
+          var ent = X.CFB.find(zip, path);
+          var xml = new TextDecoder('utf-8').decode(ent.content);
+          var last = CATS.length + 1, rows = 1000;
+          function dv(col, ref, title, msg) {
+            return '<dataValidation type="list" allowBlank="1" showInputMessage="1" showErrorMessage="1" errorStyle="stop"' +
+              ' errorTitle="' + title + '" error="' + msg + '" promptTitle="' + title + '" prompt="Pick from the list"' +
+              ' sqref="' + col + '2:' + col + rows + '"><formula1>' + ref + '</formula1></dataValidation>';
+          }
+          var rules = '<dataValidations count="2">' +
+            dv('C', 'Categories!$B$2:$B$' + (UNIT_LIST.length + 1), 'Unit', 'Choose kg, g, litre, ml, piece or dozen from the list.') +
+            dv('D', 'Categories!$A$2:$A$' + last, 'Category', 'Choose a category from the list.') +
+            '</dataValidations>';
+          /* schema order: dataValidations sit after sheetData and before pageMargins */
+          xml = xml.indexOf('<pageMargins') >= 0 ? xml.replace('<pageMargins', rules + '<pageMargins')
+                                                    : xml.replace('</sheetData>', '</sheetData>' + rules);
+          X.CFB.utils.cfb_add(zip, path, new TextEncoder().encode(xml));
+          out = X.CFB.write(zip, { fileType: 'zip', type: 'array' });
+        } catch (e) {
+          if (window.console) console.warn('dropdowns not added:', e);   /* the plain file still works */
+        }
+        var blob = new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
 
       el('imFile').addEventListener('change', function () {
         var f = this.files && this.files[0];
@@ -3840,7 +4185,7 @@
       el('btnExport').addEventListener('click', function () {
         if (!dishes.length) { toast('Nothing to export yet.', 'bad'); return; }
         var head = ['Dish', 'Portions per batch', 'Cost per portion', 'Menu price', 'Labour %', 'Overhead %', 'Margin per portion', 'Food cost %',
-                    'Delivery app price', 'Packaging per portion', 'App commission %', 'Delivery margin per portion', 'Ingredients'];
+                    'Delivery price', 'Packaging per portion', 'Delivery commission %', 'Delivery margin per portion', 'Ingredients'];
         var lines = [head.map(csvCell).join(',')];
         dishes.forEach(function (d) {
           var pct = pctOf(d), mg = marginOf(d), c = costsOf(d), dm = dlvMarginOf(d);
