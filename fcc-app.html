@@ -780,6 +780,36 @@
     .totals div:last-child { border-bottom: 0; }
     .totals div span:first-child { color: var(--muted); font-weight: 600; }
 
+    /* ---- dish detail sheet: headline numbers first, then what drives them ---- */
+    @media (min-width: 900px) { #sheetDish { width: 580px; } }
+    .ds-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .ds-head .pill { flex: none; margin-top: 2px; }
+    .ds-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 16px; }
+    @media (min-width: 520px) { .ds-stats { grid-template-columns: repeat(4, 1fr); } }
+    .ds-stat { background: var(--bg); border-radius: 12px; padding: 11px 12px; min-width: 0; }
+    .ds-stat span { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .ds-stat b { display: block; font-size: 18px; font-weight: 800; margin-top: 4px; letter-spacing: -.01em; white-space: nowrap; }
+    .ds-stat small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+    .ds-stat.good b { color: var(--good); } .ds-stat.warn b { color: var(--warn); } .ds-stat.bad b { color: var(--bad); }
+    .ds-label {
+      display: flex; justify-content: space-between; gap: 10px; margin: 20px 0 4px;
+      font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 700;
+    }
+    .ds-label span:last-child { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 11.5px; }
+    .ds-ing { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .ds-ing .nm { font-size: 14px; font-weight: 700; word-break: break-word; }
+    .ds-ing .how { font-size: 12px; color: var(--muted); font-weight: 500; grid-column: 1; }
+    .ds-ing .c { font-size: 14px; font-weight: 800; text-align: right; white-space: nowrap; }
+    .ds-ing .sh { font-size: 11px; color: var(--muted); font-weight: 600; text-align: right; }
+    .ds-ing .bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--bg); margin-top: 6px; overflow: hidden; }
+    .ds-ing .bar i { display: block; height: 100%; background: var(--red); opacity: .75; border-radius: 4px; }
+    .ds-ing.bad .how { color: var(--bad); font-weight: 600; }
+    .ds-foot { margin-top: 6px; }
+    .ds-foot div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 13.5px; font-weight: 700; }
+    .ds-foot div span:first-child { color: var(--muted); font-weight: 600; }
+    .ds-foot div.tot { border-top: 2px solid var(--ink); margin-top: 4px; padding-top: 10px; font-size: 15px; font-weight: 800; }
+    .ds-foot div.tot span:first-child { color: var(--ink); font-weight: 800; }
+
     .sheetacts { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
     .sheetacts .btn { flex: 1 1 auto; min-width: 96px; }
     .confirm {
@@ -902,6 +932,42 @@
       font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--good);
     }
     .row .saved-hint[hidden] { display: none; }
+
+    /* searchable ingredient dropdown */
+    .row.combo-open { z-index: 20; }
+    .combo { position: relative; }
+    .combo input { padding-right: 40px !important; scroll-margin-top: 76px; }
+    .combo-btn {
+      position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+      width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer;
+      display: grid; place-items: center; color: var(--muted); border-radius: 8px;
+    }
+    .combo-btn:hover { background: var(--bg); color: var(--ink); }
+    .combo-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
+    .row.combo-open .combo-btn svg { transform: rotate(180deg); }
+    .combo-list {
+      position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+      min-width: 240px;
+      max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
+      z-index: 30;   /* above the rate box beside it, which is positioned too */
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
+      padding: 4px;
+    }
+    .combo-head {
+      position: sticky; top: -4px; background: var(--card);
+      font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+      font-weight: 700; padding: 8px 10px 6px; margin: -4px -4px 2px; border-bottom: 1px solid var(--line);
+    }
+    .combo-opt {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 10px; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600;
+    }
+    .combo-opt:hover, .combo-opt.on { background: rgba(227,30,36,.07); }
+    .combo-opt .cn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .combo-opt .cn mark { background: none; color: var(--red); font-weight: 800; }
+    .combo-opt .cp { flex: none; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+    .combo-empty { padding: 12px 10px; font-size: 12.5px; color: var(--muted); font-weight: 500; line-height: 1.45; }
     .row .duo { display: grid; grid-template-columns: 1fr 92px; gap: 8px; }
     .row .duo .rupee input { width: 100%; }
     .row .rowcost {
@@ -960,6 +1026,14 @@
     .suggest > span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
     .suggest > b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
     .suggest .btn { margin-left: auto; }
+    .suggest + .suggest { margin-top: 8px; }
+    .grp-h { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+    .grp-h em {
+      display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 20px;
+      background: var(--bg); color: var(--muted); font-size: 10px; font-weight: 700;
+      font-style: normal; letter-spacing: .04em;
+    }
+    .verdictbox .vnote.dlv { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; color: var(--ink); }
 
     .verdictbox {
       background: var(--card); border: 1px solid var(--line);
@@ -1063,6 +1137,44 @@
     .named.ing { cursor: pointer; }
     .named.ing:hover .n { color: var(--red); }
     .ig-duo { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+    #ingCats { margin-bottom: 12px; }
+    @media (min-width: 560px) { #ingCats { flex-wrap: wrap; overflow: visible; } }
+    #ingCats .chip .k { font-weight: 600; opacity: .6; margin-left: 5px; }
+    .ing-grp { display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+      padding: 16px 0 6px; border-bottom: 1px solid var(--line); }
+    .ing-grp:first-child { padding-top: 0; }
+    .ing-grp .k { font-weight: 600; letter-spacing: 0; text-transform: none; }
+    .ing-grp::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--muted)); margin-right: 8px; flex: none; align-self: center; }
+    .ing-grp > span:first-of-type { flex: 1; }
+    .ing-acts { display: flex; gap: 8px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+    .ing-acts .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (max-width: 599px) {
+      .ing-head { flex-direction: column; }
+      .ing-acts { width: 100%; justify-content: stretch; }
+      .ing-acts .btn { flex: 1 1 0; }
+    }
+
+    /* bulk import sheet */
+    @media (min-width: 900px) { #sheetImport { width: 580px; } }
+    .im-steps { margin: 14px 0 0 18px; display: grid; gap: 9px; font-size: 13.5px; line-height: 1.5; color: var(--muted); font-weight: 500; }
+    .im-steps b { color: var(--ink); font-weight: 700; }
+    #imPickLbl { cursor: pointer; }
+    .im-sum { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .im-sum span { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 20px; background: var(--bg); }
+    .im-sum .new { background: rgba(15,157,88,.12); color: var(--good); }
+    .im-sum .upd { background: rgba(217,134,0,.14); color: var(--warn); }
+    .im-sum .bad { background: rgba(227,30,36,.10); color: var(--bad); }
+    .im-list { margin-top: 10px; max-height: 44vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; }
+    .im-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+    .im-row:last-child { border-bottom: 0; }
+    .im-row .nm { font-weight: 700; word-break: break-word; }
+    .im-row .pr { font-weight: 700; white-space: nowrap; text-align: right; }
+    .im-row .st { grid-column: 1 / -1; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .im-row.new .st { color: var(--good); }
+    .im-row.upd .st { color: var(--warn); }
+    .im-row.bad { background: rgba(227,30,36,.04); }
+    .im-row.bad .st { color: var(--bad); }
 
     .subhead {
       font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
@@ -1282,7 +1394,6 @@
           <h2>What goes into it?</h2>
           <p class="lead">Enter the rate you buy at, then how much you use in the whole batch. We do the maths.</p>
           <div id="rows"></div>
-          <datalist id="pantryList"></datalist>
           <p class="err" id="errRows"></p>
           <div style="margin-top:12px">
             <button class="btn ghost" id="addRow" type="button">+ Add ingredient</button>
@@ -1296,39 +1407,73 @@
         <!-- STEP 3 -->
         <div class="step" data-step="3">
           <h2>What do you charge?</h2>
-          <p class="lead">Enter your menu price per portion. No price yet? The suggestion below works one out for you.</p>
+          <p class="lead">Add your other costs and the profit you want. We suggest a price, then you enter the price you will charge.</p>
 
-          <div class="fld">
-            <label for="sellPrice">Menu price for one portion</label>
-            <div class="rupee"><span>&#8377;</span><input type="number" id="sellPrice" value="400" min="0" step="any" placeholder="0" class="narrow" /></div>
-            <p class="hint">Use the price before GST.</p>
+          <!-- Order is costs -> profit -> suggestion -> your price, so the
+               suggestion is always built from everything above it. Labour and
+               overhead are % of the price, never rupees, because a rupee figure
+               is wrong the moment the price changes. Packaging is rupees: a box
+               costs the same whatever the dish sells for. -->
+          <div class="subfld">
+            <div class="grp-h">Kitchen costs <em>optional</em></div>
+            <div class="fld">
+              <label for="lbPct">Labour %</label>
+              <div class="pct"><input type="number" id="lbPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
+              <p class="hint">Cooks' and helpers' wages, as a % of the menu price. Most kitchens sit at 20% to 30%.</p>
+            </div>
+            <div class="fld">
+              <label for="ohPct">Overhead %<button class="hlp" type="button" id="ohHelp" aria-expanded="false" aria-controls="ohNote" aria-label="What counts as overhead?">?</button></label>
+              <div class="pct"><input type="number" id="ohPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
+              <p class="hint">Gas and electricity, as a % of the menu price.</p>
+              <p class="hint note" id="ohNote" hidden>What it costs to cook the portion on top of the ingredients and wages. Most kitchens sit around 4% to 8%. Your food cost % stays ingredients only; this comes off the profit.</p>
+            </div>
+          </div>
+
+          <div class="subfld">
+            <div class="grp-h">Delivery apps <em>optional</em></div>
+            <div class="fld">
+              <label for="pkRs">Packaging per portion</label>
+              <div class="rupee"><span>&#8377;</span><input type="number" id="pkRs" min="0" step="any" placeholder="0" class="narrow" /></div>
+              <p class="hint">Box, lid, bag and cutlery for one delivery order.</p>
+            </div>
+            <div class="fld">
+              <label for="apPct">App commission %</label>
+              <div class="pct"><input type="number" id="apPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
+              <p class="hint">Swiggy and Zomato usually take 18% to 30% of the price.</p>
+            </div>
           </div>
 
           <!-- Always on screen, never behind a tab. Somebody with no price yet
                should not have to find a switch before we can help them. -->
           <div class="subfld">
             <div class="fld">
-              <label for="targetPct">Food cost % you are aiming for</label>
-              <div class="pct"><input type="number" id="targetPct" value="30" min="1" max="99" step="any" /><span>%</span></div>
-              <p class="hint">Most restaurants aim for 28% to 35%.</p>
+              <label for="ppPct">Profit you want %</label>
+              <div class="pct"><input type="number" id="ppPct" value="15" min="0" max="99" step="any" /><span>%</span></div>
+              <p class="hint">What is left for you after every cost. Most restaurants make 10% to 20%.</p>
             </div>
             <div class="suggest">
-              <span>Charge about</span>
+              <span>Dine-in: charge about</span>
               <b id="suggPrice">&#8377;0</b>
               <button class="btn ghost sm" id="useSugg" type="button">Use this price</button>
             </div>
+            <div class="suggest" id="suggDlvBox" hidden>
+              <span>Delivery apps: charge about</span>
+              <b id="suggDlv">&#8377;0</b>
+              <button class="btn ghost sm" id="useSuggDlv" type="button">Use this price</button>
+            </div>
+            <p class="hint" id="suggNote"></p>
+            <p class="err" id="suggErr"></p>
           </div>
 
-          <!-- Overhead is a percentage and never a rupee amount, because a
-               rupee figure is wrong the moment the menu price changes. The
-               long version of that is behind the ?, so the field is one line. -->
-          <div class="subfld">
-            <div class="fld">
-              <label for="ohPct">Overhead <em>optional</em><button class="hlp" type="button" id="ohHelp" aria-expanded="false" aria-controls="ohNote" aria-label="What counts as overhead?">?</button></label>
-              <div class="pct"><input type="number" id="ohPct" min="0" max="99" step="any" placeholder="0" /><span>%</span></div>
-              <p class="hint">Gas, electricity and packaging, as a % of the menu price.</p>
-              <p class="hint note" id="ohNote" hidden>What it costs to cook and serve the portion on top of the ingredients. Most kitchens sit around 4% to 8%. Your food cost % stays ingredients only; this comes off the profit.</p>
-            </div>
+          <div class="fld" style="margin-top:18px">
+            <label for="sellPrice">Your menu price for one portion</label>
+            <div class="rupee"><span>&#8377;</span><input type="number" id="sellPrice" value="400" min="0" step="any" placeholder="0" class="narrow" /></div>
+            <p class="hint">Use the price before GST.</p>
+          </div>
+          <div class="fld">
+            <label for="dpRs">Your price on delivery apps <em>optional</em></label>
+            <div class="rupee"><span>&#8377;</span><input type="number" id="dpRs" min="0" step="any" placeholder="0" class="narrow" /></div>
+            <p class="hint">Leave blank if you do not sell on Swiggy or Zomato.</p>
           </div>
 
           <div class="verdictbox">
@@ -1343,10 +1488,11 @@
             </div>
             <div class="bar-key">
               <span><i style="background:var(--red)"></i>Ingredients</span>
-              <span id="keyOh" hidden><i style="background:var(--warn)"></i>Overhead</span>
+              <span id="keyOh" hidden><i style="background:var(--warn)"></i>Labour &amp; overhead</span>
               <span><i style="background:var(--good)"></i>Left for you</span>
               <span><i class="dash"></i>35% limit</span>
             </div>
+            <div class="vnote dlv" id="dlvNote" hidden></div>
           </div>
         </div>
 
@@ -1384,12 +1530,17 @@
             <h2>Ingredients</h2>
             <p>Your ingredients and what you pay for them. Change a price here and every dish that uses it is re-costed.</p>
           </div>
-          <button class="btn sm" id="ingAdd" type="button">+ Add ingredient</button>
+          <div class="ing-acts">
+            <button class="btn sm ghost" id="ingImport" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Import Excel</button>
+            <button class="btn sm" id="ingAdd" type="button">+ Add ingredient</button>
+          </div>
         </div>
         <div class="search" style="margin-bottom:12px">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
           <input type="search" id="ingQ" placeholder="Search ingredients" autocomplete="off" aria-label="Search ingredients" />
         </div>
+        <div class="chips" id="ingCats" role="group" aria-label="Filter by category"></div>
         <div id="ingList"></div>
       </section>
 
@@ -1469,13 +1620,17 @@
 
   <div class="sheet" id="sheetDish" role="dialog" aria-label="Dish detail">
     <div class="grab"></div>
-    <h3 id="dsName">&mdash;</h3>
-    <div class="sub" id="dsSub"></div>
-    <table class="breakdown">
-      <thead><tr><th>Ingredient</th><th>Rate</th><th>Used</th><th class="num">Cost</th></tr></thead>
-      <tbody id="dsRows"></tbody>
-    </table>
-    <div class="totals" id="dsTotals"></div>
+    <div class="ds-head">
+      <div>
+        <h3 id="dsName">&mdash;</h3>
+        <div class="sub" id="dsSub"></div>
+      </div>
+      <span class="pill" id="dsPill"></span>
+    </div>
+    <div class="ds-stats" id="dsStats"></div>
+    <div class="ds-label"><span>Ingredients</span><span id="dsBatchNote"></span></div>
+    <div class="ds-ings" id="dsRows"></div>
+    <div class="ds-foot" id="dsTotals"></div>
     <div class="sheetacts">
       <button class="btn ghost" id="dsEdit" type="button">Edit</button>
       <button class="btn ghost" id="dsDup" type="button">Duplicate</button>
@@ -1507,12 +1662,43 @@
         </div>
         <p class="err" id="igErr"></p>
       </div>
+      <div class="fld">
+        <label for="igCat">Category</label>
+        <select id="igCat"></select>
+      </div>
     </div>
     <div class="sheetacts">
       <button class="btn ghost" id="igCancel" type="button">Cancel</button>
       <button class="btn ghost" id="igDup" type="button">Duplicate</button>
       <button class="btn danger" id="igDel" type="button">Delete</button>
       <button class="btn" id="igSave" type="button">Save</button>
+    </div>
+  </div>
+
+  <div class="sheet" id="sheetImport" role="dialog" aria-labelledby="imTitle">
+    <div class="grab"></div>
+    <h3 id="imTitle">Import ingredients</h3>
+    <div id="imStart">
+      <ol class="im-steps">
+        <li><b>Download the template</b> and fill one ingredient per row: its name, the rate you buy at, the unit (kg, g, litre, ml, piece or dozen) and, if you like, a category such as Vegetables or Dairy.</li>
+        <li><b>Choose the file</b> here. Excel (.xlsx, .xls) and .csv both work.</li>
+        <li><b>Check the preview</b> and import. Ingredients you already have get the new price, and the dishes that use them are re-costed.</li>
+      </ol>
+      <div class="sheetacts">
+        <button class="btn ghost" id="imTemplate" type="button">Download template</button>
+        <label class="btn" for="imFile" id="imPickLbl">Choose file</label>
+        <input type="file" id="imFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden />
+      </div>
+      <p class="err" id="imErr"></p>
+    </div>
+    <div id="imPreview" hidden>
+      <div class="sub" id="imFileName"></div>
+      <div class="im-sum" id="imSum"></div>
+      <div class="im-list" id="imList"></div>
+      <div class="sheetacts">
+        <button class="btn ghost" id="imBack" type="button">Choose another file</button>
+        <button class="btn" id="imGo" type="button">Import</button>
+      </div>
     </div>
   </div>
 
@@ -1574,7 +1760,13 @@
         r.className = 'row';
         r.innerHTML =
           '<div class="f-name"><span class="sub">Ingredient</span>' +
-            '<input class="i-name" type="text" placeholder="e.g. Chicken" list="pantryList" autocomplete="off">' +
+            '<div class="combo">' +
+              '<input class="i-name" type="text" placeholder="Search or type an ingredient" autocomplete="off" ' +
+                'role="combobox" aria-autocomplete="list" aria-expanded="false">' +
+              '<button class="combo-btn" type="button" tabindex="-1" aria-label="Show my ingredients">' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>' +
+              '<div class="combo-list" role="listbox" hidden></div>' +
+            '</div>' +
             '<span class="saved-hint" hidden></span></div>' +
           '<div><span class="sub">Rate you buy at</span><div class="duo">' +
             '<div class="rupee"><span>₹</span><input class="i-rate" type="number" min="0" step="any" placeholder="0"></div>' +
@@ -1629,6 +1821,12 @@
         }
         nameIn.addEventListener('input', fillFromPantry);
         nameIn.addEventListener('change', fillFromPantry);
+        attachCombo(r, nameIn, function () {
+          fillFromPantry();
+          /* the rate came from the list, so the next thing to type is the quantity */
+          var q = r.querySelector('.i-qty');
+          if (q.value === '' && rateIn.value !== '') q.focus(); else rateIn.focus();
+        });
         rateIn.addEventListener('input', function () { filledFrom = null; paintHint(); });
         r.querySelector('.i-runit').addEventListener('change', function () { filledFrom = null; paintHint(); });
         if (d.name) paintHint();
@@ -1641,6 +1839,101 @@
         r.addEventListener('input', calc);
         r.addEventListener('change', calc);
         return r;
+      }
+
+      /* ---- searchable ingredient dropdown ----
+         Replaces the browser's <datalist>, which looks different everywhere
+         and cannot show a price or scroll nicely through 100+ items. Typing
+         filters (names starting with the text first, then containing it);
+         arrows and Enter pick; anything not in the list can still be typed. */
+      function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function attachCombo(row, input, onPick) {
+        var box = row.querySelector('.combo-list'), btn = row.querySelector('.combo-btn');
+        var items = [], active = -1, showAll = false;
+
+        function close() {
+          box.hidden = true; active = -1; showAll = false;
+          input.setAttribute('aria-expanded', 'false');
+          row.classList.remove('combo-open');
+        }
+        function paint() {
+          var q = showAll ? '' : (input.value || '').trim().toLowerCase();
+          var all = Object.keys(pantry).map(function (k) { return pantry[k]; });
+          if (!all.length) { close(); return; }
+          var starts = [], has = [];
+          all.forEach(function (p) {
+            var k = p.name.toLowerCase();
+            if (!q || k.indexOf(q) === 0) starts.push(p); else if (k.indexOf(q) > 0) has.push(p);
+          });
+          var byName = function (a, b) { return a.name.localeCompare(b.name); };
+          items = starts.sort(byName).concat(has.sort(byName));
+          /* an exact match that is already filled in needs no list */
+          if (q && items.length === 1 && items[0].name.toLowerCase() === q) { close(); return; }
+          var h = '<div class="combo-head">' + (q ? items.length + ' of ' + all.length : all.length) +
+                  (all.length === 1 ? ' ingredient' : ' ingredients') + '</div>';
+          if (!items.length) {
+            h += '<div class="combo-empty">“' + escHtml(input.value.trim()) + '” is new. Enter its rate and it joins your list when you save.</div>';
+          }
+          items.forEach(function (p, i) {
+            var nm = escHtml(p.name);
+            if (q) {
+              var at = p.name.toLowerCase().indexOf(q);
+              nm = escHtml(p.name.slice(0, at)) + '<mark>' + escHtml(p.name.slice(at, at + q.length)) + '</mark>' + escHtml(p.name.slice(at + q.length));
+            }
+            h += '<div class="combo-opt' + (i === active ? ' on' : '') + '" role="option" data-i="' + i + '">' +
+                 '<span class="cn">' + nm + '</span><span class="cp">₹' + pctText(p.rate) + ' / ' + escHtml(p.rUnit) + '</span></div>';
+          });
+          box.innerHTML = h;
+          box.hidden = false;
+          input.setAttribute('aria-expanded', 'true');
+          row.classList.add('combo-open');
+          var on = box.querySelector('.combo-opt.on');
+          if (on) on.scrollIntoView({ block: 'nearest' });
+        }
+        function pick(i) {
+          var p = items[i];
+          if (!p) return;
+          input.value = p.name;
+          close();
+          onPick();
+        }
+        input.addEventListener('focus', function () {
+          active = -1; paint();
+          /* on a phone the list opens downwards into the keyboard and the
+             Back/Next bar; lift the field near the top so the list has room */
+          if (window.innerWidth < 700 && !box.hidden && input.getBoundingClientRect().top > 140) {
+            /* scrollIntoView, not window.scrollBy: here body is the scroller */
+            input.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          }
+        });
+        input.addEventListener('input', function () { showAll = false; active = -1; paint(); });
+        input.addEventListener('blur', function () { setTimeout(close, 120); });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            if (box.hidden) paint();
+            if (!items.length) return;
+            e.preventDefault();
+            active = e.key === 'ArrowDown' ? (active + 1) % items.length : (active <= 0 ? items.length - 1 : active - 1);
+            paint();
+          } else if (e.key === 'Enter') {
+            if (!box.hidden && active >= 0) { e.preventDefault(); pick(active); }
+          } else if (e.key === 'Escape') {
+            if (!box.hidden) { e.preventDefault(); close(); }
+          }
+        });
+        /* mousedown, not click: it fires before the input loses focus */
+        box.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          var o = e.target.closest('.combo-opt');
+          if (o) pick(+o.getAttribute('data-i'));
+        });
+        btn.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          if (!box.hidden) { close(); return; }
+          showAll = true; active = -1;
+          input.focus();
+          paint();
+        });
       }
 
       /* cost of one row, or null if the units cannot be compared */
@@ -1925,8 +2218,11 @@
             takeCloudLib(libRow ? (libRow.ingredients || []) : null);
             return data.map(function (d) {
               var u = unpackRows(d.ingredients);
+              /* the rows are the truth; plate_cost is only what was stored last
+                 time, so the card and the detail sheet always agree */
+              var calcPlate = plateOfRows(u.rows, d.portions);
               return { id: d.id, dish: d.dish, n: d.portions, price: d.menu_price,
-                       plate: d.plate_cost, rows: u.rows, oh: u.oh };
+                       plate: (u.rows.length && calcPlate > 0) ? calcPlate : d.plate_cost, rows: u.rows, oh: u.oh };
             });
           });
       }
@@ -1968,9 +2264,63 @@
           var k = nm.toLowerCase();
           if (seen[k]) return;
           seen[k] = 1;
-          out.push({ name: nm, rate: rate, rUnit: UNITS[i.rUnit] ? i.rUnit : 'kg' });
+          var o = { name: nm, rate: rate, rUnit: UNITS[i.rUnit] ? i.rUnit : 'kg' };
+          if (i.cat && CAT_DOT[i.cat]) o.cat = i.cat;
+          out.push(o);
         });
         return out;
+      }
+
+      /* Ingredient categories. A fixed list so filters stay tidy; an entry with
+         no category chosen is placed by a guess from its name, and an
+         explicit choice (stored as `cat`) always wins over the guess. */
+      var CATS = [
+        ['Vegetables', '#2e9d58', 'onion|tomato|potato|aloo|capsicum|carrot|cabbage|cauliflower|gobi|peas|matar|beans|spinach|palak|methi|coriander|dhania|mint|pudina|garlic|ginger|chilli|chili|mirch|brinjal|baingan|okra|bhindi|cucumber|lettuce|mushroom|corn|beetroot|radish|pumpkin|gourd|lauki|curry leaves|spring onion|celery|broccoli|zucchini|leek|shallot|veg'],
+        ['Fruits', '#e0812c', 'lemon|lime|nimbu|apple|banana|mango|orange|pineapple|grape|papaya|pomegranate|anar|watermelon|melon|strawberry|berry|kiwi|guava|coconut|avocado|fruit'],
+        ['Dairy & Eggs', '#3b82c4', 'milk|paneer|cream|curd|dahi|yogurt|yoghurt|butter|cheese|mozzarella|khoa|khoya|mawa|buttermilk|egg'],
+        ['Meat & Poultry', '#c0392b', 'chicken|mutton|lamb|goat|pork|beef|bacon|ham|sausage|salami|keema|meat|turkey|duck'],
+        ['Seafood', '#1f9aa6', 'fish|prawn|shrimp|crab|lobster|squid|calamari|surmai|pomfret|basa|salmon|tuna|mussel|clam|oyster'],
+        ['Grains & Flour', '#b08a3e', 'rice|basmati|atta|maida|flour|besan|suji|sooji|semolina|rava|poha|oats|wheat|bread crumb|noodle|pasta|spaghetti|penne|vermicelli|sevai|corn flour|cornflour|cornstarch'],
+        ['Pulses & Lentils', '#8e6c3a', 'dal|daal|lentil|chana|rajma|moong|masoor|urad|toor|arhar|chickpea|kabuli|lobia|soya'],
+        ['Spices & Masala', '#d35400', 'masala|salt|pepper|haldi|turmeric|jeera|cumin|garam|cardamom|elaichi|clove|laung|cinnamon|dalchini|bay leaf|tej patta|saffron|kesar|hing|asafoetida|ajwain|mustard seed|rai|fennel|saunf|kasuri|nutmeg|mace|javitri|star anise|chaat|kashmiri|paprika|oregano|chilli flakes|spice'],
+        ['Oils & Fats', '#c9a227', 'oil|ghee|vanaspati|dalda|lard|shortening'],
+        ['Nuts & Dry fruits', '#9b5d33', 'cashew|kaju|almond|badam|pista|pistachio|walnut|akhrot|raisin|kishmish|dates|khajur|fig|anjeer|peanut|magaz|melon seed|chironji|makhana|nut'],
+        ['Sauces & Condiments', '#a83279', 'sauce|ketchup|mayo|mayonnaise|vinegar|soy|chutney|pickle|achar|paste|puree|jam|mustard|syrup|dressing'],
+        ['Bakery & Sweet', '#d4739b', 'sugar|jaggery|gur|honey|cocoa|chocolate|yeast|baking|vanilla|essence|gelatin|bun|bread|pav|biscuit|cake'],
+        ['Beverages', '#6c5ce7', 'tea|chai|coffee|soda|juice|water|cola|tonic|beer|wine|whisky|vodka|rum|gin'],
+        ['Packaging', '#7f8c8d', 'box|container|packet|pouch|bag|foil|cling|napkin|tissue|cup|lid|straw|spoon|fork|plate|tray|carry'],
+        ['Other', '#95a5a6', '']
+      ];
+      /* checked before the lists above, for names that mention two of them */
+      var CAT_RE = [
+        ['Oils & Fats', /\b(oil|ghee)\b/i],
+        ['Dairy & Eggs', /\bmilk\s*powder/i],
+        ['Bakery & Sweet', /\b(cocoa|baking|custard)\s*powder/i],
+        ['Spices & Masala', /\bpowder\b|\b(chilli|chili)\s*flakes/i],
+        ['Grains & Flour', /\bcorn\s*(flour|starch)|cornflour|cornstarch/i],
+        ['Sauces & Condiments', /\b(sauce|ketchup|vinegar|chutney|pickle|achar|mayo|mayonnaise|paste|puree)\b/i]
+      ];
+      var CAT_DOT = {};
+      CATS.forEach(function (c) {
+        CAT_DOT[c[0]] = c[1];
+        if (c[2]) CAT_RE.push([c[0], new RegExp('\\b(' + c[2] + ')', 'i')]);
+      });
+      function guessCat(name) {
+        var n = String(name || '');
+        for (var i = 0; i < CAT_RE.length; i++) if (CAT_RE[i][1].test(n)) return CAT_RE[i][0];
+        return 'Other';
+      }
+      function catOf(p) { return p && p.cat && CAT_DOT[p.cat] ? p.cat : guessCat(p && p.name); }
+      /* what someone types in a Category column: "veg", "Spices", "dairy" */
+      function readCat(v) {
+        var t = String(v == null ? '' : v).trim().toLowerCase();
+        if (!t) return null;
+        for (var i = 0; i < CATS.length; i++) {
+          var lc = CATS[i][0].toLowerCase();
+          if (lc === t || lc.split(/\s*&\s*|\s+/)[0].replace(/s$/, '') === t.replace(/s$/, '')) return CATS[i][0];
+        }
+        var g = guessCat(t);
+        return g;
       }
       function loadLocalLib() {
         lib = cleanLib(lsGet(user ? LIB_CACHE : LIB_GUEST, []));
@@ -2066,7 +2416,7 @@
         pantry = {};
         /* the ingredient list sets the price; dishes only fill in the rest */
         lib.forEach(function (i) {
-          pantry[i.name.toLowerCase()] = { name: i.name, rate: i.rate, rUnit: i.rUnit,
+          pantry[i.name.toLowerCase()] = { name: i.name, rate: i.rate, rUnit: i.rUnit, cat: i.cat || null,
             qUnit: usageUnit(i.rUnit), from: '', uses: [], prev: null, inLib: true };
         });
         dishes.forEach(function (d) {               /* dishes is newest first */
@@ -2173,7 +2523,7 @@
           var at = libFind(nm);
           if (at < 0) { lib.push(item); return; }
           if (lib[at].rate === rate && lib[at].rUnit === r.rUnit) return;
-          lib[at] = { name: lib[at].name, rate: rate, rUnit: r.rUnit };
+          lib[at] = { name: lib[at].name, rate: rate, rUnit: r.rUnit, cat: lib[at].cat };
           moved.push(lib[at].name);
           var res = repriceDishes(nm, { name: lib[at].name, rate: rate, rUnit: r.rUnit }, savedDish);
           skipped += res.skipped;
@@ -2303,9 +2653,21 @@
       /* ================= dishes view ================= */
       var dishes = [], loaded = false, band = 'all', sortBy = 'name', query = '';
 
+      /* One answer to "what does a portion cost", used by every card, sort,
+         insight and export. Worked out from the ingredient rows whenever the
+         dish has any, so a stale stored figure can never make the list card
+         and the detail sheet disagree. */
+      function plateOf(d) {
+        if (d.rows && d.rows.length) {
+          var p = plateOfRows(d.rows, d.n || 1);
+          if (p > 0) return p;
+        }
+        return (d.plate != null && isFinite(d.plate)) ? +d.plate : 0;
+      }
+
       function pctOf(d) {
         if (!d.price || !isFinite(d.price) || d.price <= 0) return null;
-        var plate = (d.plate != null) ? d.plate : 0;
+        var plate = plateOf(d);
         if (!plate) return null;
         return plate / d.price * 100;
       }
@@ -2317,7 +2679,7 @@
       }
       function marginOf(d) {
         if (!d.price || !isFinite(d.price)) return null;
-        return d.price - ((d.plate != null) ? d.plate : 0) - ohRsOf(d);
+        return d.price - plateOf(d) - ohRsOf(d);
       }
       function bandOf(pct) {
         if (pct === null) return 'none';
@@ -2443,7 +2805,7 @@
             var v = document.createElement('b'); v.textContent = val;
             w.appendChild(l); w.appendChild(v); return w;
           }
-          figs.appendChild(fig('Per portion', money(d.plate != null ? d.plate : 0)));
+          figs.appendChild(fig('Per portion', money(plateOf(d))));
           figs.appendChild(fig('Sells at', d.price ? money(d.price) : '—'));
           figs.appendChild(fig('Margin', mg === null ? '—' : money(mg)));
 
@@ -2483,8 +2845,7 @@
       function openDish(d) {
         sheetDish = d;
         el('dsName').textContent = d.dish || 'Untitled dish';
-        var n = d.n || 1, plate = (d.plate != null) ? d.plate : 0;
-        el('dsSub').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions');
+        var n = d.n || 1;
 
         /* rebuild per-ingredient costs from the stored rows, same maths as the wizard */
         var rows = (d.rows || []).map(function (r) {
@@ -2495,9 +2856,68 @@
             cost = (ru[0] !== qu[0]) ? null : (rate / ru[1]) * (qty * qu[1]);
           }
           return { name: r.name, rate: rate, rUnit: r.rUnit, qty: r.qty, qUnit: r.qUnit, cost: cost };
+        }).filter(function (r) { return (r.name || '').trim() || r.cost; });
+        var batch = rows.reduce(function (a, r) { return a + (r.cost || 0); }, 0);
+        if (!rows.length && d.plate) batch = d.plate * n;
+        var plate = batch / n;
+        var price = (d.price && isFinite(d.price) && d.price > 0) ? d.price : null;
+        var ohp = parseFloat(d.oh); if (!isFinite(ohp) || ohp <= 0) ohp = 0;
+        var pct = (price && plate) ? plate / price * 100 : null, bd = bandOf(pct);
+        var ohRs = price ? price * ohp / 100 : 0;
+        var profit = price ? price - plate - ohRs : null;
+
+        el('dsSub').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions') +
+          (rows.length ? ' · ' + rows.length + (rows.length === 1 ? ' ingredient' : ' ingredients') : '');
+        var pill = el('dsPill');
+        pill.className = 'pill ' + bd;
+        pill.textContent = pct === null ? 'No price' : bd === 'good' ? 'Healthy' : bd === 'warn' ? 'Watch it' : 'Too high';
+
+        function stat(label, val, small, cls) {
+          var w = document.createElement('div'); w.className = 'ds-stat' + (cls ? ' ' + cls : '');
+          var a = document.createElement('span'); a.textContent = label;
+          var b = document.createElement('b'); b.textContent = val;
+          w.appendChild(a); w.appendChild(b);
+          if (small) { var s = document.createElement('small'); s.textContent = small; w.appendChild(s); }
+          return w;
+        }
+        var st = el('dsStats'); st.innerHTML = '';
+        st.appendChild(stat('Cost', money(plate), 'per portion'));
+        st.appendChild(stat('Sells at', price ? money(price) : '—', price ? 'menu price' : 'not set'));
+        st.appendChild(stat('Food cost', pct === null ? '—' : pct.toFixed(1) + '%', 'aim for 35% or less', pct === null ? '' : bd));
+        st.appendChild(stat('Profit', profit === null ? '—' : money(profit),
+          ohp > 0 ? 'each, after ' + pctText(ohp) + '% overhead' : (price ? 'per portion' : ''),
+          profit !== null && profit < 0 ? 'bad' : ''));
+
+        el('dsBatchNote').textContent = 'for the whole batch';
+        var box = el('dsRows'); box.innerHTML = '';
+        rows.slice().sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); }).forEach(function (r) {
+          var w = document.createElement('div'); w.className = 'ds-ing' + (r.cost === null ? ' bad' : '');
+          var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name || 'Ingredient';
+          var c = document.createElement('div'); c.className = 'c'; c.textContent = r.cost ? money2(r.cost) : '—';
+          var how = document.createElement('div'); how.className = 'how';
+          how.textContent = r.cost === null ? 'Units do not match (' + r.qUnit + ' used, bought per ' + r.rUnit + ')'
+            : r.qty + ' ' + r.qUnit + ' × ₹' + pctText(r.rate) + ' / ' + r.rUnit;
+          var share = (batch > 0 && r.cost) ? r.cost / batch * 100 : 0;
+          var sh = document.createElement('div'); sh.className = 'sh'; sh.textContent = share ? Math.round(share) + '% of cost' : '';
+          var bar = document.createElement('div'); bar.className = 'bar';
+          var bi = document.createElement('i'); bi.style.width = Math.max(share ? 2 : 0, share) + '%'; bar.appendChild(bi);
+          w.appendChild(nm); w.appendChild(c); w.appendChild(how); w.appendChild(sh); w.appendChild(bar);
+          box.appendChild(w);
         });
-        var batch = plate * n;
-        paintBreakdown(el('dsRows'), el('dsTotals'), rows, batch, n, plate, d.price, d.oh);
+        if (!rows.length) box.innerHTML = '<div class="ds-ing"><div class="how">No ingredients added yet.</div></div>';
+
+        var foot = el('dsTotals'); foot.innerHTML = '';
+        function line(a, b, cls) {
+          var dv = document.createElement('div'); if (cls) dv.className = cls;
+          var x = document.createElement('span'); x.textContent = a;
+          var y = document.createElement('span'); y.textContent = b;
+          dv.appendChild(x); dv.appendChild(y); foot.appendChild(dv);
+        }
+        line('Whole batch · ' + n + (n === 1 ? ' portion' : ' portions'), money(batch), 'tot');
+        if (price) {
+          if (ohp > 0) line('Overhead per portion (' + pctText(ohp) + '% of price)', money2(ohRs));
+          line('Profit on the whole batch', money(profit * n));
+        }
 
         el('dsConfirm').classList.remove('on');
         showSheet('sheetDish');
@@ -2763,18 +3183,58 @@
           b0.addEventListener('click', function () { openIng(null); });
           e0.appendChild(b0);
           box.appendChild(e0);
+          el('ingCats').innerHTML = ''; el('ingCats').hidden = true;
           return;
         }
         var q = (el('ingQ').value || '').trim().toLowerCase();
-        var shown = keys.filter(function (k) { return !q || k.indexOf(q) >= 0; });
+        var bySearch = keys.filter(function (k) { return !q || k.indexOf(q) >= 0; });
+
+        /* category chips: only the categories that have something in them */
+        var counts = {};
+        bySearch.forEach(function (k) { var c = catOf(pantry[k]); counts[c] = (counts[c] || 0) + 1; });
+        if (ingCat !== 'all' && !counts[ingCat]) ingCat = 'all';
+        var bar = el('ingCats');
+        bar.innerHTML = '';
+        var present = CATS.filter(function (c) { return counts[c[0]]; });
+        bar.hidden = present.length < 2 && ingCat === 'all';
+        [['all', 'All', bySearch.length]].concat(present.map(function (c) { return [c[0], c[0], counts[c[0]]]; }))
+          .forEach(function (c) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'chip' + (ingCat === c[0] ? ' on' : '');
+            b.setAttribute('aria-pressed', ingCat === c[0] ? 'true' : 'false');
+            b.textContent = c[1];
+            var k = document.createElement('span'); k.className = 'k'; k.textContent = c[2];
+            b.appendChild(k);
+            b.addEventListener('click', function () { ingCat = c[0]; paintIngredients(); });
+            bar.appendChild(b);
+          });
+
+        var shown = bySearch.filter(function (k) { return ingCat === 'all' || catOf(pantry[k]) === ingCat; });
         var card = document.createElement('div');
         card.className = 'card';
         if (!shown.length) {
           card.innerHTML = '<p style="color:var(--muted);font-size:13.5px;font-weight:500">No ingredient matches “' +
             q.replace(/[<>&"]/g, '') + '”.</p>';
         }
+        /* grouped by category, in the fixed category order, A to Z inside each */
+        var rank = {};
+        CATS.forEach(function (c, i) { rank[c[0]] = i; });
+        shown.sort(function (a, b) { return rank[catOf(pantry[a])] - rank[catOf(pantry[b])] || (a < b ? -1 : a > b ? 1 : 0); });
+        var lastCat = null;
         shown.forEach(function (k) {
           var p = pantry[k];
+          var pc = catOf(p);
+          if (pc !== lastCat) {
+            lastCat = pc;
+            var gh = document.createElement('div');
+            gh.className = 'ing-grp';
+            gh.style.setProperty('--dot', CAT_DOT[pc]);
+            var gn = document.createElement('span'); gn.textContent = pc;
+            var gk = document.createElement('span'); gk.className = 'k'; gk.textContent = counts[pc] + (counts[pc] === 1 ? ' item' : ' items');
+            gh.appendChild(gn); gh.appendChild(gk);
+            card.appendChild(gh);
+          }
           var w = document.createElement('div');
           w.className = 'named ing';
           w.setAttribute('role', 'button');
@@ -2810,7 +3270,18 @@
         });
         box.appendChild(card);
       }
+      var ingCat = 'all';
       el('ingQ').addEventListener('input', paintIngredients);
+      (function () {
+        var s = el('igCat');
+        CATS.forEach(function (c) { var o = document.createElement('option'); o.value = o.textContent = c[0]; s.appendChild(o); });
+      })();
+      /* a new ingredient's category follows its name until someone picks one */
+      var igCatTouched = false;
+      el('igCat').addEventListener('change', function () { igCatTouched = true; });
+      el('igName').addEventListener('input', function () {
+        if (!igCatTouched) el('igCat').value = guessCat(this.value);
+      });
 
       /* ---- add / edit / duplicate / delete one ingredient ---- */
       var ingEditing = null;   /* the pantry entry being edited, or null for a new one */
@@ -2825,6 +3296,8 @@
         el('igName').value = p ? (asCopy ? p.name + ' (copy)' : p.name) : '';
         el('igRate').value = p ? p.rate : '';
         el('igUnit').value = p ? p.rUnit : 'kg';
+        el('igCat').value = p ? catOf(p) : 'Other';
+        igCatTouched = !!p;
         el('igErr').textContent = '';
         el('igDup').hidden = !ingEditing;
         /* deleting something dishes still use would only bring it straight back */
@@ -2840,7 +3313,7 @@
         hideSheet(true);
         if (history.state && history.state.sheet) history.replaceState({ h: location.hash }, '', location.hash);
         openIng({ name: el('igName').value.trim() || p.name, rate: parseFloat(el('igRate').value) || p.rate,
-                  rUnit: el('igUnit').value, uses: [] }, true);
+                  rUnit: el('igUnit').value, cat: el('igCat').value, uses: [] }, true);
       });
       el('igDel').addEventListener('click', function () {
         var p = ingEditing, at = p ? libFind(p.name) : -1;
@@ -2862,7 +3335,7 @@
           el('igErr').textContent = '“' + name + '” is already in your list. Edit that one instead.'; el('igName').focus(); return;
         }
 
-        var item = { name: name, rate: rate, rUnit: ru };
+        var item = { name: name, rate: rate, rUnit: ru, cat: el('igCat').value };
         var at = oldName ? libFind(oldName) : -1;
         if (at >= 0) lib[at] = item; else lib.push(item);
         saveLib();
@@ -2879,6 +3352,215 @@
                 ' in a unit that does not go with ' + ru + ', so ' + (res.skipped === 1 ? 'it was' : 'they were') + ' left as they were.', 'bad');
         }
         persistRepriced(res.changed).then(function () { paintDishes(); if (view === 'ingredients') paintIngredients(); });
+      });
+
+      /* ---- bulk import from Excel / CSV ----
+         SheetJS reads .xlsx, .xls and .csv in the browser; nothing is uploaded.
+         It is ~900 KB, so it is fetched only when someone opens the importer.
+         Loaded from SheetJS's own CDN: the npm copy is frozen at 0.18.5, which
+         has a known flaw when reading crafted files. */
+      var XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+      var xlsxLoading = null;
+      function loadXlsx() {
+        if (window.XLSX) return Promise.resolve(window.XLSX);
+        if (xlsxLoading) return xlsxLoading;
+        xlsxLoading = new Promise(function (ok, fail) {
+          var s = document.createElement('script');
+          s.src = XLSX_URL; s.async = true;
+          s.onload = function () { window.XLSX ? ok(window.XLSX) : fail(new Error('load')); };
+          s.onerror = function () { xlsxLoading = null; fail(new Error('load')); };
+          document.head.appendChild(s);
+        });
+        return xlsxLoading;
+      }
+
+      /* what people actually type in a unit column */
+      var UNIT_WORDS = {
+        kg: 'kg', kgs: 'kg', kilo: 'kg', kilos: 'kg', kilogram: 'kg', kilograms: 'kg',
+        g: 'g', gm: 'g', gms: 'g', gr: 'g', gram: 'g', grams: 'g', gramme: 'g',
+        l: 'litre', lt: 'litre', ltr: 'litre', ltrs: 'litre', litre: 'litre', litres: 'litre', liter: 'litre', liters: 'litre',
+        ml: 'ml', mls: 'ml', millilitre: 'ml', milliliter: 'ml',
+        piece: 'piece', pieces: 'piece', pc: 'piece', pcs: 'piece', no: 'piece', nos: 'piece', unit: 'piece', units: 'piece', each: 'piece', ea: 'piece',
+        dozen: 'dozen', dz: 'dozen', doz: 'dozen'
+      };
+      function readUnit(v) {
+        var t = String(v == null ? '' : v).trim().toLowerCase().replace(/^(per|\/)\s*/, '').replace(/\.$/, '');
+        return UNIT_WORDS[t] || null;
+      }
+      function readRate(v) {
+        if (typeof v === 'number') return v;
+        /* "₹ 1,200", "Rs. 450", "450/-": drop the words first so "Rs." cannot
+           leave a stray dot in front of the number, then keep digits only */
+        var t = String(v == null ? '' : v).replace(/rs\.?|inr/gi, '').replace(/[^0-9.\-]/g, '');
+        var n = parseFloat(t);
+        return isFinite(n) ? n : NaN;
+      }
+
+      var imRows = [];
+      function openImport() {
+        el('imStart').hidden = false; el('imPreview').hidden = true;
+        el('imErr').textContent = '';
+        el('imFile').value = '';
+        showSheet('sheetImport');
+        loadXlsx().catch(function () {});   /* warm it up while they read */
+      }
+      el('ingImport').addEventListener('click', openImport);
+      el('imBack').addEventListener('click', function () {
+        el('imStart').hidden = false; el('imPreview').hidden = true; el('imFile').value = '';
+      });
+
+      el('imTemplate').addEventListener('click', function () {
+        var b = this; b.disabled = true;
+        loadXlsx().then(function (X) {
+          var data = [['Ingredient', 'Rate (₹)', 'Unit', 'Category'],
+                      ['Paneer', 420, 'kg', 'Dairy & Eggs'], ['Onion', 40, 'kg', 'Vegetables'], ['Cream', 220, 'litre', 'Dairy & Eggs'],
+                      ['Chicken', 240, 'kg', 'Meat & Poultry'], ['Garam masala', 900, 'kg', 'Spices & Masala'], ['Lemon', 5, 'piece', 'Fruits']];
+          /* the ingredients they already have go in too, so it doubles as a price list to update */
+          var have = Object.keys(pantry).sort().map(function (k) { var p = pantry[k]; return [p.name, p.rate, p.rUnit, catOf(p)]; });
+          if (have.length) data = [data[0]].concat(have);
+          var ws = X.utils.aoa_to_sheet(data);
+          ws['!cols'] = [{ wch: 28 }, { wch: 12 }, { wch: 10 }, { wch: 22 }];
+          /* a second sheet lists the categories, so people can copy the exact words */
+          var cs = X.utils.aoa_to_sheet([['Categories you can use']].concat(CATS.map(function (c) { return [c[0]]; })));
+          cs['!cols'] = [{ wch: 26 }];
+          var wb = X.utils.book_new();
+          X.utils.book_append_sheet(wb, ws, 'Ingredients');
+          X.utils.book_append_sheet(wb, cs, 'Categories');
+          X.writeFile(wb, have.length ? 'my-ingredients.xlsx' : 'ingredients-template.xlsx');
+        }, function () {
+          el('imErr').textContent = 'Could not load the Excel tools. Check your connection and try again.';
+        }).then(function () { b.disabled = false; });
+      });
+
+      el('imFile').addEventListener('change', function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        el('imErr').textContent = '';
+        if (f.size > 5 * 1024 * 1024) { el('imErr').textContent = 'That file is over 5 MB. Keep just the ingredient list in it.'; return; }
+        Promise.all([loadXlsx(), f.arrayBuffer()]).then(function (res) {
+          var X = res[0];
+          /* 65001 = UTF-8, so a CSV with ₹ or Hindi names reads correctly */
+          var wb = X.read(res[1], { type: 'array', codepage: 65001 });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          var aoa = X.utils.sheet_to_json(ws, { header: 1, blankrows: false, defval: '' });
+          parseImport(aoa, f.name);
+        }).catch(function (e) {
+          if (window.console) console.warn('import read failed:', e);
+          el('imErr').textContent = e && e.message === 'load'
+            ? 'Could not load the Excel tools. Check your connection and try again.'
+            : 'Could not read that file. Save it as .xlsx or .csv and try again.';
+        });
+      });
+
+      function parseImport(aoa, fileName) {
+        buildPantry();
+        /* find the columns by their heading; fall back to A, B, C */
+        var col = { name: 0, rate: 1, unit: 2, cat: 3 }, start = 0;
+        var head = (aoa[0] || []).map(function (h) { return String(h).trim().toLowerCase(); });
+        var found = { name: -1, rate: -1, unit: -1, cat: -1 };
+        head.forEach(function (h, i) {
+          if (found.cat < 0 && /categor|type|group|section/.test(h)) found.cat = i;
+          else if (found.name < 0 && /ingredient|item|name|product/.test(h)) found.name = i;
+          else if (found.rate < 0 && /rate|price|cost|₹|rs/.test(h)) found.rate = i;
+          else if (found.unit < 0 && /unit|uom|per|measure/.test(h)) found.unit = i;
+        });
+        if (found.name >= 0 || found.rate >= 0 || found.unit >= 0) {
+          start = 1;
+          if (found.name >= 0) col.name = found.name;
+          if (found.rate >= 0) col.rate = found.rate;
+          if (found.unit >= 0) col.unit = found.unit;
+          /* headings but no category heading: do not read some other column as one */
+          col.cat = found.cat;
+        }
+
+        var seen = {};
+        imRows = [];
+        aoa.slice(start, start + 2000).forEach(function (r, i) {
+          var line = i + start + 1;
+          var name = String(r[col.name] == null ? '' : r[col.name]).trim().replace(/\s+/g, ' ');
+          var rawRate = r[col.rate], rawUnit = r[col.unit];
+          if (!name && (rawRate === '' || rawRate == null) && !String(rawUnit || '').trim()) return;   /* blank line */
+          var row = { line: line, name: name, rate: readRate(rawRate), rUnit: readUnit(rawUnit), raw: rawUnit,
+                      cat: col.cat >= 0 ? readCat(r[col.cat]) : null };
+          var k = name.toLowerCase();
+          if (!name) { row.st = 'bad'; row.why = 'No ingredient name'; }
+          else if (!isFinite(row.rate) || row.rate <= 0) { row.st = 'bad'; row.why = 'Rate is missing or not a number'; }
+          else if (!row.rUnit) { row.st = 'bad'; row.why = String(rawUnit || '').trim() ? 'Unit “' + String(rawUnit).trim() + '” not recognised. Use kg, g, litre, ml, piece or dozen' : 'Unit is missing'; }
+          else if (seen[k]) { row.st = 'bad'; row.why = 'Listed twice in the file (row ' + seen[k] + ' is used)'; }
+          else {
+            seen[k] = line;
+            var cur = pantry[k];
+            if (!cur) { row.st = 'new'; row.why = 'New ingredient · ' + (row.cat || guessCat(name)); }
+            else if (cur.rate === row.rate && cur.rUnit === row.rUnit) {
+              if (row.cat && row.cat !== catOf(cur)) { row.st = 'upd'; row.why = 'Moves to ' + row.cat; }
+              else { row.st = 'same'; row.why = 'Already in your list at this price'; }
+            }
+            else {
+              row.st = 'upd';
+              row.why = 'Price change from ₹' + pctText(cur.rate) + ' / ' + cur.rUnit +
+                (cur.uses.length ? ' · re-costs ' + cur.uses.length + (cur.uses.length === 1 ? ' dish' : ' dishes') : '');
+            }
+          }
+          imRows.push(row);
+        });
+
+        if (!imRows.length) { el('imErr').textContent = 'That file has no ingredient rows in it.'; return; }
+
+        var c = { new: 0, upd: 0, same: 0, bad: 0 };
+        imRows.forEach(function (r) { c[r.st]++; });
+        var sum = el('imSum'); sum.innerHTML = '';
+        [['new', c.new, 'new'], ['upd', c.upd, c.upd === 1 ? 'price update' : 'price updates'],
+         ['same', c.same, 'unchanged'], ['bad', c.bad, c.bad === 1 ? 'row skipped' : 'rows skipped']].forEach(function (s) {
+          if (!s[1]) return;
+          var sp = document.createElement('span'); sp.className = s[0]; sp.textContent = s[1] + ' ' + s[2]; sum.appendChild(sp);
+        });
+
+        var order = { bad: 0, upd: 1, new: 2, same: 3 };
+        var list = el('imList'); list.innerHTML = '';
+        imRows.slice().sort(function (a, b) { return order[a.st] - order[b.st] || a.line - b.line; }).forEach(function (r) {
+          var w = document.createElement('div'); w.className = 'im-row ' + r.st;
+          var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name || '(no name)';
+          var pr = document.createElement('div'); pr.className = 'pr';
+          pr.textContent = isFinite(r.rate) && r.rate > 0 ? '₹' + pctText(r.rate) + (r.rUnit ? ' / ' + r.rUnit : '') : '—';
+          var st = document.createElement('div'); st.className = 'st';
+          st.textContent = (r.st === 'bad' ? 'Row ' + r.line + ': ' : '') + r.why;
+          w.appendChild(nm); w.appendChild(pr); w.appendChild(st);
+          list.appendChild(w);
+        });
+
+        var n = c.new + c.upd;
+        el('imGo').disabled = !n;
+        el('imGo').textContent = n ? 'Import ' + n + (n === 1 ? ' ingredient' : ' ingredients') : 'Nothing to import';
+        el('imFileName').textContent = fileName + ' · ' + imRows.length + (imRows.length === 1 ? ' row' : ' rows');
+        el('imStart').hidden = true; el('imPreview').hidden = false;
+      }
+
+      el('imGo').addEventListener('click', function () {
+        var added = 0, updated = 0, changed = [], skipped = 0;
+        imRows.forEach(function (r) {
+          if (r.st !== 'new' && r.st !== 'upd') return;
+          var cur = pantry[r.name.toLowerCase()];
+          var item = { name: cur ? cur.name : r.name, rate: r.rate, rUnit: r.rUnit,
+                       cat: r.cat || (cur && cur.cat) || guessCat(r.name) };
+          var at = libFind(item.name);
+          if (at >= 0) lib[at] = item; else lib.push(item);
+          if (r.st === 'new') { added++; return; }
+          updated++;
+          var res = repriceDishes(item.name, item, null);
+          skipped += res.skipped;
+          res.changed.forEach(function (d) { if (changed.indexOf(d) < 0) changed.push(d); });
+        });
+        saveLib();
+        leaveSheet();
+        paintIngredients();
+        paintDishes();
+        var bits = [];
+        if (added) bits.push(added + ' added');
+        if (updated) bits.push(updated + ' updated');
+        if (changed.length) bits.push(changed.length + (changed.length === 1 ? ' dish' : ' dishes') + ' re-costed');
+        toast('Imported: ' + bits.join(', ') + '.', 'good');
+        if (skipped) toast(skipped + ' dish ' + (skipped === 1 ? 'row was' : 'rows were') + ' left alone because the new unit does not go with how the dish measures it.', 'bad');
+        persistRepriced(changed).then(function () { paintDishes(); if (view === 'ingredients') paintIngredients(); });
       });
 
       /* ================= insights ================= */
@@ -3013,7 +3695,7 @@
           lines.push([
             d.dish || 'Untitled dish',
             d.n || 1,
-            (d.plate != null ? Number(d.plate).toFixed(2) : ''),
+            plateOf(d).toFixed(2),
             (d.price != null ? d.price : ''),
             (d.oh > 0 ? pctText(d.oh) : ''),
             (mg === null ? '' : mg.toFixed(2)),
