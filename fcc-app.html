@@ -1074,7 +1074,25 @@
     .rep-head h3 { font-size: 19px; margin-top: 4px; letter-spacing: -.02em; word-break: break-word; }
     .rep-sub { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 600; }
     .rep-brand { font-size: 12px; font-weight: 800; color: var(--red); letter-spacing: .04em; }
-    .rep-foot { font-size: 11px; color: var(--muted); margin-top: 14px; line-height: 1.5; font-weight: 500; }
+    .rep-foot { font-size: 11px; color: var(--muted); margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); line-height: 1.5; font-weight: 500; }
+    .rep-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+    .report { padding: 22px 20px; }
+    .report .ds-stats { margin-top: 4px; }
+    .report .ds-label { margin-top: 20px; }
+    /* where the price goes */
+    .split { margin-top: 16px; background: var(--bg); border-radius: 14px; padding: 14px 14px 8px; }
+    .split-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+    .split-h b { font-size: 15px; color: var(--ink); letter-spacing: -.01em; text-transform: none; }
+    .sbar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); margin: 10px 0 6px; gap: 2px; }
+    .sbar i { display: block; height: 100%; min-width: 3px; }
+    .srow { display: grid; grid-template-columns: 10px 1fr auto 48px; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; font-weight: 600; }
+    .srow > i { width: 10px; height: 10px; border-radius: 3px; display: block; }
+    .srow b { font-weight: 800; text-align: right; white-space: nowrap; }
+    .srow em { font-style: normal; color: var(--muted); font-size: 12px; font-weight: 700; text-align: right; }
+    .srow.pf { border-top: 1px solid var(--line); margin-top: 2px; padding-top: 9px; font-weight: 800; }
+    .srow.pf b { color: var(--good); font-size: 14.5px; }
+    .srow.loss b, .srow.loss span { color: var(--bad); }
 
     .wizbar {
       position: fixed;
@@ -1509,13 +1527,16 @@
                 <h3 id="repDish">&mdash;</h3>
                 <div class="rep-sub" id="repYield"></div>
               </div>
-              <div class="rep-brand">HTI India</div>
+              <div class="rep-side">
+                <div class="rep-brand">HTI India</div>
+                <span class="pill" id="repPill"></span>
+              </div>
             </div>
-            <table class="breakdown">
-              <thead><tr><th>Ingredient</th><th>Rate</th><th>Used</th><th class="num">Cost</th></tr></thead>
-              <tbody id="repRows"></tbody>
-            </table>
-            <div class="totals" id="repTotals"></div>
+            <div class="ds-stats" id="repStats"></div>
+            <div class="ds-label"><span>Ingredients</span><span>for the whole batch</span></div>
+            <div class="ds-ings" id="repRows"></div>
+            <div class="ds-foot" id="repTotals"></div>
+            <div id="repSplit"></div>
             <p class="rep-foot">Costed with the HTI Food Cost Calculator &mdash; prices exclude GST.</p>
           </div>
           <div class="sheetacts">
@@ -1633,6 +1654,7 @@
     <div class="ds-label"><span>Ingredients</span><span id="dsBatchNote"></span></div>
     <div class="ds-ings" id="dsRows"></div>
     <div class="ds-foot" id="dsTotals"></div>
+    <div id="dsSplit"></div>
     <div class="sheetacts">
       <button class="btn ghost" id="dsEdit" type="button">Edit</button>
       <button class="btn ghost" id="dsDup" type="button">Duplicate</button>
@@ -2154,57 +2176,118 @@
         return { list: list, batch: batch, n: n, plate: plate, price: price, oh: ohPct, cx: cxOf(c), mismatch: mismatch };
       }
 
-      /* shared renderer for the step 4 report and the dish detail sheet */
-      function paintBreakdown(tbody, totalsBox, rows, batch, n, plate, price, c) {
-        tbody.innerHTML = '';
-        var real = rows.filter(function (i) { return i.cost && i.cost > 0; });
-        if (!real.length) {
-          tbody.innerHTML = '<tr><td colspan="4" class="mut">No ingredients added yet.</td></tr>';
-        } else {
-          real.forEach(function (it) {
-            var tr = document.createElement('tr');
-            function td(t, cls) { var d = document.createElement('td'); d.textContent = t; if (cls) d.className = cls; return d; }
-            tr.appendChild(td(it.name || 'Ingredient'));
-            tr.appendChild(td(money(it.rate) + ' / ' + it.rUnit, 'mut'));
-            tr.appendChild(td(it.qty + ' ' + it.qUnit, 'mut'));
-            tr.appendChild(td(money2(it.cost), 'num'));
-            tbody.appendChild(tr);
-          });
-        }
+      /* Shared renderer for the step 4 report and the dish detail sheet, so the
+         two always read the same: a status pill, four headline tiles, the
+         ingredients by cost with their share of it, the batch total, and a bar
+         of where the menu price (and the delivery price) goes. */
+      var SPLIT_COL = { food: "var(--red)", lb: "#4f74d9", oh: "#9a9aa3", pk: "#b08a3e", ap: "#7a5ce0", pf: "var(--good)" };
+      function paintCosting(ids, rows, batch, n, plate, price, c) {
+        price = (isFinite(price) && price > 0) ? price : null;
+        var pct = (price && plate > 0) ? plate / price * 100 : null, bd = bandOf(pct);
+        var kitp = c.lb + c.oh;
+        var profit = price ? dineProfit(price, plate, c) : null;
 
-        var list = [['Whole batch', money(batch)], ['Portions from this batch', String(n)],
-                    ['Cost of one portion', money(plate), 'head']];
-        if (isFinite(price) && price > 0 && batch > 0) {
-          list.push(['Menu price per portion', money(price), 'head']);
-          list.push(['Food cost', (plate / price * 100).toFixed(1) + '%']);
-          if (c.lb > 0) list.push(['Labour at ' + pctText(c.lb) + '% of the price', money2(price * c.lb / 100)]);
-          if (c.oh > 0) list.push(['Overhead at ' + pctText(c.oh) + '% of the price', money2(price * c.oh / 100)]);
-          var pf = dineProfit(price, plate, c), after = (c.lb > 0 || c.oh > 0) ? ' after all costs' : '';
-          list.push(['Profit per portion' + after, money(pf) + ' (' + pctText(pf / price * 100) + '%)']);
-          list.push(['Profit on the batch' + after, money(pf * n)]);
+        var pill = el(ids.pill);
+        pill.className = "pill " + bd;
+        pill.textContent = !(plate > 0) ? "No costs yet" : pct === null ? "No price" : bd === "good" ? "Healthy" : bd === "warn" ? "Watch it" : "Too high";
+
+        function stat(label, val, small, cls) {
+          var w = document.createElement("div"); w.className = "ds-stat" + (cls ? " " + cls : "");
+          var x = document.createElement("span"); x.textContent = label;
+          var y = document.createElement("b"); y.textContent = val;
+          w.appendChild(x); w.appendChild(y);
+          if (small) { var z = document.createElement("small"); z.textContent = small; w.appendChild(z); }
+          return w;
         }
-        if (c.dp > 0 && batch > 0) {
-          list.push(['Delivery app price', money(c.dp), 'head']);
-          if (c.pk > 0) list.push(['Packaging', money2(c.pk)]);
-          if (c.ap > 0) list.push(['App commission at ' + pctText(c.ap) + '%', money2(c.dp * c.ap / 100)]);
-          if (c.lb > 0 || c.oh > 0) list.push(['Labour and overhead', money2(c.dp * (c.lb + c.oh) / 100)]);
-          var dpf = dlvProfit(c.dp, plate, c);
-          list.push(['Profit per delivery portion', money(dpf) + ' (' + pctText(dpf / c.dp * 100) + '%)']);
-        }
-        totalsBox.innerHTML = '';
-        list.forEach(function (r) {
-          var d = document.createElement('div');
-          if (r[2]) d.className = r[2];
-          var a = document.createElement('span'); a.textContent = r[0];
-          var b = document.createElement('span'); b.textContent = r[1];
-          d.appendChild(a); d.appendChild(b); totalsBox.appendChild(d);
+        var st = el(ids.stats); st.innerHTML = "";
+        st.appendChild(stat("Cost", money(plate), "per portion"));
+        st.appendChild(stat("Sells at", price ? money(price) : "—", price ? "menu price" : "not set"));
+        st.appendChild(stat("Food cost", pct === null ? "—" : pct.toFixed(1) + "%", "aim for 35% or less", pct === null ? "" : bd));
+        st.appendChild(stat("Profit", profit === null ? "—" : money(profit),
+          kitp > 0 ? "each, after " + (c.lb > 0 && c.oh > 0 ? "labour & overhead" : c.lb > 0 ? "labour" : "overhead")
+                   : (price ? "per portion" : ""),
+          profit !== null && profit < 0 ? "bad" : ""));
+
+        var shown = rows.filter(function (r) { return (r.name || "").trim() || r.cost; });
+        var box = el(ids.rows); box.innerHTML = "";
+        shown.slice().sort(function (p, q) { return (q.cost || 0) - (p.cost || 0); }).forEach(function (r) {
+          var w = document.createElement("div"); w.className = "ds-ing" + (r.cost === null ? " bad" : "");
+          var nm = document.createElement("div"); nm.className = "nm"; nm.textContent = r.name || "Ingredient";
+          var co = document.createElement("div"); co.className = "c"; co.textContent = r.cost ? money2(r.cost) : "—";
+          var how = document.createElement("div"); how.className = "how";
+          how.textContent = r.cost === null ? "Units do not match (" + r.qUnit + " used, bought per " + r.rUnit + ")"
+            : (r.qty ? r.qty + " " + r.qUnit + " × " : "") + "₹" + pctText(r.rate) + " / " + r.rUnit;
+          var share = (batch > 0 && r.cost) ? r.cost / batch * 100 : 0;
+          var sh = document.createElement("div"); sh.className = "sh"; sh.textContent = share ? Math.round(share) + "% of cost" : "";
+          var bar = document.createElement("div"); bar.className = "bar";
+          var bi = document.createElement("i"); bi.style.width = Math.max(share ? 2 : 0, share) + "%"; bar.appendChild(bi);
+          w.appendChild(nm); w.appendChild(co); w.appendChild(how); w.appendChild(sh); w.appendChild(bar);
+          box.appendChild(w);
         });
+        if (!shown.length) box.innerHTML = "<div class=\"ds-ing\"><div class=\"how\">No ingredients added yet.</div></div>";
+
+        var foot = el(ids.foot); foot.innerHTML = "";
+        function line(t, v, cls) {
+          var dv = document.createElement("div"); if (cls) dv.className = cls;
+          var x = document.createElement("span"); x.textContent = t;
+          var y = document.createElement("span"); y.textContent = v;
+          dv.appendChild(x); dv.appendChild(y); foot.appendChild(dv);
+        }
+        line("Whole batch · " + n + (n === 1 ? " portion" : " portions"), money(batch), "tot");
+        if (n > 1) line("Cost of one portion", money(plate));
+        if (profit !== null && plate > 0 && n > 1) line("Profit on the whole batch", money(profit * n));
+
+        /* where the price goes */
+        var sp = el(ids.split); sp.innerHTML = "";
+        function split(title, total, parts) {
+          var wrap = document.createElement("div"); wrap.className = "split";
+          var h = document.createElement("div"); h.className = "split-h";
+          var ht = document.createElement("span"); ht.textContent = title;
+          var hv = document.createElement("b"); hv.textContent = money(total);
+          h.appendChild(ht); h.appendChild(hv); wrap.appendChild(h);
+          var costSum = parts.reduce(function (s, p) { return s + (p.k === "pf" ? 0 : p.v); }, 0);
+          var scale = Math.max(total, costSum);
+          var sb = document.createElement("div"); sb.className = "sbar";
+          parts.forEach(function (p) {
+            if (!(p.v > 0)) return;
+            var i = document.createElement("i"); i.style.width = (p.v / scale * 100) + "%"; i.style.background = SPLIT_COL[p.k];
+            i.title = p.t; sb.appendChild(i);
+          });
+          wrap.appendChild(sb);
+          parts.forEach(function (p) {
+            var loss = p.k === "pf" && p.v < 0;
+            var r = document.createElement("div"); r.className = "srow" + (p.k === "pf" ? " pf" : "") + (loss ? " loss" : "");
+            var d = document.createElement("i"); d.style.background = loss ? "var(--bad)" : SPLIT_COL[p.k];
+            var t = document.createElement("span"); t.textContent = loss ? "Loss" : p.t;
+            var v = document.createElement("b"); v.textContent = loss ? "−" + money2(-p.v) : money2(p.v);
+            var pc = document.createElement("em"); pc.textContent = pctText(Math.abs(p.v) / total * 100) + "%";
+            r.appendChild(d); r.appendChild(t); r.appendChild(v); r.appendChild(pc);
+            wrap.appendChild(r);
+          });
+          sp.appendChild(wrap);
+        }
+        if (price && plate > 0) {
+          var dine = [{ k: "food", t: "Ingredients", v: plate }];
+          if (c.lb > 0) dine.push({ k: "lb", t: "Labour (" + pctText(c.lb) + "%)", v: price * c.lb / 100 });
+          if (c.oh > 0) dine.push({ k: "oh", t: "Overhead (" + pctText(c.oh) + "%)", v: price * c.oh / 100 });
+          dine.push({ k: "pf", t: "Your profit", v: profit });
+          split("Where the menu price goes", price, dine);
+        }
+        if (c.dp > 0 && plate > 0) {
+          var dl = [{ k: "food", t: "Ingredients", v: plate }];
+          if (c.pk > 0) dl.push({ k: "pk", t: "Packaging", v: c.pk });
+          if (c.ap > 0) dl.push({ k: "ap", t: "App commission (" + pctText(c.ap) + "%)", v: c.dp * c.ap / 100 });
+          if (kitp > 0) dl.push({ k: "lb", t: "Labour & overhead", v: c.dp * kitp / 100 });
+          dl.push({ k: "pf", t: "Your profit", v: dlvProfit(c.dp, plate, c) });
+          split("On delivery apps", c.dp, dl);
+        }
       }
 
       function buildReport(list, batch, n, plate, price, c) {
-        el('repDish').textContent = dishName() || 'Untitled dish';
-        el('repYield').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions');
-        paintBreakdown(el('repRows'), el('repTotals'), list, batch, n, plate, price, c);
+        el("repDish").textContent = dishName() || "Untitled dish";
+        el("repYield").textContent = "Makes " + n + (n === 1 ? " portion" : " portions");
+        paintCosting({ pill: "repPill", stats: "repStats", rows: "repRows", foot: "repTotals", split: "repSplit" },
+                     list, batch, n, plate, price, c);
       }
 
       function reportText() {
@@ -2970,70 +3053,11 @@
         if (!rows.length && d.plate) batch = d.plate * n;
         var plate = batch / n;
         var price = (d.price && isFinite(d.price) && d.price > 0) ? d.price : null;
-        var dc = costsOf(d), kitp = dc.lb + dc.oh;
-        var pct = (price && plate) ? plate / price * 100 : null, bd = bandOf(pct);
-        var profit = price ? dineProfit(price, plate, dc) : null;
-
         el('dsSub').textContent = 'Makes ' + n + (n === 1 ? ' portion' : ' portions') +
           (rows.length ? ' · ' + rows.length + (rows.length === 1 ? ' ingredient' : ' ingredients') : '');
-        var pill = el('dsPill');
-        pill.className = 'pill ' + bd;
-        pill.textContent = pct === null ? 'No price' : bd === 'good' ? 'Healthy' : bd === 'warn' ? 'Watch it' : 'Too high';
-
-        function stat(label, val, small, cls) {
-          var w = document.createElement('div'); w.className = 'ds-stat' + (cls ? ' ' + cls : '');
-          var a = document.createElement('span'); a.textContent = label;
-          var b = document.createElement('b'); b.textContent = val;
-          w.appendChild(a); w.appendChild(b);
-          if (small) { var s = document.createElement('small'); s.textContent = small; w.appendChild(s); }
-          return w;
-        }
-        var st = el('dsStats'); st.innerHTML = '';
-        st.appendChild(stat('Cost', money(plate), 'per portion'));
-        st.appendChild(stat('Sells at', price ? money(price) : '—', price ? 'menu price' : 'not set'));
-        st.appendChild(stat('Food cost', pct === null ? '—' : pct.toFixed(1) + '%', 'aim for 35% or less', pct === null ? '' : bd));
-        st.appendChild(stat('Profit', profit === null ? '—' : money(profit),
-          kitp > 0 ? 'each, after ' + pctText(kitp) + '% ' + (dc.lb > 0 && dc.oh > 0 ? 'labour & overhead' : dc.lb > 0 ? 'labour' : 'overhead')
-                   : (price ? 'per portion' : ''),
-          profit !== null && profit < 0 ? 'bad' : ''));
-        if (dc.dp > 0 && plate) {
-          var dpf = dlvProfit(dc.dp, plate, dc);
-          st.appendChild(stat('Delivery apps', money(dc.dp), 'menu price there'));
-          st.appendChild(stat('Delivery profit', money(dpf), 'each, after packaging' + (dc.ap > 0 ? ' & ' + pctText(dc.ap) + '% commission' : ''),
-            dpf < 0 ? 'bad' : ''));
-        }
-
         el('dsBatchNote').textContent = 'for the whole batch';
-        var box = el('dsRows'); box.innerHTML = '';
-        rows.slice().sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); }).forEach(function (r) {
-          var w = document.createElement('div'); w.className = 'ds-ing' + (r.cost === null ? ' bad' : '');
-          var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name || 'Ingredient';
-          var c = document.createElement('div'); c.className = 'c'; c.textContent = r.cost ? money2(r.cost) : '—';
-          var how = document.createElement('div'); how.className = 'how';
-          how.textContent = r.cost === null ? 'Units do not match (' + r.qUnit + ' used, bought per ' + r.rUnit + ')'
-            : r.qty + ' ' + r.qUnit + ' × ₹' + pctText(r.rate) + ' / ' + r.rUnit;
-          var share = (batch > 0 && r.cost) ? r.cost / batch * 100 : 0;
-          var sh = document.createElement('div'); sh.className = 'sh'; sh.textContent = share ? Math.round(share) + '% of cost' : '';
-          var bar = document.createElement('div'); bar.className = 'bar';
-          var bi = document.createElement('i'); bi.style.width = Math.max(share ? 2 : 0, share) + '%'; bar.appendChild(bi);
-          w.appendChild(nm); w.appendChild(c); w.appendChild(how); w.appendChild(sh); w.appendChild(bar);
-          box.appendChild(w);
-        });
-        if (!rows.length) box.innerHTML = '<div class="ds-ing"><div class="how">No ingredients added yet.</div></div>';
-
-        var foot = el('dsTotals'); foot.innerHTML = '';
-        function line(a, b, cls) {
-          var dv = document.createElement('div'); if (cls) dv.className = cls;
-          var x = document.createElement('span'); x.textContent = a;
-          var y = document.createElement('span'); y.textContent = b;
-          dv.appendChild(x); dv.appendChild(y); foot.appendChild(dv);
-        }
-        line('Whole batch · ' + n + (n === 1 ? ' portion' : ' portions'), money(batch), 'tot');
-        if (price) {
-          if (dc.lb > 0) line('Labour per portion (' + pctText(dc.lb) + '% of price)', money2(price * dc.lb / 100));
-          if (dc.oh > 0) line('Overhead per portion (' + pctText(dc.oh) + '% of price)', money2(price * dc.oh / 100));
-          line('Profit on the whole batch', money(profit * n));
-        }
+        paintCosting({ pill: 'dsPill', stats: 'dsStats', rows: 'dsRows', foot: 'dsTotals', split: 'dsSplit' },
+                     rows, batch, n, plate, price, costsOf(d));
 
         el('dsConfirm').classList.remove('on');
         showSheet('sheetDish');
