@@ -47,7 +47,7 @@
 const PROGRAMMES = {
   'hotel-shot':     ['Hotel SHOT', 'Every hotel role &mdash; F&amp;B, front desk, housekeeping, security', '04-hti-hotel-operations-training.jpg'],
   'fort':           ['FORT', 'Receptionists, front office executives, GRE and bell desk', '05-hti-guest-experience-training.jpg'],
-  'hotcar':         ['HOT-CAR', 'Housekeeping attendants and floor supervisors', '04-hti-hotel-operations-training.jpg'],
+  'hotcar':         ['HOTCAR', 'Housekeeping attendants and floor supervisors', '04-hti-hotel-operations-training.jpg'],
   'kmt':            ['KMT', 'Chefs, sous chefs and kitchen supervisors', '01-hti-hospitality-training-workshop.jpg'],
   'cup':            ['CUP', 'Caretakers of villas, homestays and guesthouses', '07-hti-apht-all-purpose-hospitality-training.jpg'],
   'super':          ['SUPER', 'Waiters, stewards, captains and hostesses', '03-hti-restaurant-team-training.jpg'],
@@ -192,7 +192,7 @@ const CITIES = [
     ogHead: 'Hospitality Training in Jaipur',
     ogSub: 'Heritage hotels, resorts and the wedding trade',
     lead: 'HTI trainers travel to Jaipur and run the programme on your property &mdash; which for a heritage hotel matters more than usual, because the service standard is tied to the building it happens in.',
-    market: 'Jaipur sells an experience that its staff have to deliver in person, every time, to guests who have paid specifically for it. Heritage and palace properties compete on a kind of service that cannot be improvised, and much of it is carried by long-serving staff who learned it by apprenticeship. The destination-wedding trade layers on a second pattern entirely &mdash; enormous, short, high-stakes events where a property triples its floor with temporary hands who have to look and sound like the rest of the team by day one. Both are the same problem underneath: the standard lives in people&rsquo;s heads and not in a programme. Hotel SHOT, FORT and HOT-CAR are where most Jaipur properties start.',
+    market: 'Jaipur sells an experience that its staff have to deliver in person, every time, to guests who have paid specifically for it. Heritage and palace properties compete on a kind of service that cannot be improvised, and much of it is carried by long-serving staff who learned it by apprenticeship. The destination-wedding trade layers on a second pattern entirely &mdash; enormous, short, high-stakes events where a property triples its floor with temporary hands who have to look and sound like the rest of the team by day one. Both are the same problem underneath: the standard lives in people&rsquo;s heads and not in a programme. Hotel SHOT, FORT and HOTCAR are where most Jaipur properties start.',
     langs: ['Hindi', 'English'],
     progs: ['hotel-shot', 'fort', 'hotcar', 'kmt', 'super', 'icare', 'class', 'fssai-training']
   },

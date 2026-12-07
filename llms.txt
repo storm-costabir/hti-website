@@ -34,7 +34,7 @@ Key facts:
 
 - [Hotel training overview](https://www.hti-india.com/hotels.html): All programmes for hotels, resorts, villas and homestays
 - [Hotel SHOT](https://www.hti-india.com/hotel-shot.html): Hotel staff training in guest service and operations
-- [HOT-CAR](https://www.hti-india.com/hotcar.html): Housekeeping training for hotels
+- [HOTCAR](https://www.hti-india.com/hotcar.html): Housekeeping training for hotels
 - [FORT](https://www.hti-india.com/fort.html): Front office training for hotels
 - [KMT](https://www.hti-india.com/kmt.html): Kitchen management training
 - [CLASS](https://www.hti-india.com/class.html): Grooming and communication training

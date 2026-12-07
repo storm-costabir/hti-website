@@ -100,7 +100,7 @@ const CARDS = [
     slug: 'hotels',
     bg: 'images/blog/hti-training-programs/04-hti-hotel-operations-training.jpg',
     head: 'Hotel Staff Training',
-    sub: 'Hotel SHOT &middot; HOT-CAR &middot; FORT &middot; KMT &middot; CUP',
+    sub: 'Hotel SHOT &middot; HOTCAR &middot; FORT &middot; KMT &middot; CUP',
     alt: 'Hotel Staff Training Programs - HTI India'
   },
   {
