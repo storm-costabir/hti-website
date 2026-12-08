@@ -49,6 +49,8 @@ const fs = require('fs');
 const path = require('path');
 const { PROGRAMMES, CITIES, HERO_PHOTOS } = require('./city-data.js');
 const { renderNav } = require('./sync-nav.js');
+/* data only - the service builder requires this file, not the other way round */
+const { PAGES: SERVICE_PAGES } = require('./service-city-data.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DONOR = path.join(ROOT, 'hotels.html');
@@ -181,6 +183,26 @@ function build(c, all, ch) {
     `        <a href="hospitality-training-${o.slug}.html">${o.city}</a>`
   ).join('\r\n');
 
+  /* ---- the role pages for this city ----
+     "Hospitality training in Mumbai" is the broad page; the role pages built
+     by build-service-city-pages.js are the narrow ones under it. Linking down
+     to them from here is also what makes this page their parent to a
+     crawler - their breadcrumb points back up. A city with no role pages yet
+     gets no strip. */
+  const roles = SERVICE_PAGES.filter(s => s.city === c.city);
+  const roleStrip = roles.length ? `
+  <!-- ============ ROLE PAGES ============ -->
+  <section class="ct-cities">
+    <div class="wrap">
+      <h2 class="ct-h2">Training for a specific team in ${c.city}</h2>
+      <p class="ct-sub">Each of these is about one team: the programmes for that role, how a session runs at your property, and the questions people ask.</p>
+      <div class="ct-city-links">
+${roles.map(s => `        <a href="${s.slug}.html">${s.h1}</a>`).join('\r\n')}
+      </div>
+    </div>
+  </section>
+` : '';
+
   /* ---- FAQ ----
      Every answer here is either something the site already says elsewhere
      (the one-working-day callback is cup.html's wording) or a plain fact
@@ -251,7 +273,9 @@ function build(c, all, ch) {
     url,
     provider: { '@type': 'Organization', name: 'HTI India', url: SITE + '/', '@id': SITE + '/#organisation' },
     areaServed: { '@type': 'City', name: plain(c.city), containedInPlace: { '@type': 'AdministrativeArea', name: c.region } },
-    availableLanguage: c.langs.map(l => ({ '@type': 'Language', name: l })),
+    /* languages belong to the channel the service is delivered through -
+       availableLanguage is not a property of Service itself (validator.schema.org) */
+    availableChannel: { '@type': 'ServiceChannel', name: "On site, at the client's property", availableLanguage: c.langs.map(l => ({ '@type': 'Language', name: l })) },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `HTI programmes delivered in ${plain(c.city)}`,
@@ -421,7 +445,7 @@ ${cards}
       <p class="ct-all"><a href="hospitality-training-programs.html">See all 26+ programmes</a> &middot; <a href="training-by-role.html">Find training by role</a></p>
     </div>
   </section>
-
+${roleStrip}
   <!-- ============ THE CITY ============ -->
   <section class="ct-market">
     <div class="wrap ct-market-inner">
@@ -723,4 +747,10 @@ function main() {
   console.log(`\n${list.length} city page${list.length === 1 ? '' : 's'} written.`);
 }
 
-main();
+/* build-service-city-pages.js borrows the chrome, the helpers and the page
+   CSS from here, so the role-in-a-city pages are the same site as the city
+   pages down to the button styles. Requiring this file must not rebuild ten
+   pages as a side effect, hence the guard. */
+if (require.main === module) main();
+
+module.exports = { chrome, plain, joinAnd, json, jpegSize, CITY_CSS, SITE, TEL, PHONE, PHOTOS };
