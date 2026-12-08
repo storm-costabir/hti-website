@@ -967,10 +967,11 @@
   <link rel="stylesheet" href="assets/motion.css" />
   <link rel="stylesheet" href="assets/polish.css" />
   <link rel="stylesheet" href="assets/enquiry.css" />
+  <link rel="stylesheet" href="assets/programme.css" />
   <script src="assets/motion.js" defer></script>
 </head>
 
-<body>
+<body class="pg">
 
   <!-- ============ NAVBAR ============ -->
   <!-- @partial:nav -->
@@ -1041,76 +1042,31 @@
   <!-- @end:nav -->
 
   <!-- ============ SECTION 1: HERO ============ -->
-  <section class="super-hero">
-    <div class="super-hero-inner">
-      <div class="super-hero-left">
-        <h1><span class="pe-h1-lead">Restaurant Staff Training</span> <span class="pe-h1-acr">SUPER</span></h1>
-        <p class="super-sub"><span class="red">S</span>kill <span class="red">U</span>pgradation
-          <span class="red">P</span>rogram for <span class="red">E</span>mployees of
-          <span class="red">R</span>estaurants
-        </p>
-        <p class="super-desc">Elevate your restaurant's guest experience with our 12-week Skill Upgradation Program for
-          Employees of Restaurants (SUPER). Designed specifically for restaurant employees, this comprehensive training
-          equips your team with essential soft skills and job skills to turn walk-in guests into loyal patrons</p>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"></circle>
-                <polyline points="12 7 12 12 15 14"></polyline>
-              </svg>
-            </div>
-            <span class="stat-label">24 Hours Total</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <span class="stat-label">In-Person Sessions</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
-              </svg>
-            </div>
-            <span class="stat-label">Learn Job Skills</span>
-          </div>
-          <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2z"></path>
-                <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2z"></path>
-              </svg>
-            </div>
-            <span class="stat-label">Learn Soft Skills</span>
-          </div>
-        </div>
-
-        <a href="#enquire" class="btn-red">Book Now</a>
-      </div>
-
-      <div class="super-hero-right">
-        <img decoding="async" width="842" height="595"
-          src="images/blog/hti-training-programs/14-hti-table-service-training-demonstration.webp"
-          alt="An HTI trainer demonstrating table service to waiters gathered round a dining table"
-          style="height:auto; aspect-ratio:460/270; object-fit:cover;" />
-        <div class="designed-by">
-          <div class="small">Designed by</div>
-          <div class="name">Dominic CostaBir</div>
-          <div class="small">Director</div>
+  <section class="pg-hero" data-pg-hero>
+    <div class="pg-hero-inner">
+      <div class="pg-hero-text">
+        <p class="pg-expansion"><span class="red">S</span>kill <span class="red">U</span>pgradation <span class="red">P</span>rogram for <span class="red">E</span>mployees of <span class="red">R</span>estaurants</p>
+        <h1><span class="pe-h1-lead">Waiter &amp; Restaurant Staff Training</span> <span class="pe-h1-acr">SUPER</span></h1>
+        <p class="pg-result">Your waiters, stewards and captains learn to serve, sell and handle complaints to one standard, so walk-in guests come back as regulars.</p>
+        <div class="pg-actions">
+          <a href="#enquire" class="pg-btn pg-btn-book">Book Now</a>
+          <a href="https://wa.me/917738060902?text=Hi%20HTI%2C%20I%20would%20like%20to%20know%20more%20about%20the%20SUPER%20programme." class="pg-btn pg-btn-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24a8.19 8.19 0 0 1 5.82 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg> WhatsApp us</a>
         </div>
       </div>
+
+      <div class="pg-hero-media">
+        <img fetchpriority="high" width="760" height="537" src="images/blog/hti-training-programs/14-hti-table-service-training-demonstration-hero.webp" alt="An HTI trainer demonstrating table service to waiters gathered round a dining table" />
+        <div class="designed-by"> <div class="small">Designed by</div> <div class="name">Dominic CostaBir</div> <div class="small">Director</div> </div>
+      </div>
+
+      <!-- full width under both columns: one row of four needs more room
+           than the text column has -->
+      <ul class="pg-facts" aria-label="Programme at a glance">
+          <li><span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>24 Hours Total</li>
+          <li><span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>In-Person Sessions</li>
+          <li><span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Learn Job Skills</li>
+          <li><span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Learn Soft Skills</li>
+      </ul>
     </div>
   </section>
 
@@ -1206,6 +1162,7 @@
   <section class="who">
     <div style="width: 80%; height: 2px; background: linear-gradient(to right, transparent, #e8191a, transparent); box-shadow: none; margin: 0 auto 40px auto;"></div>
     <h2 class="section-head">Who is this program for?</h2>
+    <p class="pg-intro">Elevate your restaurant's guest experience with our 12-week Skill Upgradation Program for Employees of Restaurants (SUPER). Designed specifically for restaurant employees, this comprehensive training equips your team with essential soft skills and job skills to turn walk-in guests into loyal patrons</p>
     <div class="who-list" id="whoList">
       <div class="who-item"><img loading="lazy" decoding="async" width="80" height="80" src="images/team/ok-vector-80.webp" alt="check"><span>Waiter</span></div>
       <div class="who-item"><img loading="lazy" decoding="async" width="80" height="80" src="images/team/ok-vector-80.webp" alt="check"><span>Asst Waiter</span></div>
@@ -1225,32 +1182,63 @@
   <!-- ============ SECTION 5: WHAT WILL YOU LEARN ============ -->
   <section class="learn">
     <h2 class="section-head">What will you learn in the workshop?</h2>
-    <div class="learn-list">
-      <div class="learn-item">
-        <h3>1. Customer Service Excellence: Techniques for creating exceptional and memorable guest interactions.</h3>
-      </div>
-      <div class="learn-item">
-        <h3>2. Effective Communication: Strategies for clear, engaging conversations with guests.</h3>
-      </div>
-      <div class="learn-item">
-        <h3>3. Sales Techniques: Proven methods for upselling and cross-selling to boost revenue.</h3>
-      </div>
-      <div class="learn-item">
-        <h3>4. Problem-Solving Skills: Tools for handling complaints and resolving issues professionally.</h3>
-      </div>
-      <div class="learn-item">
-        <h3>5. Handling of Service Equipment and The Art of Servicing Guests</h3>
-      </div>
-      <div class="learn-item">
-        <h3>6. The 8 Types of Guests: How to Identify and Handle Each One</h3>
-      </div>
-      <div class="learn-item">
-        <h3>7. Teamwork and Collaboration: Best practices for efficient teamwork and smooth operations.</h3>
-      </div>
-      <div class="learn-item">
-        <h3>8. BONUS &#129395;: SUPER FUN Team Building Activities &#127881;</h3>
-      </div>
-    </div>
+    <ol class="pg-learn">
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <div>
+          <h3>Customer Service Excellence</h3>
+          <p>Techniques for creating exceptional and memorable guest interactions.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <div>
+          <h3>Effective Communication</h3>
+          <p>Strategies for clear, engaging conversations with guests.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg></span>
+        <div>
+          <h3>Sales Techniques</h3>
+          <p>Proven methods for upselling and cross-selling to boost revenue.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <div>
+          <h3>Problem-Solving Skills</h3>
+          <p>Tools for handling complaints and resolving issues professionally.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 18h18"/><path d="M5 18a7 7 0 0 1 14 0"/><path d="M12 8V6"/><path d="M10 6h4"/></svg></span>
+        <div>
+          <h3>Handling of Service Equipment and The Art of Servicing Guests</h3>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 21v-2a5 5 0 0 1 10 0v2"/><path d="M1.5 20v-1a3.5 3.5 0 0 1 4.5-3.3"/><path d="M22.5 20v-1a3.5 3.5 0 0 0-4.5-3.3"/></svg></span>
+        <div>
+          <h3>The 8 Types of Guests</h3>
+          <p>How to Identify and Handle Each One</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg></span>
+        <div>
+          <h3>Teamwork and Collaboration</h3>
+          <p>Best practices for efficient teamwork and smooth operations.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pg-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span>
+        <div>
+          <span class="pg-bonus">Bonus</span>
+          <h3>SUPER FUN Team Building Activities</h3>
+        </div>
+      </li>
+    </ol>
     <div class="sec-cta">
       <a href="contact.html" class="sec-cta-btn">Let's talk <span aria-hidden="true">&rarr;</span></a>
     </div>
@@ -1375,7 +1363,7 @@
   </section>
 
   <!-- @wire:service-links -->
-  <p style="max-width:1160px;margin:0 auto;padding:26px 24px;font-size:16px;line-height:1.6;color:#3a332e;text-align:center;">Training in Mumbai? See <a href="restaurant-staff-training-mumbai.html" style="color:#e31e24;font-weight:700;text-decoration:underline;text-underline-offset:3px;">restaurant staff training in Mumbai</a>.</p>
+  <p style="max-width:1160px;margin:0 auto;padding:26px 24px;font-size:16px;line-height:1.6;color:#3a332e;text-align:center;">Training in Mumbai? See <a href="restaurant-staff-training-mumbai.html" style="color:#b3141a;font-weight:700;text-decoration:underline;text-underline-offset:3px;">restaurant staff training in Mumbai</a>.</p>
   <!-- @end:service-links -->
   <!-- ============ FOOTER ============ -->
   <div data-subscribe data-source="footer"></div>
@@ -1680,9 +1668,10 @@
   </script>
   <!-- sticky contact bar: below 860px the header's Contact button is hidden
        behind the hamburger, so this is the only always-visible way to reach us -->
-  <div class="pe-bar">
-    <a class="pe-bar-wa" href="https://wa.me/917738060902" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24a8.19 8.19 0 0 1 5.82 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg> WhatsApp</a>
-    <a class="pe-bar-tel" href="tel:+917738060902"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
+  <div class="pe-bar pg-bar">
+    <a class="pg-bar-book" href="#enquire">Book Now</a>
+    <a class="pe-bar-wa" href="https://wa.me/917738060902?text=Hi%20HTI%2C%20I%20would%20like%20to%20know%20more%20about%20the%20SUPER%20programme." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24a8.19 8.19 0 0 1 5.82 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg> WhatsApp</a>
+    <a class="pe-bar-tel" href="tel:+917738060902" aria-label="Call +91 77380 60902"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
   </div>
   <script src="assets/subscribe.js" defer></script>
   <script src="assets/track.js" defer></script>

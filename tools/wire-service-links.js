@@ -66,7 +66,7 @@ function line(slugs) {
     /* mid-sentence, so "restaurant staff training in Mumbai" - but an
        acronym like FSSAI keeps its capitals */
     const text = p.h1.replace(/\b([A-Z])([a-z]+)\b/g, (w, a, b) => (w === p.city ? w : a.toLowerCase() + b));
-    return `<a href="${s}.html" style="color:#e31e24;font-weight:700;text-decoration:underline;text-underline-offset:3px;">${text}</a>`;
+    return `<a href="${s}.html" style="color:#b3141a;font-weight:700;text-decoration:underline;text-underline-offset:3px;">${text}</a>`;
   });
   const list = anchors.length === 1 ? anchors[0]
     : anchors.slice(0, -1).join(', ') + ' or ' + anchors[anchors.length - 1];
