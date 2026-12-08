@@ -12,12 +12,17 @@
 
    THE CHROME IS NOT RETYPED
 
-   The navbar, footer, stylesheet, mobile-nav script and sticky contact bar
-   are lifted out of hotels.html at build time rather than pasted in here. If
+   The footer, stylesheet, mobile-nav script and sticky contact bar are
+   lifted out of hotels.html at build time rather than pasted in here. If
    the nav gains an item next month, re-running this picks it up, and the ten
    pages cannot drift away from the rest of the site. It also means these
    pages are byte-identical to the rest of the site in everything that is not
    their own content - same GA4 tag, same motion layer, same subscribe block.
+
+   The navbar is the exception (2026-12-08). It comes from the master copy,
+   tools/partials/nav.html, through sync-nav.js's renderNav(), so each city
+   page highlights its own city under Locations instead of inheriting
+   hotels.html's "you are here" on Hotels.
 
    The copy, and the reasoning behind what each page is allowed to claim,
    lives in tools/city-data.js.
@@ -43,6 +48,7 @@
 const fs = require('fs');
 const path = require('path');
 const { PROGRAMMES, CITIES, HERO_PHOTOS } = require('./city-data.js');
+const { renderNav } = require('./sync-nav.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const DONOR = path.join(ROOT, 'hotels.html');
@@ -71,7 +77,6 @@ function chrome() {
   const html = fs.readFileSync(DONOR, 'utf8');
   return {
     style: slice(html, '  <style>', '  </style>', 'stylesheet'),
-    header: slice(html, '  <header class="navbar">', '  </header>', 'navbar'),
     footer: slice(html, '  <div data-subscribe', '  </footer>', 'footer'),
     /* the two inline scripts (mobile nav, scroll progress) and the sticky
        WhatsApp/call bar, which sit together at the end of the body */
@@ -303,6 +308,7 @@ function build(c, all, ch) {
   <title>${title}</title>
   <meta name="description" content="${desc}" />
   <link rel="canonical" href="${url}" />
+  <script>(function(l){var p=l.pathname;if(p!=="/"&&!/\\.html$/.test(p)&&!/\\/$/.test(p))l.replace(p+".html"+l.search+l.hash)})(location)</script>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
@@ -342,7 +348,7 @@ ${ldHtml}
 <body>
 
   <!-- ============ NAVBAR ============ -->
-${ch.header}
+${renderNav(`hospitality-training-${c.slug}.html`)}
 
   <!-- ============ HERO ============
        Split: the promise on the left, HTI's own session photography on the
