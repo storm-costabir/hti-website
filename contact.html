@@ -1810,15 +1810,7 @@
         'city-kolkata': ['Training in Kolkata', 'on-site staff training across Kolkata'],
         'city-goa': ['Training in Goa', 'on-site staff training across North and South Goa'],
         'city-jaipur': ['Training in Jaipur', 'on-site staff training across Jaipur'],
-        'city-ahmedabad': ['Training in Ahmedabad', 'on-site staff training across Ahmedabad and Gandhinagar'],
-
-        /* The role-in-a-city pages (tools/build-service-city-pages.js, which
-           refuses to build a page whose slug is missing here). The third
-           entry is the city that goes into the City box. */
-        'mumbai-restaurant-staff': ['Restaurant staff training in Mumbai', 'waiters, captains, counter staff and managers, trained at your outlet', 'Mumbai'],
-        'mumbai-hotel-staff': ['Hotel staff training in Mumbai', 'front office, housekeeping, F&B and supervisors, trained at your hotel', 'Mumbai'],
-        'mumbai-kitchen-staff': ['Kitchen staff training in Mumbai', 'chefs, commis and kitchen supervisors, trained in your kitchen', 'Mumbai'],
-        'mumbai-fssai': ['FSSAI training in Mumbai', 'food safety training for every food handler, on your premises', 'Mumbai']
+        'city-ahmedabad': ['Training in Ahmedabad', 'on-site staff training across Ahmedabad and Gandhinagar']
       };
 
       const programme = (function () {
@@ -1845,9 +1837,8 @@
 
         /* a city page has already said which city; put it in the box, where
            they can still change it to "Thane" or "Navi Mumbai" */
-        const city = hit[2] || (slug.indexOf('city-') === 0 ? hit[0].replace(/^Training in /, '') : '');
-        if (city && form.elements.city && !form.elements.city.value) {
-          form.elements.city.value = city;
+        if (slug.indexOf('city-') === 0 && form.elements.city && !form.elements.city.value) {
+          form.elements.city.value = hit[0].replace(/^Training in /, '');
         }
 
         return hit[0];
