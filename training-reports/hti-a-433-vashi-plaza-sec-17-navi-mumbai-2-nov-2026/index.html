@@ -7,7 +7,7 @@
 <meta name="description" content="Training report for HTI India Pvt Ltd, HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai., November 2, 2026 Monday, by Hospitality Training Institute (HTI).">
 <meta property="og:title" content="Training Report – HTI India Pvt Ltd">
 <meta property="og:description" content="Training report for HTI India Pvt Ltd, HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai., November 2, 2026 Monday, by Hospitality Training Institute (HTI).">
-
+<meta property="og:image" content="https://rzlodmdwovnwxywjdova.supabase.co/storage/v1/object/public/t3-files/uploads/1796904051614x137316592/WhatsApp_Image_2024-01-07_at_23.11.41_6333f5cf.jpg">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="/training-reports/hti-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@ h2{font-weight:700;font-size:20px;line-height:1.3;margin:0}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:24px;max-width:620px}
 .stat{background:var(--t3-wash);border-radius:14px;padding:14px 16px}
 .stat b{font-size:28px;font-weight:700;display:block;line-height:1.15;font-variant-numeric:tabular-nums}
-.stat span{font-size:13px;color:var(--t3-ink-2)}
+.stat>span{font-size:13px;color:var(--t3-ink-2)}
 .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--t3-line)}
 .note{font-size:13px;color:var(--t3-ink-3)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:0}
@@ -64,8 +64,62 @@ h2{font-weight:700;font-size:20px;line-height:1.3;margin:0}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid var(--t3-line);padding-top:24px;font-size:13px;color:var(--t3-ink-3)}
 .foot img{height:26px;display:block}
 .foot .who{display:flex;align-items:center;gap:12px}
+/* ---- motion, as on the audit pages: the headline rises in, figures count up, sections slide in as they come into view ---- */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--t3-navy);transform:scaleX(0);transform-origin:0 50%;transition:transform 120ms linear}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes card-in{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+header>*{animation:rise 700ms cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n,0) * 90ms)}
+.stat{animation:card-in 650ms cubic-bezier(.2,.9,.25,1.1) both;animation-delay:calc(420ms + var(--i,0) * 110ms);transition:transform 200ms ease,box-shadow 200ms ease,background 200ms ease}
+.stat:hover{transform:translateY(-3px);background:#EEF0F8;box-shadow:0 10px 24px -14px rgba(9,23,71,.45)}
+.stat:hover b{color:var(--t3-navy)}
+.nav-links a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--t3-navy);transform:scaleX(0);transition:transform 250ms ease}
+.nav-links a.active{color:var(--t3-navy)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a{white-space:nowrap}
+.pts li{transition:background 200ms ease,transform 200ms ease}
+.pts li:hover{background:#EEF0F8;transform:translateX(4px)}
+.pts li::before{transition:transform 250ms ease}
+.pts li:hover::before{transform:scale(1.12)}
+.gallery a{position:relative;cursor:zoom-in;transition:transform 250ms ease,box-shadow 250ms ease}
+.gallery a:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgba(0,0,0,.45)}
+.gallery a::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(9,23,71,.35),transparent 55%);opacity:0;transition:opacity 250ms ease}
+.gallery a:hover::after{opacity:1}
+/* reveal on scroll: only what starts below the first screen is hidden, then eased in as it arrives */
+.pre{opacity:0;transform:translateY(28px)}
+.in{transition:opacity 650ms ease var(--rd,0ms),transform 750ms cubic-bezier(.2,.8,.2,1) var(--rd,0ms)!important}
+.pts li.pre{transform:translateX(-26px)}
+.pts li.pre::before{transform:scale(0)}
+.pts li.in::before{transition:transform 420ms cubic-bezier(.3,1.4,.5,1) calc(var(--rd,0ms) + 220ms)}
+.gallery a.pre{transform:translateY(20px) scale(.92)}
+.facts>div.pre{transform:translateY(14px)}
+/* back to the top: a round white button with a black outline */
+.to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:46px;height:46px;border-radius:50%;border:1.5px solid #000;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity 250ms ease,transform 300ms cubic-bezier(.2,.9,.3,1.2),background 200ms ease}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:#EEF0F8}
+/* the photo viewer */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(6,10,28,.94);display:grid;place-items:center;padding:56px 72px;opacity:0;transition:opacity 250ms ease}
+.lb.open{opacity:1}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:12px;opacity:0;transform:scale(.96);transition:opacity 300ms ease,transform 400ms cubic-bezier(.2,.8,.2,1);user-select:none}
+.lb img.on{opacity:1;transform:none}
+.lb button{position:absolute;width:46px;height:46px;border-radius:50%;border:1.5px solid #000;background:#fff;color:#000;display:grid;place-items:center;cursor:pointer;transition:transform 200ms ease,background 200ms ease}
+.lb button:hover{transform:scale(1.08);background:#EEF0F8}
+.lb-x{top:16px;right:16px}
+.lb-prev{left:16px;top:50%;margin-top:-23px}
+.lb-next{right:16px;top:50%;margin-top:-23px}
+.lb-n{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 @media (max-width:760px){
-  .nav-links{display:none}
+  :root{--nav-h:104px}
+  .nav-in{height:auto;flex-wrap:wrap;row-gap:4px;padding-top:12px}
+  .nav-links{display:flex;margin-left:-12px;width:calc(100% + 24px);overflow-x:auto;scrollbar-width:none;padding:0 12px 8px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .lb-arrow{display:none}
+
   .sheet{padding:26px 18px 30px;gap:40px;border-radius:16px}
   .wrap{padding-inline:10px;padding-block:12px 32px}
   h1{font-size:30px}
@@ -76,7 +130,9 @@ h2{font-weight:700;font-size:20px;line-height:1.3;margin:0}
   .foot{flex-direction:column;align-items:flex-start}
 }
 @media print{
-  .nav,.t3-btn{display:none}
+  .nav,.t3-btn,.progress,.to-top,.lb{display:none!important}
+  .pre{opacity:1!important;transform:none!important}
+  *{animation:none!important}
   body{background:#fff}
   .wrap{padding:0}
   .sheet{padding:0}
@@ -86,29 +142,30 @@ h2{font-weight:700;font-size:20px;line-height:1.3;margin:0}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 <nav class="nav" aria-label="Report sections">
   <div class="nav-in">
     <a class="nav-brand" href="#top">
       <img src="/training-reports/hti-logo.png" alt="HTI">
       <span>Training Report<small>HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai.</small></span>
     </a>
-    <div class="nav-links"><a href="#details">Details</a><a href="#observations">Observations</a><a href="#steps">Corrective steps</a></div>
+    <div class="nav-links"><a href="#details">Details</a><a href="#observations">Observations</a><a href="#steps">Corrective steps</a><a href="#photos">Photos</a></div>
   </div>
 </nav>
 <div class="wrap">
   <main class="sheet" id="top">
     <header>
-      <div class="eyebrow">Training report · HTI India Pvt Ltd</div>
-      <h1>Self Introduction (SI)</h1>
-      <p class="summary">HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai. · HTI Trainer Atul Mishra.</p>
-      <div class="meta-line">November 2, 2026 Monday · 1200 hrs to 1800 hrs</div>
-      <div class="stats"><div class="stat"><b>2</b><span>Participants</span></div><div class="stat"><b>6 hrs</b><span>Duration</span></div></div>
+      <div class="eyebrow" style="--n:0">Training report · HTI India Pvt Ltd</div>
+      <h1 style="--n:1">Self Introduction (SI)</h1>
+      <p class="summary" style="--n:2">HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai. · HTI Trainer Atul Mishra.</p>
+      <div class="meta-line" style="--n:3">November 2, 2026 Monday · 1200 hrs to 1800 hrs</div>
+      <div class="stats" style="--n:4"><div class="stat" style="--i:0"><b><span data-count="2">2</span></b><span>Participants</span></div><div class="stat" style="--i:1"><b><span data-count="6">6</span> hrs</b><span>Duration</span></div><div class="stat" style="--i:2"><b><span data-count="1">1</span></b><span>Photos</span></div></div>
     </header>
 <section id="details"><div class="sec-head"><h2>Session details</h2></div><dl class="facts"><div><dt>Date</dt><dd>November 2, 2026 Monday</dd></div><div><dt>Unit</dt><dd>HTI - A 433, Vashi Plaza, Sec 17, Navi Mumbai.</dd></div><div><dt>Topic</dt><dd>Self Introduction (SI)</dd></div><div><dt>HTI Trainer</dt><dd>Atul Mishra.</dd></div><div><dt>Participants</dt><dd>2</dd></div><div><dt>Time</dt><dd>1200 hrs to 1800 hrs</dd></div></dl></section>
 <section id="observations"><div class="sec-head"><h2>Observations</h2></div><ol class="pts"><li>Good one</li></ol></section>
 <section id="steps"><div class="sec-head"><h2>Corrective steps</h2></div><ol class="pts"><li>Good session</li></ol></section>
 
-
+<section id="photos"><div class="sec-head"><h2>Session photos</h2><span class="note">Tap a photo to see it full size, then swipe or use the arrows</span></div><div class="gallery"><a href="https://rzlodmdwovnwxywjdova.supabase.co/storage/v1/object/public/t3-files/uploads/1796904051614x137316592/WhatsApp_Image_2024-01-07_at_23.11.41_6333f5cf.jpg" target="_blank" rel="noopener" aria-label="Open photo 1 of 1"><img src="https://rzlodmdwovnwxywjdova.supabase.co/storage/v1/object/public/t3-files/uploads/1796904051614x137316592/WhatsApp_Image_2024-01-07_at_23.11.41_6333f5cf.jpg" alt="Session photo 1" loading="lazy"></a></div></section>
     <footer class="foot">
       <div class="who"><img src="/training-reports/hti-logo.png" alt="HTI"><span>Hospitality Training Institute India Pvt Ltd · www.hti-india.com</span></div>
       <button class="t3-btn" type="button" onclick="window.print()">
@@ -118,5 +175,79 @@ h2{font-weight:700;font-size:20px;line-height:1.3;margin:0}
     </footer>
   </main>
 </div>
+<button class="to-top" id="to-top" type="button" aria-label="Back to the top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Session photos" hidden>
+  <img id="lb-img" alt="">
+  <button class="lb-x" id="lb-x" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-prev lb-arrow" id="lb-prev" type="button" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="lb-next lb-arrow" id="lb-next" type="button" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="lb-n" id="lb-n"></div>
+</div>
+<script>(() => {
+const rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+const bar = $("#progress"), top = $("#to-top");
+const onScroll = () => {
+  const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  bar.style.transform = "scaleX(" + Math.min(1, p) + ")";
+  top.classList.toggle("show", h.scrollTop > 500);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+top.addEventListener("click", () => scrollTo({ top: 0, behavior: rm ? "auto" : "smooth" }));
+
+if (!rm) $$("[data-count]").forEach((el, i) => {
+  const end = +el.dataset.count, t0 = performance.now() + 450 + i * 110, dur = 1100;
+  el.textContent = "0";
+  const step = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+
+if (!rm && "IntersectionObserver" in window) {
+  const els = $$(".sec-head, .facts > div, .pts li, .noted, .gallery a, .foot").filter((el) => el.getBoundingClientRect().top > innerHeight);
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => {
+      const el = e.target, d = Math.min(i, 8) * 80;
+      el.style.setProperty("--rd", d + "ms"); el.classList.add("in"); el.classList.remove("pre"); io.unobserve(el);
+      setTimeout(() => { el.classList.remove("in"); el.style.removeProperty("--rd"); }, 1500 + d);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  els.forEach((el) => { el.classList.add("pre"); io.observe(el); });
+}
+
+const links = $$(".nav-links a");
+if ("IntersectionObserver" in window) {
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+    const a = links.find((l) => l.classList.contains("active")), row = a && a.parentElement;
+    if (row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: a.offsetLeft - 12, behavior: rm ? "auto" : "smooth" });
+  }), { rootMargin: "-35% 0px -60% 0px" });
+  $$("main section").forEach((s) => spy.observe(s));
+}
+
+const shots = $$(".gallery a"), lb = $("#lb");
+if (shots.length && lb) {
+  const img = $("#lb-img"), n = $("#lb-n"); let i = 0, back = null, x0 = null;
+  const show = (k) => {
+    i = (k + shots.length) % shots.length;
+    img.classList.remove("on"); img.src = shots[i].href; img.alt = "Session photo " + (i + 1);
+    n.textContent = (i + 1) + " / " + shots.length;
+    if (img.complete && img.naturalWidth) requestAnimationFrame(() => img.classList.add("on"));
+  };
+  img.addEventListener("load", () => img.classList.add("on"));
+  const open = (k) => { back = document.activeElement; show(k); lb.hidden = false; requestAnimationFrame(() => lb.classList.add("open")); document.body.style.overflow = "hidden"; $("#lb-x").focus(); };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; setTimeout(() => { lb.hidden = true; }, rm ? 0 : 250); if (back) back.focus(); };
+  shots.forEach((a, k) => a.addEventListener("click", (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); open(k); }));
+  $("#lb-x").addEventListener("click", close);
+  $("#lb-prev").addEventListener("click", () => show(i - 1));
+  $("#lb-next").addEventListener("click", () => show(i + 1));
+  lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+  addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1); });
+  lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1); x0 = null; });
+}
+})();</script>
 </body>
 </html>
