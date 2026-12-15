@@ -603,74 +603,16 @@
           alt="HTI Logo" /></a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
       <nav class="nav-menu" id="navMenu">
-        <div class="nav-item">Training by Role<span class="caret"></span>
-          <div class="dropdown dd-cols">
-            <p class="dd-intro">Training at your property, for each team</p>
-            <a href="/super.html"><span class="dd-t">Waiters &amp; Captains <span class="dd-code">SUPER</span></span><span class="dd-d">Guest service, upselling, complaints</span></a>
-            <a href="/ramp.html"><span class="dd-t">Restaurant Managers <span class="dd-code">RAMP</span></span><span class="dd-d">Running the shift and the team</span></a>
-            <a href="/kmt.html"><span class="dd-t">Kitchen &amp; Chefs <span class="dd-code">KMT</span></span><span class="dd-d">Kitchen operations and food safety</span></a>
-            <a href="/hotcar.html"><span class="dd-t">Housekeeping <span class="dd-code">HOTCAR</span></span><span class="dd-d">Room standards and cleanliness</span></a>
-            <a href="/fort.html"><span class="dd-t">Front Office <span class="dd-code">FORT</span></span><span class="dd-d">Check-in and guest handling</span></a>
-            <a href="/icedt.html"><span class="dd-t">Counter &amp; QSR Staff <span class="dd-code">ICEDT</span></span><span class="dd-d">Counter service and suggestive selling</span></a>
-            <a href="/fssai-training.html"><span class="dd-t">Food Safety <span class="dd-code">FSSAI / FoSTaC</span></span><span class="dd-d">For food handlers and supervisors</span></a>
-            <a href="/mdp.html"><span class="dd-t">Managers &amp; Leaders <span class="dd-code">MDP</span></span><span class="dd-d">Decision-making and team leadership</span></a>
-            <a href="/hospitality-training-programs.html" class="dd-all">View all programmes &rarr;</a>
-          </div>
-        </div>
-        <div class="nav-item">Who We Train<span class="caret"></span>
-          <div class="dropdown dd-list dd-who">
-            <div class="dd-group">
-              <a href="/restaurants.html" class="dd-aud"><span class="dd-t">Restaurants &amp; QSRs</span><span class="dd-d">Service, kitchen and counter teams</span></a>
-              <div class="dd-progs"><a href="/super.html">SUPER</a><a href="/support.html">SUPPORT</a><a href="/icedt.html">ICEDT</a><a href="/icare.html">iCARE</a><a href="/vow.html">Vow to Wow</a><a href="/ramp.html">RAMP</a></div>
-            </div>
-            <div class="dd-group">
-              <a href="/hotels.html" class="dd-aud"><span class="dd-t">Hotels</span><span class="dd-d">Hotels, resorts, villas and homestays</span></a>
-              <div class="dd-progs"><a href="/hotel-shot.html">Hotel SHOT</a><a href="/hotcar.html">HOTCAR</a><a href="/fort.html">FORT</a><a href="/kmt.html">KMT</a><a href="/cup.html">CUP</a><a href="/class.html">CLASS</a></div>
-            </div>
-            <div class="dd-group">
-              <a href="/offices.html" class="dd-aud"><span class="dd-t">Offices &amp; Retail</span><span class="dd-d">Soft skills for client-facing staff</span></a>
-              <div class="dd-progs"><a href="/post.html">POST</a><a href="/top.html">TOP</a></div>
-            </div>
-          </div>
-        </div>
-        <div class="nav-item">Locations<span class="caret"></span>
-          <div class="dropdown dd-cols dd-cities">
-            <p class="dd-intro">Our trainer comes to you in</p>
-            <a href="/hospitality-training-mumbai.html">Mumbai</a>
-            <a href="/hospitality-training-pune.html">Pune</a>
-            <a href="/hospitality-training-delhi-ncr.html">Delhi NCR</a>
-            <a href="/hospitality-training-bengaluru.html">Bengaluru</a>
-            <a href="/hospitality-training-hyderabad.html">Hyderabad</a>
-            <a href="/hospitality-training-chennai.html">Chennai</a>
-            <a href="/hospitality-training-kolkata.html">Kolkata</a>
-            <a href="/hospitality-training-goa.html">Goa</a>
-            <a href="/hospitality-training-jaipur.html">Jaipur</a>
-            <a href="/hospitality-training-ahmedabad.html">Ahmedabad</a>
-          </div>
-        </div>
+        <a href="/programmes.html" class="nav-item nav-link">Programmes</a>
+        <a href="/training-by-role.html" class="nav-item nav-link">Training by Role</a>
+        <a href="/programmes.html#locations" class="nav-item nav-link">Locations</a>
         <a href="/a-la-class.html" class="nav-item nav-link">Training App <small class="nav-new">NEW</small></a>
-        <div class="nav-item">Free Tools<span class="caret"></span>
-          <div class="dropdown dd-list">
-            <a href="/food-cost-calculator.html"><span class="dd-t">Food Cost Calculator</span><span class="dd-d">Your food cost %, in any currency</span></a>
-            <a href="/training-needs-survey.html"><span class="dd-t">Training Needs Survey</span><span class="dd-d">3 minutes to see what fits your team</span></a>
-          </div>
-        </div>
+        <a href="/programmes.html#free-tools" class="nav-item nav-link">Free Tools</a>
         <a href="/contact.html" class="nav-contact">Contact Us</a>
       </nav>
     </div>
     <div class="scroll-progress" id="scrollProgress"></div>
   </header>
-  <script>
-    /* Phone menu: one panel open at a time. Each page's own script still
-       opens and closes the panel that was tapped; this only folds the others
-       away, so the open menu never grows taller than the screen. */
-    document.querySelectorAll('#navMenu > .nav-item').forEach(function (item) {
-      item.addEventListener('click', function (e) {
-        if (window.innerWidth > 960 || (e.target !== item && !e.target.classList.contains('caret'))) return;
-        item.parentNode.querySelectorAll('.nav-item.open').forEach(function (o) { if (o !== item) o.classList.remove('open'); });
-      });
-    });
-  </script>
   <!-- @end:nav -->
 
   <!-- ============ 404 ============ -->
@@ -727,9 +669,23 @@
         </div>
         <div class="footer-col">
           <h4>Programs</h4>
+          <a href="/programmes.html">All Programmes</a>
           <a href="/restaurants.html">Restaurants &amp; QSRs</a>
           <a href="/hotels.html">Hotels</a>
           <a href="/offices.html">Offices</a>
+        </div>
+        <div class="footer-col" data-footer-cities>
+          <h4>Where We Train</h4>
+          <a href="/hospitality-training-mumbai.html">Mumbai</a>
+          <a href="/hospitality-training-delhi-ncr.html">Delhi NCR</a>
+          <a href="/hospitality-training-pune.html">Pune</a>
+          <a href="/hospitality-training-bengaluru.html">Bengaluru</a>
+          <a href="/hospitality-training-hyderabad.html">Hyderabad</a>
+          <a href="/hospitality-training-chennai.html">Chennai</a>
+          <a href="/hospitality-training-kolkata.html">Kolkata</a>
+          <a href="/hospitality-training-goa.html">Goa</a>
+          <a href="/hospitality-training-jaipur.html">Jaipur</a>
+          <a href="/hospitality-training-ahmedabad.html">Ahmedabad</a>
         </div>
         <div class="footer-col">
           <h4>More</h4>

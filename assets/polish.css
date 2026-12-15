@@ -735,3 +735,11 @@ summary:focus-visible,
 :where(img[width][height]) {
   height: auto;
 }
+
+/* ============ FOOTER: four columns (2026-12-15) ============
+   tools/add-footer-cities.js added a "Where We Train" column beside
+   Programs. Each page sets its own three-column grid inline; this widens
+   it on screens with room, and leaves the two-column phone layout alone. */
+@media (min-width: 901px) {
+  .footer-cols { grid-template-columns: repeat(4, 1fr); }
+}

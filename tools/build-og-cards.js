@@ -118,6 +118,13 @@ const CARDS = [
     alt: 'Office Staff Training Programs - HTI India'
   },
   {
+    slug: 'programmes',
+    bg: 'images/blog/hti-training-programs/01-hti-hospitality-training-workshop.jpg',
+    head: 'Every HTI Training Programme',
+    sub: 'Restaurants, hotels and offices - and two questions to find the one for your team',
+    alt: 'All HTI training programmes - HTI India'
+  },
+  {
     slug: 'training-by-role',
     bg: 'images/blog/hti-training-programs/02-hti-training-session-hospitality-team.jpg',
     head: 'Training By Role',
