@@ -100,9 +100,13 @@ function validate(body) {
     });
 
   const { CITIES } = require('./city-data.js');
+  /* The menu no longer lists the cities (2026-12-15): its Locations item
+     goes to programmes.html#locations, so that section must link them all. */
+  const hub = fs.readFileSync(path.join(ROOT, 'programmes.html'), 'utf8');
+  const loc = hub.slice(hub.indexOf('id="locations"'));
   CITIES.forEach(c => {
     const href = `hospitality-training-${c.slug}.html`;
-    if (!body.includes(`href="${href}"`)) problems.push(`Locations is missing ${c.city} (${href})`);
+    if (!loc.includes(`href="${href}"`)) problems.push(`programmes.html#locations is missing ${c.city} (${href})`);
   });
 
   if (problems.length) {
