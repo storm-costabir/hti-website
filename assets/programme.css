@@ -355,6 +355,10 @@ body.pg .brands h2 { padding: 0 24px; max-width: 34ch; margin-left: auto; margin
 
   .pe-bar.pg-bar a::after { display: none; }
 
+  /* the open phone menu needs the whole screen; the bar would sit on its
+     last items */
+  body.pg:has(.nav-menu.open) .pe-bar.pg-bar { display: none; }
+
   .pe-bar.pg-bar .pg-bar-book { flex: 1 1 0; background: var(--pg-red); color: #fff; }
   /* a deeper green than the round button: white text on #21bf5b is 2.4:1 */
   .pe-bar.pg-bar .pe-bar-wa { flex: 1 1 0; background: #0f7d3f; color: #fff; }
