@@ -304,6 +304,68 @@
   color: var(--ink-2);
 }
 
+/* the programme name beside each role, for clients who know it by name */
+.dropdown a .dd-code {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: 1px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  color: #b3141a;
+  background: rgba(227, 30, 36, .09);
+  border-radius: 4px;
+  padding: 0 5px;
+}
+
+/* Who We Train: each audience, then every one of its programmes as a
+   small link, so all programme pages stay one click from the menu */
+.dropdown.dd-who a.dd-aud {
+  display: block;
+  padding: 9px 12px 6px;
+}
+
+.dropdown.dd-who .dd-group + .dd-group {
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+  padding-top: 4px;
+}
+
+.dropdown.dd-who .dd-progs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.dropdown.dd-who .dd-progs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transform: none;
+}
+
+.dropdown.dd-who .dd-progs a:hover,
+.dropdown.dd-who .dd-progs a.active-nav {
+  border-color: rgba(179, 20, 26, .45);
+  background: var(--tint);
+  color: var(--red-deep);
+}
+
+@media (min-width: 961px) {
+  .dropdown.dd-who { width: 360px; }
+}
+
 .dropdown .dd-intro {
   grid-column: 1 / -1;
   margin: 2px 12px 6px;
