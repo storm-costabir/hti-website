@@ -368,7 +368,18 @@ const CARDS = [
     head: 'Hospitality Training in Ahmedabad',
     sub: 'Business hotels, banquets and corporate floors',
     alt: 'Hospitality training in Ahmedabad by HTI India, delivered on your own property'
-  }
+  },
+
+  // ---- role-in-a-city pages (tools/build-service-city-pages.js) ----------
+  /* Headline, sub and alt come from tools/service-city-data.js so the card,
+     the page and og:image:alt cannot say three different things. */
+  ...require('./service-city-data.js').PAGES.map(p => ({
+    slug: p.slug,
+    bg: 'images/blog/hti-training-programs/' + p.hero,
+    head: p.ogHead,
+    sub: p.ogSub,
+    alt: p.h1 + ' by HTI India, on site at your property'
+  }))
 ];
 
 // ---------------------------------------------------------------------------
