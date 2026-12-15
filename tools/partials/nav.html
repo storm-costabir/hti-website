@@ -19,20 +19,21 @@
 
   WHY THE MENU IS SHAPED LIKE THIS (2026-12-15)
 
-  Every item is a plain link: nothing opens on hover. Programmes goes to
-  programmes.html, which shows every programme grouped by where the team
-  works, with a two-question finder at the top. Locations and Free Tools
-  go to their sections on that same page, and Training by Role to the
-  full job-title index.
+  The live site's own labels stay: Restaurants & QSRs, Hotels, Offices &
+  Retail, More, Contact Us. The first three are plain buttons, not hover
+  panels: each opens its section of programmes.html, which shows every
+  programme for that kind of workplace, with a two-question finder at
+  the top of the page.
 
-  The earlier menu (2026-12-08) was hover panels: jobs with a one-line
-  description, programme tags, cities and tools. It was asked to become
-  buttons that open one page with everything in a nutshell instead.
+  More is the one panel that still opens on hover. It used to be a
+  single column of thirteen entries that scrolled, with Blogs at the
+  very bottom. It is now three short labelled columns, so nothing
+  scrolls on a laptop: Training App, Free Tools and Blogs; More
+  Training; About HTI. Keep each column to six entries or fewer.
 
-  The ten city pages used to be linked from every page through the
-  Locations panel. They still are, from a "Where We Train" column in the
-  footer (tools/add-footer-cities.js) and from programmes.html#locations;
-  sync-nav.js checks the latter.
+  The ten city pages are linked from every page through the "Where We
+  Train" column in the footer (tools/add-footer-cities.js) and from
+  programmes.html#locations; sync-nav.js checks the latter.
 -->
 <header class="navbar">
   <div class="nav-inner">
@@ -41,11 +42,40 @@
         alt="HTI Logo" /></a>
     <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     <nav class="nav-menu" id="navMenu">
-      <a href="programmes.html" class="nav-item nav-link">Programmes</a>
-      <a href="training-by-role.html" class="nav-item nav-link">Training by Role</a>
-      <a href="programmes.html#locations" class="nav-item nav-link">Locations</a>
-      <a href="a-la-class.html" class="nav-item nav-link">Training App <small class="nav-new">NEW</small></a>
-      <a href="programmes.html#free-tools" class="nav-item nav-link">Free Tools</a>
+      <a href="programmes.html#restaurants" class="nav-item nav-link">Restaurants &amp; QSRs</a>
+      <a href="programmes.html#hotels" class="nav-item nav-link">Hotels</a>
+      <a href="programmes.html#offices" class="nav-item nav-link">Offices &amp; Retail</a>
+      <div class="nav-item">More<span class="caret"></span>
+        <div class="dropdown dd-more">
+          <div class="dd-col">
+            <p class="dd-label">Staff Training App</p>
+            <a href="a-la-class.html"><span class="dd-t">&Agrave; La Class <small class="nav-new">NEW</small></span><span class="dd-d">2-minute daily lessons, on your staff&rsquo;s phones</span></a>
+            <p class="dd-label">Free Tools</p>
+            <a href="food-cost-calculator.html"><span class="dd-t">Food Cost Calculator</span><span class="dd-d">Work out your food cost %</span></a>
+            <a href="training-needs-survey.html"><span class="dd-t">Training Needs Survey</span><span class="dd-d">3 minutes to see what fits your team</span></a>
+            <p class="dd-label">Read</p>
+            <a href="blog.html"><span class="dd-t">Blogs</span><span class="dd-d">Hospitality insights &amp; guides</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="dd-label">More Training</p>
+            <a href="leadership-development.html"><span class="dd-t">Leadership Development</span><span class="dd-d">Senior managers &amp; future leaders</span></a>
+            <a href="professional-etiquette.html"><span class="dd-t">Professional Etiquette</span><span class="dd-d">Corporate &amp; client-facing professionals</span></a>
+            <a href="posh-training.html"><span class="dd-t">POSH Training</span><span class="dd-d">All employees, managers &amp; ICC members</span></a>
+            <a href="fssai-training.html"><span class="dd-t">FSSAI Training</span><span class="dd-d">Food handlers &amp; food safety supervisors</span></a>
+            <a href="lead.html"><span class="dd-t">Lead by HTI</span><span class="dd-d">Train the trainer, presentation &amp; soft skills</span></a>
+            <a href="https://wooshbiz.com/" target="_blank" rel="noopener"><span class="dd-t">Team Building</span><span class="dd-d">Group activities for any team</span></a>
+          </div>
+          <div class="dd-col">
+            <p class="dd-label">About HTI</p>
+            <a href="trainers.html"><span class="dd-t">Our Trainers</span><span class="dd-d">The people who run the sessions</span></a>
+            <a href="brands.html"><span class="dd-t">Our Brands</span><span class="dd-d">HTI, Woosh Biz, Star, Lead, Dox &amp; T3</span></a>
+            <a href="dox.html"><span class="dd-t">SOPs &amp; How-To Videos</span><span class="dd-d">For owners &amp; operations heads</span></a>
+            <a href="programmes.html#locations"><span class="dd-t">Where We Train</span><span class="dd-d">Mumbai and nine more cities</span></a>
+            <a href="programmes.html" class="dd-all">All programmes &rarr;</a>
+            <a href="training-by-role.html" class="dd-all">Find training by role &rarr;</a>
+          </div>
+        </div>
+      </div>
       <a href="contact.html" class="nav-contact">Contact Us</a>
     </nav>
   </div>
