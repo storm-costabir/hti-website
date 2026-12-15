@@ -228,6 +228,10 @@ body.pg .faq {
   width: 100%;
   height: auto;
   object-fit: cover;
+  /* a portrait photo (SUPPORT, Hotel SHOT) would otherwise stand taller
+     than the text and push the fact row off the first screen; capped, it
+     is cropped to the middle, and landscape photos are untouched */
+  max-height: min(440px, 58vh);
   border-radius: 20px;
   box-shadow: 0 22px 48px -20px rgba(48, 30, 18, .45);
 }

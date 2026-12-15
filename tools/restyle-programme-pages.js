@@ -53,6 +53,66 @@ const PAGES = {
   super: {
     line: 'Waiter &amp; Restaurant Staff Training',
     result: 'Your waiters, stewards and captains learn to serve, sell and handle complaints to one standard, so walk-in guests come back as regulars.'
+  },
+
+  /* The other fourteen (2026-12-15). Each line is the page's H1 phrase as
+     it already was, so no page's searched phrase changes; each result
+     says in one sentence what that page's own description promises. */
+  support: {
+    line: 'Pre-Opening Restaurant Team Training',
+    result: 'Your new restaurant team is trained in its job and soft skills before opening day, and aligned with your mission, values and culture.'
+  },
+  icedt: {
+    line: 'Counter Executive Training',
+    result: 'Your servers and counter executives are trained in counter service and suggestive selling.'
+  },
+  icare: {
+    line: 'Customer Service Training for Restaurants',
+    result: 'Your team learns to build strong relationships with customers and turn every interaction into a memorable experience.'
+  },
+  vow: {
+    line: 'Customer Experience Training',
+    result: 'Your customer care team learns to impress guests, handle complaints and deliver a WOW experience.'
+  },
+  ramp: {
+    line: 'Restaurant Operations &amp; Management Training',
+    result: 'Your restaurant managers learn the technical skills to manage staff, operations, finance and marketing.'
+  },
+  'hotel-shot': {
+    line: 'Hotel Staff Training',
+    result: 'Your hotel team upgrades its skills and knowledge in guest service and hotel operations.'
+  },
+  hotcar: {
+    line: 'Hotel Housekeeping Training',
+    result: 'Your housekeeping team learns to maintain guestrooms and common areas systematically, efficiently and defect-free.'
+  },
+  fort: {
+    line: 'Hotel Front Office Training',
+    result: 'Your receptionists learn to run front office operations smoothly and take the initiative in upselling, branding, sales and marketing.'
+  },
+  kmt: {
+    line: 'Kitchen Management Training',
+    result: 'Your kitchen staff are trained in hygiene, cost control, portion control and kitchen management.'
+  },
+  cup: {
+    line: 'Caretaker Training for Villas &amp; Homestays',
+    result: 'Your caretakers learn professional service without losing the homely touch they naturally provide.'
+  },
+  class: {
+    line: 'Grooming &amp; Communication Training',
+    result: 'Your people refine their image, grooming, communication and social behaviour, personally and professionally.'
+  },
+  post: {
+    line: 'Pantry Operations Training',
+    result: 'Your pantry staff learn order taking, refreshment service and guest handling, for efficient, defect-free pantry service.'
+  },
+  top: {
+    line: 'Office Support Staff Training',
+    result: 'Your peons and office boys learn better behaviour, manners and F&amp;B service skills.'
+  },
+  mdp: {
+    line: 'Management Development Training',
+    result: 'Managers who rose through the ranks learn to move from doing the work to getting it done: using resources well, thinking strategically and leading the team.'
   }
 };
 
@@ -155,8 +215,11 @@ function convert(slug, data) {
   const h = hero.text;
   const acr = (h.match(/<span class="pe-h1-acr">([\s\S]*?)<\/span>/) || [])[1];
   if (!acr) throw new Error(`${slug}: no acronym in the H1`);
-  const expansion = squash((h.match(/<p class="super-sub">([\s\S]*?)<\/p>/) || [])[1] || '');
-  const desc = squash((h.match(/<p class="super-desc">([\s\S]*?)<\/p>/) || [])[1] || '');
+  let expansion = squash((h.match(/<p class="(?:super-sub|hero-program-subtitle)">([\s\S]*?)<\/p>/) || [])[1] || '');
+  let desc = squash((h.match(/<p class="super-desc">([\s\S]*?)<\/p>/) || [])[1] || '');
+  const extra = expansion.match(/^(.+?\.)\s+([A-Z].+)$/);
+  if (extra) { expansion = extra[1].replace(/\.$/, ''); desc = (extra[2] + ' ' + desc).trim(); }
+  if (!expansion) throw new Error(`${slug}: no spelled-out programme name in the hero`);
   const labels = [...h.matchAll(/<span class="stat-label">([^<]*)<\/span>/g)].map(m => squash(m[1]));
   if (labels.length !== 4) throw new Error(`${slug}: expected 4 fact labels, found ${labels.length}`);
   let img = (h.match(/<img[\s\S]*?\/?>/) || [])[0];
@@ -171,7 +234,7 @@ function convert(slug, data) {
      tools/resize-image.js <src> 760 <out> --fit --quality 0.72) use that,
      with its real size so the box is still reserved. */
   const src = (img.match(/src="([^"]+)"/) || [])[1];
-  const heroFile = src && src.replace(/\.(webp|jpe?g|png)$/, '-hero.webp');
+  const heroFile = src && src.replace(/\.(webp|jpe?g|png|avif)$/, '-hero.webp');
   if (heroFile && fs.existsSync(path.join(ROOT, heroFile))) {
     const { w, h: h2 } = require('./build-city-pages.js').jpegSize(path.join(ROOT, heroFile));
     img = img.replace(`src="${src}"`, `src="${heroFile}"`)
@@ -218,9 +281,16 @@ ${facts}
     html = html.replace(whoHead, `$1\n    <p class="pg-intro">${desc}</p>`);
   }
 
-  /* ---- what you will learn ---- */
+  /* ---- what you will learn ----
+     Hotel SHOT covers every department, so its points sit in a fold-out
+     list per department (.learn-section .accordion). That already reads
+     well, so a page laid out that way keeps it and skips the cards. */
+  let points = [];
+  if (!html.includes('<div class="learn-list">') && html.includes('<div class="learn-section">')) {
+    /* keep the accordion as it is */
+  } else {
   const list = between(html, /<div class="learn-list">/, '\n    </div>\n', 0, 'the learn list');
-  const points = [...list.text.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => splitPoint(m[1]));
+  points = [...list.text.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => splitPoint(m[1]));
   if (!points.length) throw new Error(`${slug}: no learning points found`);
   const cards = points.map(p => `      <li>
         <span class="pg-ico">${svg(iconFor(p.title + ' ' + p.detail))}</span>
@@ -229,6 +299,7 @@ ${facts}
         </div>
       </li>`).join('\n');
   html = html.slice(0, list.a) + `<ol class="pg-learn">\n${cards}\n    </ol>\n` + html.slice(list.b);
+  }
 
   /* ---- phone sticky bar ---- */
   const bar = between(html, /<div class="pe-bar">/, '</div>', 0, 'the sticky bar');
@@ -250,7 +321,7 @@ ${facts}
 
   html = html.replace(/\r?\n/g, eol);
   fs.writeFileSync(file, html, 'utf8');
-  return `${slug}.html converted: ${points.length} learning points, facts: ${labels.join(' / ')}`;
+  return `${slug}.html converted: ${points.length ? points.length + ' learning points' : 'department accordion kept'}, facts: ${labels.join(' / ')}`;
 }
 
 function main() {
