@@ -18,7 +18,6 @@
       var m = raw.match(/^(\d+)(\D*)$/); // "300K+" -> 300 and "K+"
       if (!m) return;
       items.set(el, { raw: raw, target: Number(m[1]), suffix: m[2] });
-      el.style.fontVariantNumeric = 'tabular-nums';
       el.textContent = '0' + m[2];
     });
 
