@@ -744,6 +744,11 @@
 
     /* ============ ROLE-IN-A-CITY PAGE ============ */
     .ct-market p + p { margin-top: 16px; }
+    /* the trainer stands at the left edge of this photo; a centred crop cuts them out */
+    .ct-hero-media img { object-position: left center; }
+    .ct-market p, .ct-progs .ct-sub, .ct-grid .course-desc, .ct-steps li { text-align: justify; }
+    /* narrow columns: hyphenate so justified lines don't open wide gaps */
+    .ct-grid .course-desc, .ct-steps li { hyphens: auto; -webkit-hyphens: auto; }
     .ct-market-inner { max-width: 70ch; }
 
     /* five cards sit in one row on a laptop instead of four and an orphan */
@@ -791,6 +796,7 @@
   <link rel="stylesheet" href="assets/polish.css" />
   <link rel="stylesheet" href="assets/enquiry.css" />
   <script src="assets/motion.js" defer></script>
+  <script src="assets/count-up.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kitchen Staff Training in Mumbai | Chef & Commis | HTI","description":"Kitchen staff training in Mumbai and Navi Mumbai: chefs and commis trained on site in your kitchen on hygiene and food cost, in Marathi, Hindi or English.","url":"https://www.hti-india.com/kitchen-staff-training-mumbai.html","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"HTI India","url":"https://www.hti-india.com/"},"publisher":{"@type":"Organization","name":"HTI India","url":"https://www.hti-india.com/"}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hti-india.com/"},{"@type":"ListItem","position":2,"name":"Hospitality Training in Mumbai","item":"https://www.hti-india.com/hospitality-training-mumbai.html"},{"@type":"ListItem","position":3,"name":"Kitchen Staff Training in Mumbai","item":"https://www.hti-india.com/kitchen-staff-training-mumbai.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Kitchen Staff Training in Mumbai","description":"Kitchen staff training in Mumbai and Navi Mumbai: chefs and commis trained on site in your kitchen on hygiene and food cost, in Marathi, Hindi or English.","serviceType":"Kitchen Staff Training","url":"https://www.hti-india.com/kitchen-staff-training-mumbai.html","provider":{"@type":"Organization","name":"HTI India","url":"https://www.hti-india.com/","@id":"https://www.hti-india.com/#organisation"},"areaServed":[{"@type":"City","name":"Mumbai","containedInPlace":{"@type":"AdministrativeArea","name":"Maharashtra"}},{"@type":"City","name":"Navi Mumbai","containedInPlace":{"@type":"AdministrativeArea","name":"Maharashtra"}},{"@type":"City","name":"Thane","containedInPlace":{"@type":"AdministrativeArea","name":"Maharashtra"}}],"availableChannel":{"@type":"ServiceChannel","name":"On site, at the client's property","availableLanguage":[{"@type":"Language","name":"Marathi"},{"@type":"Language","name":"Hindi"},{"@type":"Language","name":"English"}]},"hasOfferCatalog":{"@type":"OfferCatalog","name":"Kitchen Staff Training in Mumbai: programmes","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Course","name":"KMT","description":"24 hours of in-person sessions: kitchen hygiene, cost and portion control, menu and recipe development, kitchen SOPs, equipment handling and managing the team.","url":"https://www.hti-india.com/kmt.html","provider":{"@type":"Organization","name":"HTI India","url":"https://www.hti-india.com/"}}},{"@type":"Offer","itemOffered":{"@type":"Course","name":"Food safety training","description":"Personal hygiene, storage and temperature, cross-contamination, cleaning and the records an inspector asks for. Taught to the whole team, not just the supervisor.","url":"https://www.hti-india.com/fssai-training.html","provider":{"@type":"Organization","name":"HTI India","url":"https://www.hti-india.com/"}}}]}}</script>

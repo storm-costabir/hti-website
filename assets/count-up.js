@@ -13,11 +13,11 @@
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var items = new Map();
-    document.querySelectorAll('.stats-grid .stat h3, .stats-band .stat-num').forEach(function (el) {
+    document.querySelectorAll('.stats-grid .stat h3, .stats-band .stat-num, .ct-stats .ct-stat b').forEach(function (el) {
       var raw = el.textContent.trim();
-      var m = raw.match(/^(\d+)(\D*)$/); // "300K+" -> 300 and "K+"
+      var m = raw.match(/^(\d[\d,]*)(\D*)$/); // "300K+" -> 300 and "K+"
       if (!m) return;
-      items.set(el, { raw: raw, target: Number(m[1]), suffix: m[2] });
+      items.set(el, { raw: raw, target: Number(m[1].replace(/,/g, '')), grouped: m[1].indexOf(',') > -1, suffix: m[2] });
       el.textContent = '0' + m[2];
     });
 
@@ -32,7 +32,8 @@
           return;
         }
         var eased = 1 - Math.pow(1 - p, 3); // slows down towards the final figure
-        el.textContent = Math.round(item.target * eased) + item.suffix;
+        var n = Math.round(item.target * eased);
+        el.textContent = (item.grouped ? n.toLocaleString('en-US') : n) + item.suffix;
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
