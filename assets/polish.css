@@ -865,3 +865,11 @@ summary:focus-visible,
 @media (min-width: 901px) {
   .footer-cols { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* Testimonials are justified sitewide. The programme pages set this in
+   programme.css; hyphens keep narrow cards from opening wide gaps. */
+.testi-text,
+.svc-quote p {
+  text-align: justify;
+  hyphens: auto;
+}
