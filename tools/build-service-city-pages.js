@@ -280,6 +280,7 @@ ${ch.style.replace(/  <\/style>$/, CITY_CSS + SVC_CSS + '\n  </style>')}
   <link rel="stylesheet" href="assets/polish.css" />
   <link rel="stylesheet" href="assets/enquiry.css" />
   <script src="assets/motion.js" defer></script>
+  <script src="assets/count-up.js" defer></script>
 ${ldHtml}
 </head>
 

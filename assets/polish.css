@@ -873,3 +873,9 @@ summary:focus-visible,
   text-align: justify;
   hyphens: auto;
 }
+
+/* A long job title must not squeeze the round portrait into an oval on phones. */
+.testi-top img,
+.testi-person img {
+  flex-shrink: 0;
+}

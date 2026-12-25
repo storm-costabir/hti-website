@@ -309,9 +309,10 @@
          covers are excluded: those thumbnails have the headline baked into
          the image, and a 6% zoom plus a vertical drift slices the first and
          last lines of it off - which is what a reader sees, not a photo
-         moving. Real photographs still drift. */
+         moving. Real photographs still drift. Testimonial portraits are
+         excluded too: they are 60px circles, and the drift cut them flat. */
       var img = el.querySelector('img:not(.blog-cover):not(.mfh-card-img)');
-      if (img && img.parentElement) {
+      if (img && img.parentElement && !img.closest('.testi-top, .testi-person')) {
         img.parentElement.classList.add('mo-parallax');
         el._moPar = img.parentElement;
       }
