@@ -363,7 +363,7 @@ ${ch.style.replace(/  <\/style>$/, CITY_CSS + '\r\n  </style>')}
   <!-- shared motion layer: progressive enhancement, see assets/motion.css -->
   <script>document.documentElement.className += ' mo';</script>
   <link rel="stylesheet" href="assets/motion.css" />
-  <link rel="stylesheet" href="assets/polish.css" />
+  <link rel="stylesheet" href="assets/polish.css?v=20261225b" />
   <link rel="stylesheet" href="assets/enquiry.css" />
   <script src="assets/motion.js" defer></script>
   <script src="assets/count-up.js" defer></script>

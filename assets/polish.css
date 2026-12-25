@@ -879,3 +879,15 @@ summary:focus-visible,
 .testi-person img {
   flex-shrink: 0;
 }
+
+/* City pages: the market text and the enquiry section are justified. The
+   ".ct-market ~" part keeps this off the other pages that use .pe. */
+.ct-market p,
+.ct-market ~ .pe .pe-lead p,
+.ct-market ~ .pe .pe-points li,
+.ct-market ~ .pe .pe-cta-note,
+.ct-market ~ .pe .pe-cta-steps li,
+.ct-market ~ .pe .pe-privacy {
+  text-align: justify;
+  hyphens: auto;
+}
