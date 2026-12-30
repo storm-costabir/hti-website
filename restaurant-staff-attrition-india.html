@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Staff Attrition in India: How Training Helps</title>
+  <meta name="description" content="Discover the real cost of restaurant staff attrition in India and how hospitality training improves employee retention, service quality and profitability." />
+  <meta name="keywords" content="restaurant staff attrition in India, restaurant employee retention, hospitality staff training, reduce restaurant staff turnover, employee training in hospitality, restaurant staff retention strategies, hospitality employee development" />
+  <link rel="canonical" href="https://www.hti-india.com/restaurant-staff-attrition-india.html" />
+  <script>(function(l){var p=l.pathname;if(p!=="/"&&!/\.html$/.test(p)&&!/\/$/.test(p))l.replace(p+".html"+l.search+l.hash)})(location)</script>
+  <link rel="icon" href="images/brand/hti-favicon.png" />
+  <!-- the hero photo is the largest paint on this page; the browser
+       should not have to wait for the stylesheet to discover it -->
+  <link rel="preload" as="image" fetchpriority="high" href="images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-training.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --hti-bg: #F3F2EF;
+      --hti-black: #000;
+      --hti-red: #e31e24;
+      --hti-red2: #e31e24;
+      --hti-text: #111;
+
+      --red: #E32129;
+      --cream: #F3F2EF;
+      --black: #000000;
+      --grey-800: #3D3D3D;
+      --grey-500: #8D8D8D;
+      --white: #FFFFFF;
+      --maxw: 1120px;
+      --gutter: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 400;
+      background: var(--hti-bg);
+      color: var(--hti-text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--hti-bg);
+    }
+
+    .navbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #000, transparent);
+      transition: opacity .25s ease;
+    }
+
+    /* static line hides once the scroll progress line takes over */
+    .navbar.scrolled::after {
+      opacity: 0;
+    }
+
+    /* ---------- Scroll progress line (sits under the navbar) ---------- */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, var(--hti-red, #e32129), var(--hti-red2, #ff0000));
+      transform: scaleX(0);
+      transform-origin: left center;
+      opacity: 0;
+      transition: opacity .25s ease;
+      will-change: transform;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .navbar.scrolled .scroll-progress {
+      opacity: 1;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 72px;
+    }
+
+    .nav-logo img {
+      width: 52px;
+      height: auto;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav-item {
+      position: relative;
+      font-weight: 600;
+      font-size: 15px;
+      color: #111;
+      cursor: pointer;
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item .caret {
+      width: 8px;
+      height: 8px;
+      border-right: 2px solid #333;
+      border-bottom: 2px solid #333;
+      transform: rotate(45deg);
+      margin-top: -3px;
+      transition: transform .2s;
+    }
+
+    .nav-item:hover .caret {
+      transform: rotate(-135deg);
+      margin-top: 3px;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, .14);
+      padding: 10px;
+      min-width: 230px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all .2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 120;
+    }
+
+    .nav-item:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #222;
+    }
+
+    .dropdown a:hover {
+      background: var(--hti-bg);
+      color: var(--hti-red);
+    }
+
+    .dropdown a b {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .dropdown a span {
+      font-size: 12px;
+      color: #777;
+      font-weight: 400;
+    }
+
+    .nav-contact {
+      background: var(--hti-red2);
+      color: #fff;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .nav-contact:hover {
+      background: #d40f0f;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    .nav-toggle span {
+      width: 26px;
+      height: 2px;
+      background: #000;
+      display: block;
+      transition: transform .25s ease, opacity .2s ease;
+    }
+
+    /* while the menu is open the hamburger becomes a cross, so there is an
+       obvious way to close it - and it sits in the sticky header, so it stays
+       reachable even when the menu panel is scrolled */
+    .nav-toggle.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ============ SECTION 1 — HERO ============ */
+    .hero {
+      background: #F3F2EF;
+      padding: 60px 24px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .hero-left {
+      flex: 0 0 48%;
+    }
+
+    .hero-left h1 {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 44px;
+      color: #000;
+      margin-bottom: 16px;
+    }
+
+    .hero-left .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #444;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px 16px;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .hero-card .hc-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #E32129;
+      display: block;
+    }
+
+    .hero-card .hc-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: #E32129;
+      display: block;
+    }
+
+    .hero-right {
+      flex: 1;
+    }
+
+    .hero-right img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+
+    /* ============ SECTION 3 — SHARE BAR ============ */
+    .share-section {
+      background: #F3F2EF;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .share-section .share-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 24px;
+    }
+
+    .share-row {
+      display: inline-flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .share-sq {
+      width: 50px;
+      height: 50px;
+      border-radius: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .share-sq svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    .share-fb {
+      background: #0B85EE;
+    }
+
+    .share-tw {
+      background: #1DA1F2;
+    }
+
+    .share-li {
+      background: #0A66C2;
+    }
+
+    .share-divider {
+      margin: 32px auto 0;
+      max-width: 480px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #E32129, transparent);
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: #000;
+      color: #fff;
+      padding: 60px 30px 30px;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+
+    .footer-col h4 {
+      font-size: 17px;
+      color: #fff;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14.5px;
+      color: #c7c7c7;
+      margin-bottom: 11px;
+      font-weight: 400;
+    }
+
+    .footer-col a:hover {
+      color: #fff;
+    }
+
+    .footer-div {
+      height: 1px;
+      background: #2a2a2a;
+      margin: 40px 0 30px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-social a {
+      width: 26px;
+      height: 26px;
+      color: #fff;
+      opacity: .85;
+    }
+
+    .footer-social a:hover {
+      opacity: 1;
+      color: var(--hti-red);
+    }
+
+    .footer-contact h3 {
+      font-size: 20px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .footer-contact span {
+      color: var(--hti-red);
+    }
+
+    .footer-brand img {
+      width: 70px;
+    }
+
+    .footer-copy {
+      text-align: center;
+      color: #8a8a8a;
+      font-size: 13px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media(max-width:960px) {
+      .nav-menu {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 16px 24px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+        display: none;
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
+      }
+
+      .nav-menu.open {
+        display: flex;
+      }
+
+      .nav-item {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .dropdown {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        padding: 4px 0 4px 14px;
+        min-width: auto;
+        width: 100%;
+        display: none;
+      }
+
+      .nav-item.open .dropdown {
+        display: flex;
+      }
+
+      /* a tap leaves :hover stuck on touch devices, which used to point the
+         caret up while the panel stayed shut - drive it from the real state */
+      .nav-item:hover .caret {
+        transform: rotate(45deg);
+        margin-top: -3px;
+      }
+
+      .nav-item.open .caret {
+        transform: rotate(-135deg);
+        margin-top: 3px;
+      }
+
+      /* touch targets: every dropdown link is at least 44px tall */
+      .dropdown a {
+        min-height: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .footer-cols {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+      .hero-inner {
+        flex-direction: column;
+      }
+
+      .hero-left {
+        flex: 1 1 auto;
+        width: 100%;
+        order: 1;
+      }
+
+      .hero-right {
+        width: 100%;
+        order: 2;
+      }
+
+      .hero-left h1 {
+        font-size: 22px;
+        line-height: 1.3;
+      }
+
+      .tl-spine-track {
+        display: none;
+      }
+
+      .tl-chapter,
+      .tl-chapter.even {
+        flex-direction: column;
+        min-height: auto;
+        padding: 30px 24px;
+      }
+
+      .tl-img-half,
+      .tl-chapter.even .tl-img-half,
+      .tl-card-half,
+      .tl-chapter.even .tl-card-half {
+        width: 100%;
+        padding: 0;
+      }
+
+      .tl-img-half {
+        margin-bottom: 20px;
+        order: 1;
+      }
+
+      .tl-card-half {
+        order: 2;
+      }
+
+      .tl-node {
+        display: none;
+      }
+    }
+
+    @media(max-width:600px) {
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+
+    /* ---- blog post extras: back link, language switch, tall infographic ---- */
+    .hero-back {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #E32129;
+      margin-bottom: 14px;
+    }
+
+    .hero-flags {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #E32129;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .hero-lang {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #E32129;
+      color: #E32129;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .hero-lang:hover {
+      background: #E32129;
+      color: #fff;
+    }
+
+    /* ---- intro: the two paragraphs that set the article up, before the
+         timeline takes over ---- */
+    .intro-note {
+      background: #F3F2EF;
+      padding: 56px 24px 8px;
+    }
+
+    .in-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #333;
+    }
+
+    .in-inner p {
+      margin: 0 0 18px;
+    }
+
+    /* ---- FAQ: plain headings and paragraphs, not an accordion. An
+         accordion would put the answers back behind a click, which is the
+         thing this pass exists to undo. ---- */
+    .faq {
+      background: #F3F2EF;
+      padding: 56px 24px 8px;
+    }
+
+    .faq-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .faq-heading {
+      font-size: 28px;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 28px;
+    }
+
+    .faq-item {
+      border-top: 1px solid #ddd9d2;
+      padding: 22px 0;
+    }
+
+    .faq-item h3 {
+      font-size: 19px;
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 10px;
+    }
+
+    .faq-item p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #444;
+      margin: 0 0 12px;
+    }
+
+    .faq-item p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* The global rule strips underline and colour off every anchor, so an
+       inline link in a paragraph has to ask for both back. #b3161b rather
+       than the brand #e31e24, which is only 3.9:1 on this cream. */
+    .faq-item a {
+      color: #b3161b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    .faq-item a:hover,
+    .faq-item a:focus-visible {
+      color: #000;
+    }
+
+    /* ---- related reading ---- */
+    .related {
+      background: #F3F2EF;
+      padding: 40px 24px 8px;
+    }
+
+    .rel-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .rel-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 14px;
+    }
+
+    .rel-inner ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .rel-inner li {
+      padding: 9px 0;
+      border-top: 1px solid #ddd9d2;
+    }
+
+    .rel-inner a {
+      color: #111;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .rel-inner a:hover,
+    .rel-inner a:focus-visible {
+      color: #e31e24;
+      text-decoration: underline;
+    }
+
+    /* ---- closing note ---- */
+    .closing-note {
+      background: #F3F2EF;
+      padding: 56px 24px;
+    }
+
+    .cn-img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      margin: 0 0 28px;
+    }
+
+    .cn-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .cn-inner p {
+      font-size: 19px;
+      line-height: 1.6;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 22px;
+    }
+
+    .cn-btn {
+      display: inline-block;
+      background: #E32129;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+    }
+
+    .cn-btn:hover {
+      background: #c41a1f;
+    }
+
+    /* ---- The closing section carries the article's last heading and its
+         call to action, so it gets a real h2 rather than bold body text. ---- */
+    .cn-inner h2 {
+      font-size: 30px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #111;
+      margin: 0 0 20px;
+    }
+
+    .cn-inner p a {
+      color: #E32129;
+      text-decoration: underline;
+    }
+
+    @media(max-width:520px) {
+      .cn-inner h2 { font-size: 24px; }
+    }
+
+
+    /* ---- Article body: one reading column; photos and programme
+         cards sit inside it ---- */
+    .article {
+      background: #F3F2EF;
+      padding: 40px 24px 8px;
+    }
+
+    .ar-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 18px;
+      line-height: 1.75;
+      color: #333;
+    }
+
+    .ar-inner p {
+      margin: 0 0 18px;
+    }
+
+    .ar-inner h2 {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 20px;
+    }
+
+    .ar-inner h2 .hl {
+      color: #E32129;
+    }
+
+    .ar-inner strong {
+      color: #111;
+      font-weight: 700;
+    }
+
+    /* #b3161b rather than the brand red, which is only 3.9:1 on this cream */
+    .ar-inner p a {
+      color: #b3161b;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    .ar-inner p a:hover,
+    .ar-inner p a:focus-visible {
+      color: #000;
+    }
+
+    .callout {
+      background: #fff;
+      border-left: 5px solid #E32129;
+      border-radius: 0 12px 12px 0;
+      padding: 18px 22px;
+      margin: 28px 0;
+    }
+
+    .ar-inner .callout p {
+      margin: 0;
+      color: #111;
+      font-weight: 600;
+    }
+
+    /* ---- The two worked examples as scorecards: label left, figure right,
+         so a phone reader can scan the numbers without parsing sentences ---- */
+    .score {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 8px 0 30px;
+    }
+
+    .sc-card {
+      background: #fff;
+      border: 2px solid #e4e0d8;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .sc-card.hot {
+      border-color: #E32129;
+    }
+
+    .sc-kicker {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #8a857d;
+      margin-bottom: 4px;
+    }
+
+    .sc-card.hot .sc-kicker {
+      color: #b3161b;
+    }
+
+    .sc-dish {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      color: #000;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .sc-rows {
+      margin: 0;
+    }
+
+    .sc-rows div {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 7px 0;
+      border-top: 1px solid #eee9e1;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .sc-rows dt {
+      color: #555;
+    }
+
+    .sc-rows dd {
+      margin: 0;
+      font-weight: 700;
+      color: #111;
+      white-space: nowrap;
+    }
+
+    .sc-rows .sc-total dd {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .sc-rows .sc-up dt,
+    .sc-rows .sc-up dd {
+      color: #b3161b;
+    }
+
+    .sc-verdict {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sc-card.hot .sc-verdict {
+      background: #E32129;
+    }
+
+    .score figcaption {
+      grid-column: 1 / -1;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #666;
+      margin-top: -4px;
+    }
+
+    /* ---- In this article: a jump list, so a reader on a phone can see the
+         shape of the piece and skip to the part they came for ---- */
+    .toc {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 8px 0 30px;
+    }
+
+    .toc-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: #8a857d;
+      margin-bottom: 8px;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding: 0 0 0 20px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .toc li {
+      padding: 4px 0;
+    }
+
+    .ar-inner .toc a {
+      color: #111;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ar-inner .toc a:hover,
+    .ar-inner .toc a:focus-visible {
+      color: #b3161b;
+      text-decoration: underline;
+    }
+
+    h2[id] {
+      scroll-margin-top: 90px;
+    }
+
+    /* ---- Infographics: full reading-column width, rounded like the hero ---- */
+    .fig {
+      margin: 30px 0;
+    }
+
+    .fig img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+      background: #e9e6e0;
+    }
+
+    .fig figcaption {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #666;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* ---- Three steps ---- */
+    .steps {
+      list-style: none;
+      margin: 8px 0 26px;
+      padding: 0;
+      counter-reset: step;
+    }
+
+    .steps li {
+      position: relative;
+      padding: 0 0 18px 52px;
+      counter-increment: step;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #E32129;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-gap {
+      padding-top: 48px;
+    }
+
+    @media(max-width:560px) {
+      .ar-inner {
+        font-size: 17px;
+      }
+
+      .ar-inner h2 {
+        font-size: 23px;
+      }
+
+      .score {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---- Programme cards: who each one is for, whole card is the link ---- */
+    .progs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 8px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .prog {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border: 2px solid #e4e0d8;
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color .2s ease;
+    }
+
+    .prog:hover,
+    .prog:focus-visible {
+      border-color: #E32129;
+    }
+
+    .prog h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 8px;
+    }
+
+    .prog-text {
+      flex: 1;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #444;
+    }
+
+    .prog-go {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #b3161b;
+    }
+
+    .effects {
+      margin: 0 0 22px;
+      padding: 0 0 0 22px;
+    }
+
+    .effects li {
+      padding: 4px 0;
+    }
+
+    .effects li::marker {
+      color: #E32129;
+    }
+
+    .cn-inner h2 {
+      margin-bottom: 14px;
+    }
+
+    @media(max-width:760px) {
+      .progs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <!-- Google tag (gtag.js) -->
+  <script async fetchpriority="low" src="https://www.googletagmanager.com/gtag/js?id=G-SBKJQQRP0N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SBKJQQRP0N');
+  </script>
+  <!-- shared motion layer: progressive enhancement, see assets/motion.css -->
+  <script>document.documentElement.className += ' mo';</script>
+  <link rel="stylesheet" href="assets/motion.css" />
+  <link rel="stylesheet" href="assets/polish.css" />
+  <link rel="stylesheet" href="assets/enquiry.css" />
+  <script src="assets/motion.js" defer></script>
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="Restaurant Staff Attrition in India: The Hidden Cost of Employee Turnover and How Training Can Help" />
+  <meta property="og:description" content="Discover the real cost of restaurant staff attrition in India and how hospitality training improves employee retention, service quality and profitability." />
+  <meta property="og:url" content="https://www.hti-india.com/restaurant-staff-attrition-india.html" />
+  <meta property="og:site_name" content="HTI India" />
+  <meta property="og:image" content="https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Restaurant team seated for a hospitality training session" />
+  <meta property="article:published_time" content="2026-12-30" />
+  <meta property="article:modified_time" content="2026-12-30" />
+  <meta property="article:author" content="Team HTI" />
+  <meta property="article:section" content="Staff Training" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Restaurant Staff Attrition in India: How Training Helps" />
+  <meta name="twitter:description" content="Discover the real cost of restaurant staff attrition in India and how hospitality training improves employee retention, service quality and profitability." />
+  <meta name="twitter:image" content="https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-og.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Restaurant Staff Attrition in India: The Hidden Cost of Employee Turnover and How Training Can Help","alternativeHeadline":"Restaurant Staff Attrition in India: How Training Helps","description":"Discover the real cost of restaurant staff attrition in India and how hospitality training improves employee retention, service quality and profitability.","image":["https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-og.jpg","https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-training.webp","https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-staff-training-table-service-practice.webp","https://www.hti-india.com/images/blog/restaurant-staff-attrition-india/restaurant-team-after-hospitality-training.webp"],"datePublished":"2026-12-30","dateModified":"2026-12-30","articleSection":"Staff Training","wordCount":564,"keywords":"restaurant staff attrition in India, restaurant employee retention, hospitality staff training, reduce restaurant staff turnover, employee training in hospitality, restaurant staff retention strategies, hospitality employee development","inLanguage":"en","about":[{"@type":"Thing","name":"Employee turnover"},{"@type":"Thing","name":"Employee retention"},{"@type":"Thing","name":"Restaurant staff training"}],"author":{"@type":"Organization","name":"Team HTI","url":"https://www.hti-india.com/about.html"},"publisher":{"@type":"Organization","name":"HTI India","url":"https://www.hti-india.com","logo":{"@type":"ImageObject","url":"https://www.hti-india.com/images/brand/hti-logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.hti-india.com/restaurant-staff-attrition-india.html"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.hti-india.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.hti-india.com/blog.html"},{"@type":"ListItem","position":3,"name":"Restaurant Staff Attrition in India: The Hidden Cost of Employee Turnover and How Training Can Help","item":"https://www.hti-india.com/restaurant-staff-attrition-india.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the staff attrition rate in Indian restaurants?","acceptedAnswer":{"@type":"Answer","text":"Annual attrition in India’s hospitality sector is estimated at 70–80%. On a restaurant team of 20, that means replacing about 14 to 16 people every year."}},{"@type":"Question","name":"How much does it cost to replace a restaurant employee in India?","acceptedAnswer":{"@type":"Answer","text":"Each exit can cost a restaurant between ₹25,000 and ₹60,000. That covers recruitment, onboarding, lost productivity and the inconsistent service guests receive in the meantime."}},{"@type":"Question","name":"How does training help reduce restaurant staff turnover?","acceptedAnswer":{"@type":"Answer","text":"Employees are more likely to stay when they feel confident, valued and supported. Structured training improves their skills, helps them deliver better service and shows them a path to long-term career growth."}},{"@type":"Question","name":"How often should restaurant staff be trained?","acceptedAnswer":{"@type":"Answer","text":"Regularly and consistently. Training is like going to a gym: a one-time session does not last. It also has to engage and inspire the team, or it will not change how they work."}}]}</script>
+  <!-- reserves the "Listen to this article" player's height, see assets/listen.js -->
+  <style>.listen-slot[data-listen-audio]{margin-top:16px;min-height:70px}@media (max-width:520px){.listen-slot[data-listen-audio]{min-height:64px}}</style>
+</head>
+
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <!-- @partial:nav -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img fetchpriority="high" width="240" height="182"
+          src="images/brand/hti-logo-nav.webp"
+          alt="HTI Logo" /></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="programmes.html#restaurants" class="nav-item nav-link">Restaurants &amp; QSRs</a>
+        <a href="programmes.html#hotels" class="nav-item nav-link">Hotels</a>
+        <a href="programmes.html#offices" class="nav-item nav-link">Offices &amp; Retail</a>
+        <div class="nav-item">More<span class="caret"></span>
+          <div class="dropdown dd-more">
+            <div class="dd-col">
+              <p class="dd-label">Staff Training App</p>
+              <a href="a-la-class.html"><span class="dd-t">&Agrave; La Class <small class="nav-new">NEW</small></span><span class="dd-d">2-minute daily lessons, on your staff&rsquo;s phones</span></a>
+              <p class="dd-label">Free Tools</p>
+              <a href="food-cost-calculator.html"><span class="dd-t">Food Cost Calculator</span><span class="dd-d">Work out your food cost %</span></a>
+              <a href="training-needs-survey.html"><span class="dd-t">Training Needs Survey</span><span class="dd-d">3 minutes to see what fits your team</span></a>
+              <p class="dd-label">Read</p>
+              <a href="blog.html"><span class="dd-t">Blogs</span><span class="dd-d">Hospitality insights &amp; guides</span></a>
+            </div>
+            <div class="dd-col">
+              <p class="dd-label">More Training</p>
+              <a href="leadership-development.html"><span class="dd-t">Leadership Development</span><span class="dd-d">Senior managers &amp; future leaders</span></a>
+              <a href="professional-etiquette.html"><span class="dd-t">Professional Etiquette</span><span class="dd-d">Corporate &amp; client-facing professionals</span></a>
+              <a href="posh-training.html"><span class="dd-t">POSH Training</span><span class="dd-d">All employees, managers &amp; ICC members</span></a>
+              <a href="fssai-training.html"><span class="dd-t">FSSAI Training</span><span class="dd-d">Food handlers &amp; food safety supervisors</span></a>
+              <a href="lead.html"><span class="dd-t">Lead by HTI</span><span class="dd-d">Train the trainer, presentation &amp; soft skills</span></a>
+              <a href="https://wooshbiz.com/" target="_blank" rel="noopener"><span class="dd-t">Team Building</span><span class="dd-d">Group activities for any team</span></a>
+            </div>
+            <div class="dd-col">
+              <p class="dd-label">About HTI</p>
+              <a href="trainers.html"><span class="dd-t">Our Trainers</span><span class="dd-d">The people who run the sessions</span></a>
+              <a href="brands.html"><span class="dd-t">Our Brands</span><span class="dd-d">HTI, Woosh Biz, Star, Lead, Dox &amp; T3</span></a>
+              <a href="dox.html"><span class="dd-t">SOPs &amp; How-To Videos</span><span class="dd-d">For owners &amp; operations heads</span></a>
+              <a href="programmes.html#locations"><span class="dd-t">Where We Train</span><span class="dd-d">Mumbai and nine more cities</span></a>
+              <a href="programmes.html" class="dd-all">All programmes &rarr;</a>
+              <a href="training-by-role.html" class="dd-all">Find training by role &rarr;</a>
+            </div>
+          </div>
+        </div>
+        <a href="contact.html" class="nav-contact">Contact Us</a>
+      </nav>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+  <!-- @end:nav -->
+
+  <!-- ============ SECTION 1 — HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <a href="blog.html" class="hero-back">&#8592; Back to Blogs</a>
+        <div class="hero-flags">
+          <span class="hero-tag">Staff Training</span>
+        </div>
+        <h1>Restaurant Staff Attrition in India: The Hidden Cost of Employee Turnover and How Training Can Help</h1>
+        <p class="hero-lead">Restaurant staff attrition in India is costing hospitality businesses more than they realize.</p>
+        <div class="hero-meta">
+          <div class="hero-card">
+            <span class="hc-label">Words by</span>
+            <span class="hc-value">Team HTI</span>
+          </div>
+          <div class="hero-card">
+            <span class="hc-label">Date</span>
+            <span class="hc-value">30-12-2026</span>
+          </div>
+          <div class="hero-card">
+            <span class="hc-label">Reading Time</span>
+            <span class="hc-value">03 min read</span>
+          </div>
+        </div>
+        <div class="listen-slot" data-listen-slot></div>
+      </div>
+      <div class="hero-right">
+        <img fetchpriority="high" decoding="async" width="1160" height="772"
+          src="images/blog/restaurant-staff-attrition-india/restaurant-staff-attrition-india-training.webp"
+          alt="Trainer rewarding a participant with a banknote, beside a restaurant service team seated for a hospitality training session" />
+      </div>
+    </div>
+    <div class="sec-cta">
+      <a href="contact.html" class="sec-cta-btn">Book Now <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <main>
+  <!-- ============ THE COST ============ -->
+  <section class="article">
+    <div class="ar-inner">
+      <p>With estimated annual attrition rates of <strong>70–80% in the hospitality sector</strong>, restaurants face rising recruitment costs, operational challenges and inconsistent guest experiences.</p>
+
+      <nav class="toc" aria-label="In this article">
+        <span class="toc-label">In this article</span>
+        <ol>
+          <li><a href="#cost-of-employee-turnover">What does employee turnover really cost?</a></li>
+          <li><a href="#reduce-staff-attrition">How can restaurants reduce staff attrition?</a></li>
+          <li><a href="#training-programmes">Which training fits which team?</a></li>
+          <li><a href="#guest-experience">How training improves the guest experience</a></li>
+          <li><a href="#faq">Quick answers</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="cost-of-employee-turnover">What does employee turnover <span class="hl">really cost?</span></h2>
+      <p>Each employee exit can cost a restaurant <strong>between ₹25,000 and ₹60,000</strong> in recruitment, onboarding, lost productivity and bad or inconsistent guest service.</p>
+
+      <figure class="score" aria-label="The cost of one employee exit, and of a year of exits on a team of 20">
+        <div class="sc-card">
+          <span class="sc-kicker">One employee leaves</span>
+          <span class="sc-dish">Cost per exit</span>
+          <dl class="sc-rows">
+            <div><dt>Lower estimate</dt><dd>₹25,000</dd></div>
+            <div><dt>Higher estimate</dt><dd>₹60,000</dd></div>
+          </dl>
+        </div>
+        <div class="sc-card hot">
+          <span class="sc-kicker">A year on a team of 20</span>
+          <span class="sc-dish">14 to 16 exits</span>
+          <dl class="sc-rows">
+            <div class="sc-up"><dt>Lower estimate</dt><dd>₹3.5 lakh</dd></div>
+            <div class="sc-up"><dt>Higher estimate</dt><dd>₹9.6 lakh</dd></div>
+          </dl>
+        </div>
+        <figcaption>Worked example: 70% of 20 is 14 exits at ₹25,000 each; 80% of 20 is 16 exits at ₹60,000 each.</figcaption>
+      </figure>
+
+      <p>Frequent staff turnover also:</p>
+      <ul class="effects">
+        <li>increases pressure on existing teams</li>
+        <li>affects service quality, particularly suggestive selling and upselling</li>
+        <li>lowers staff morale</li>
+        <li>leads to poor guest reviews</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ THE SOLUTION ============ -->
+  <section class="article sec-gap">
+    <div class="ar-inner">
+      <h2 id="reduce-staff-attrition">How can restaurants reduce staff attrition and improve employee retention?</h2>
+      <div class="callout">
+        <p>The solution: effective hospitality training.</p>
+      </div>
+      <p>Employees are more likely to stay when they feel confident, valued and supported in their roles. Structured restaurant staff training and employee development programs help teams improve their skills, deliver better service and see opportunities for long-term career growth.</p>
+      <figure class="fig">
+        <img loading="lazy" decoding="async" width="1200" height="798"
+          src="images/blog/restaurant-staff-attrition-india/restaurant-staff-training-table-service-practice.webp"
+          alt="Restaurant staff practising table service in a training session: one team member holds a plate at the table while two colleagues play the guests" />
+        <figcaption>Practising service at the table, with colleagues playing the guests.</figcaption>
+      </figure>
+      <p>Training, like going to a gym, can’t be a one-time activity. It must be <strong>regular and consistent</strong>. And considering the type of staff that hospitality attracts, it must engage and inspire them.</p>
+      <p>When done right, it will empower the team, improve skills and strengthen capabilities. Overall, workplace performance will improve and successful careers will be built.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROGRAMMES ============ -->
+  <section class="article sec-gap">
+    <div class="ar-inner">
+      <h2 id="training-programmes">Which training fits which team?</h2>
+      <ul class="progs">
+        <li><a class="prog" href="super.html">
+          <h3>SUPER</h3>
+          <span class="prog-text">For waiters, stewards and captains. They learn to serve, sell and handle complaints to one standard.</span>
+          <span class="prog-go">See SUPER &rarr;</span>
+        </a></li>
+        <li><a class="prog" href="ramp.html">
+          <h3>RAMP</h3>
+          <span class="prog-text">For restaurant managers. They learn to manage staff, operations, finance and marketing.</span>
+          <span class="prog-go">See RAMP &rarr;</span>
+        </a></li>
+        <li><a class="prog" href="a-la-class.html">
+          <h3>À La Class</h3>
+          <span class="prog-text">For the whole team, every day. 2&#8209;minute lessons on your menu, your concept and what to say to guests.</span>
+          <span class="prog-go">See À La Class &rarr;</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ GUEST EXPERIENCE ============ -->
+  <section class="article sec-gap">
+    <div class="ar-inner">
+      <h2 id="guest-experience">Employee training also improves the guest experience</h2>
+      <p>Skilled, confident teams deliver consistent service, encouraging positive Google reviews, repeat patronage and high profitability.</p>
+      <figure class="fig">
+        <img loading="lazy" decoding="async" width="1200" height="700"
+          src="images/blog/restaurant-staff-attrition-india/restaurant-team-after-hospitality-training.webp"
+          alt="Restaurant service and kitchen team posing together in their dining room" />
+        <figcaption>When restaurants invest in their people, they build stronger teams.</figcaption>
+      </figure>
+      <p>Explore our related blog: <a href="employee-training-improve-guest-reviews-ratings.html">How Employee Training Can Improve Guest Reviews and Ratings</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="closing-note">
+    <div class="cn-inner">
+      <h2 id="bottom-line">The bottom line: replacing employees is expensive</h2>
+      <p>Retaining them through meaningful hospitality training is a smarter business investment. When restaurants invest in their people, they build stronger teams, better guest experiences and long-term business success.</p>
+      <a href="contact.html" class="cn-btn">Talk to HTI about training your team &rarr;</a>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq">
+    <div class="faq-inner">
+      <h2 class="faq-heading" id="faq">Restaurant staff attrition: quick answers</h2>
+      <div class="faq-item">
+        <h3>What is the staff attrition rate in Indian restaurants?</h3>
+        <p>Annual attrition in India’s hospitality sector is estimated at 70–80%. On a restaurant team of 20, that means replacing about 14 to 16 people every year.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does it cost to replace a restaurant employee in India?</h3>
+        <p>Each exit can cost a restaurant between ₹25,000 and ₹60,000. That covers recruitment, onboarding, lost productivity and the inconsistent service guests receive in the meantime.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does training help reduce restaurant staff turnover?</h3>
+        <p>Employees are more likely to stay when they feel confident, valued and supported. Structured training improves their skills, helps them deliver better service and shows them a path to long-term career growth.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How often should restaurant staff be trained?</h3>
+        <p>Regularly and consistently. Training is like going to a gym: a one-time session does not last. It also has to engage and inspire the team, or it will not change how they work.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RELATED READING ============ -->
+  <section class="related">
+    <div class="rel-inner">
+      <h2 class="rel-heading">Related reading</h2>
+      <ul>
+        <li><a href="employee-training-improve-guest-reviews-ratings.html">How Employee Training Can Improve Guest Reviews and Ratings</a></li>
+        <li><a href="customer-service-hospitality.html">Customer service best practices in hospitality</a></li>
+        <li><a href="skills-hospitality.html">5 must-have hospitality skills</a></li>
+        <li><a href="training-needs-survey.html">Training Needs Survey: 3 minutes to see what fits your team</a></li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <!-- ============ SECTION 3 — SHARE BAR ============ -->
+  <section class="share-section">
+    <p class="share-heading">Share this blog to your favorite platform:</p>
+    <div class="share-row">
+      <a class="share-sq share-fb" target="_blank" rel="noopener" aria-label="Share on Facebook"
+        href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.hti-india.com%2Frestaurant-staff-attrition-india.html">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669c1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg>
+      </a>
+      <a class="share-sq share-tw" target="_blank" rel="noopener" aria-label="Share on Twitter"
+        href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.hti-india.com%2Frestaurant-staff-attrition-india.html&text=Restaurant%20Staff%20Attrition%20in%20India%3A%20How%20Training%20Helps">
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+      <a class="share-sq share-li" target="_blank" rel="noopener" aria-label="Share on LinkedIn"
+        href="https://www.linkedin.com/shareArticle?mini=true&url=https%3A%2F%2Fwww.hti-india.com%2Frestaurant-staff-attrition-india.html&title=Restaurant%20Staff%20Attrition%20in%20India%3A%20How%20Training%20Helps">
+        <svg viewBox="0 0 32 32">
+          <path
+            d="M26.2 4H5.8C4.8 4 4 4.8 4 5.7v20.5c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V5.7c0-.9-.8-1.7-1.8-1.7zM11.1 24.4H7.6V13h3.5v11.4zm-1.7-13c-1.1 0-2.1-.9-2.1-2.1c0-1.2.9-2.1 2.1-2.1c1.1 0 2.1.9 2.1 2.1s-1 2.1-2.1 2.1zm15.1 12.9H21v-5.6c0-1.3 0-3.1-1.9-3.1S17 17.1 17 18.5v5.7h-3.5V13h3.3v1.5h.1c.5-.9 1.7-1.9 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.2z" />
+        </svg>
+      </a>
+    </div>
+    <div class="share-divider"></div>
+    <div class="sec-cta">
+      <a href="contact.html" class="sec-cta-btn">Book Now <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <!-- MORE FROM HTI -->
+<section class="mfh-section" data-current-id="71">
+  <div class="mfh-wrap">
+    <div class="mfh-header">
+      <h2 class="mfh-heading">More from HTI</h2>
+      <div class="mfh-underline"></div>
+    </div>
+    <div class="mfh-grid"></div>
+  </div>
+</section>
+<style>
+.mfh-section{background:#f7f7f7;padding:64px 24px;margin:0;}
+.mfh-wrap{max-width:1100px;margin:0 auto;}
+.mfh-header{text-align:center;margin-bottom:40px;}
+.mfh-heading{font-family:sans-serif;font-size:32px;font-weight:800;color:#e31e24;margin:0 0 12px 0;letter-spacing:-0.5px;}
+.mfh-underline{width:56px;height:4px;background:#e31e24;border-radius:2px;margin:0 auto;}
+.mfh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media(max-width:900px){.mfh-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:580px){.mfh-grid{grid-template-columns:1fr;}}
+.mfh-card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,0.07);transition:transform 0.22s ease,box-shadow 0.22s ease;text-decoration:none;display:flex;flex-direction:column;cursor:pointer;}
+.mfh-card:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.13);}
+.mfh-card-img{width:100%;height:auto;aspect-ratio:1200/577;object-fit:cover;background:#f2f2f2;display:block;}
+.mfh-card-body{padding:22px 20px 20px;flex:1;display:flex;flex-direction:column;}
+.mfh-cat{font-size:11px;font-weight:700;color:#e31e24;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px;}
+.mfh-title{font-family:sans-serif;font-size:17px;font-weight:700;color:#1a1a1a;line-height:1.45;margin:0 0 14px 0;flex:1;}
+.mfh-date{font-size:12px;color:#999;margin-bottom:16px;}
+.mfh-readmore{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#fff;background:#e31e24;padding:8px 16px;border-radius:6px;text-decoration:none;transition:background 0.2s ease;width:fit-content;}
+.mfh-readmore:hover{background:#c41a1f;}
+</style>
+<script src="assets/blog-routes.js"></script>
+<script>
+(function(){
+  var section=document.querySelector('.mfh-section');
+  var grid=section.querySelector('.mfh-grid');
+  var currentId=parseInt(section.getAttribute('data-current-id'))||0;
+  var SUPABASE_URL='https://ytthcgdsbfagvwcopoaj.supabase.co';
+  var ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0dGhjZ2RzYmZhZ3Z3Y29wb2FqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMzMjk5MTMsImV4cCI6MjA5ODkwNTkxM30.JIDahcRTu3VbFpZ55Ti5hHg_JrHobk0zh8PSaj9lWLc';
+  fetch(SUPABASE_URL+'/rest/v1/blogs?select=id,title,cover_image,category,created_at,layout,redirect_url&is_published=eq.true&limit=20',{
+    headers:{'apikey':ANON_KEY,'Authorization':'Bearer '+ANON_KEY}
+  })
+  .then(function(r){return r.json();})
+  .then(function(data){
+    var filtered=data.filter(function(b){return b.id!==currentId&&b.cover_image&&b.title;});
+    filtered.sort(function(){return Math.random()-0.5;});
+    var picks=filtered.slice(0,3);
+    if(picks.length===0){section.style.display='none';return;}
+    picks.forEach(function(b){
+      var d=new Date(b.created_at);
+      var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      var dateStr=d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+      var card=document.createElement('a');
+      /* the article's own address, not a blog-post.html?id= hop: the hop
+         redirects in the browser and leaves search engines a duplicate URL */
+      card.href=(function(){
+        if(b.redirect_url) return b.redirect_url;
+        var twin=window.HTIBlogRoutes&&window.HTIBlogRoutes.staticPageFor(b.id);
+        if(twin) return twin;
+        if(b.layout==='magazine') return 'magazine-blog.html?id='+b.id;
+        if(b.layout==='immersive') return 'immersive-blog.html?id='+b.id;
+        return 'blog-post.html?id='+b.id;
+      })();
+      card.className='mfh-card';
+      card.innerHTML='<img class="mfh-card-img" src="'+b.cover_image+'" alt="'+b.title+'" loading="lazy"><div class="mfh-card-body"><div class="mfh-cat">'+(b.category||'General')+'</div><div class="mfh-title">'+b.title+'</div><div class="mfh-date">'+dateStr+'</div><span class="mfh-readmore">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></div>';
+      grid.appendChild(card);
+    });
+  })
+  .catch(function(){section.style.display='none';});
+})();
+</script>
+<!-- END MORE FROM HTI -->
+
+<div data-subscribe data-source="footer"></div>
+<footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>HTI</h4>
+          <a href="about.html">About Us</a>
+          <a href="trainers.html">Our Trainers</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="footer-col">
+          <h4>Programs</h4>
+          <a href="programmes.html">All Programmes</a>
+          <a href="restaurants.html">Restaurants &amp; QSRs</a>
+          <a href="hotels.html">Hotels</a>
+          <a href="offices.html">Offices</a>
+        </div>
+        <div class="footer-col" data-footer-cities>
+          <h4>Where We Train</h4>
+          <a href="hospitality-training-mumbai.html">Mumbai</a>
+          <a href="hospitality-training-delhi-ncr.html">Delhi NCR</a>
+          <a href="hospitality-training-pune.html">Pune</a>
+          <a href="hospitality-training-bengaluru.html">Bengaluru</a>
+          <a href="hospitality-training-hyderabad.html">Hyderabad</a>
+          <a href="hospitality-training-chennai.html">Chennai</a>
+          <a href="hospitality-training-kolkata.html">Kolkata</a>
+          <a href="hospitality-training-goa.html">Goa</a>
+          <a href="hospitality-training-jaipur.html">Jaipur</a>
+          <a href="hospitality-training-ahmedabad.html">Ahmedabad</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="brands.html">Our Brands</a>
+          <a href="https://wooshbiz.com/" target="_blank" rel="noopener">Team Building</a>
+          <a href="lead.html">Lead by HTI</a>
+          <a href="leadership-development.html">Leadership Development</a>
+          <a href="professional-etiquette.html">Professional Etiquette</a>
+          <a href="posh-training.html">POSH Training</a>
+          <a href="fssai-training.html">FSSAI Training</a>
+          <a href="dox.html">Develop SOPs &amp; How-To Videos</a>
+          <a href="a-la-class.html">&Agrave; La Class</a>
+          <a href="blog.html">Blogs</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="food-cost-calculator.html">Food Cost Calculator</a>
+        </div>
+      </div>
+      <div class="footer-div"></div>
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="https://www.facebook.com/hti.india/" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669c1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg></a>
+          <a href="https://www.instagram.com/hti.india/" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"
+              fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M12 2c-2.716 0-3.056.012-4.123.06c-1.064.049-1.791.218-2.427.465a4.901 4.901 0 0 0-1.772 1.153A4.902 4.902 0 0 0 2.525 5.45c-.247.636-.416 1.363-.465 2.427C2.011 8.944 2 9.284 2 12s.011 3.056.06 4.123c.049 1.064.218 1.791.465 2.427a4.903 4.903 0 0 0 1.153 1.772a4.903 4.903 0 0 0 1.772 1.153c.636.247 1.363.416 2.427.465c1.067.048 1.407.06 4.123.06s3.056-.012 4.123-.06c1.064-.049 1.791-.218 2.427-.465a4.902 4.902 0 0 0 1.772-1.153a4.902 4.902 0 0 0 1.153-1.772c.247-.636.416-1.363.465-2.427c.048-1.067.06-1.407.06-4.123s-.012-3.056-.06-4.123c-.049-1.064-.218-1.791-.465-2.427a4.902 4.902 0 0 0-1.153-1.772a4.901 4.901 0 0 0-1.772-1.153c-.636-.247-1.363-.416-2.427-.465C15.056 2.012 14.716 2 12 2m0 1.802c2.67 0 2.986.01 4.04.058c.976.045 1.505.207 1.858.344c.466.182.8.399 1.15.748c.35.35.566.684.748 1.15c.136.353.3.882.344 1.857c.048 1.055.058 1.37.058 4.041c0 2.67-.01 2.986-.058 4.04c-.045.976-.208 1.505-.344 1.858a3.1 3.1 0 0 1-.748 1.15c-.35.35-.684.566-1.15.748c-.353.136-.882.3-1.857.344c-1.054.048-1.37.058-4.041.058c-2.67 0-2.987-.01-4.04-.058c-.976-.045-1.505-.208-1.858-.344a3.098 3.098 0 0 1-1.15-.748a3.098 3.098 0 0 1-.748-1.15c-.137-.353-.3-.882-.344-1.857c-.048-1.055-.058-1.37-.058-4.041c0-2.67.01-2.986.058-4.04c.045-.976.207-1.505.344-1.858c.182-.466.399-.8.748-1.15c.35-.35.684-.566 1.15-.748c.353-.137.882-.3 1.857-.344c1.055-.048 1.37-.058 4.041-.058m0 11.531a3.333 3.333 0 1 1 0-6.666a3.333 3.333 0 0 1 0 6.666m0-8.468a5.135 5.135 0 1 0 0 10.27a5.135 5.135 0 0 0 0-10.27m6.538-.203a1.2 1.2 0 1 1-2.4 0a1.2 1.2 0 0 1 2.4 0" />
+            </svg></a>
+          <a href="https://www.linkedin.com/company/hospitality-training-institute-india-pvt-ltd" target="_blank"
+            aria-label="LinkedIn"><svg viewBox="0 0 32 32" fill="currentColor">
+              <path
+                d="M26.2 4H5.8C4.8 4 4 4.8 4 5.7v20.5c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V5.7c0-.9-.8-1.7-1.8-1.7zM11.1 24.4H7.6V13h3.5v11.4zm-1.7-13c-1.1 0-2.1-.9-2.1-2.1c0-1.2.9-2.1 2.1-2.1c1.1 0 2.1.9 2.1 2.1s-1 2.1-2.1 2.1zm15.1 12.9H21v-5.6c0-1.3 0-3.1-1.9-3.1S17 17.1 17 18.5v5.7h-3.5V13h3.3v1.5h.1c.5-.9 1.7-1.9 3.4-1.9c3.6 0 4.3 2.4 4.3 5.5v6.2z" />
+            </svg></a>
+          <a href="https://www.youtube.com/c/Hti-india" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"
+              fill="currentColor">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg></a>
+        </div>
+        <div class="footer-contact"><a href="contact.html">
+            <h3>Contact Us: <span>+91 77380 60902</span></h3>
+          </a></div>
+        <a href="index.html" class="footer-brand"><img loading="lazy" decoding="async" width="240" height="182"
+            src="images/brand/hti-logo-nav.webp"
+            alt="HTI" /></a>
+      </div>
+      <div class="footer-copy">&#169;&#65039; HOSPITALITY TRAINING INSTITUTE INDIA PRIVATE. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+
+    /* ---------- Mobile nav ---------- */
+    (function () {
+      const toggle = document.getElementById('navToggle');
+      const menu = document.getElementById('navMenu');
+
+      /* one source of truth for the open state, so the panel, the
+         hamburger-to-cross animation and the ARIA state always agree */
+      function setNav(open) {
+        menu.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (!open) {
+          menu.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+        }
+      }
+
+      toggle.addEventListener('click', () => setNav(!menu.classList.contains('open')));
+
+      /* Escape, or a tap outside the panel, also closes it */
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('open')) setNav(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 960 && menu.classList.contains('open') &&
+          !menu.contains(e.target) && !toggle.contains(e.target)) setNav(false);
+      });
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          if (window.innerWidth <= 960 && (e.target === item || e.target.classList.contains('caret'))) {
+            item.classList.toggle('open');
+          }
+        });
+      });
+      /* tapping any nav link closes the menu - matters for links that open
+         in a new tab and so never navigate this page away */
+      menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          setNav(false);
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    /* ---------- Scroll progress line under the navbar ---------- */
+    (function () {
+      const bar = document.getElementById('scrollProgress');
+      const navbar = document.querySelector('.navbar');
+      if (!bar || !navbar) return;
+      let ticking = false;
+
+      function update() {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = window.scrollY || window.pageYOffset;
+        const ratio = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+        bar.style.transform = `scaleX(${ratio})`;
+        navbar.classList.toggle('scrolled', y > 4);
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', update, { passive: true });
+      window.addEventListener('orientationchange', update);
+      /* mobile browsers resize the viewport when the URL bar hides/shows */
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', update);
+      }
+      window.addEventListener('load', update);
+      update();
+    })();
+  </script>
+  <!-- sticky contact bar: below 860px the header Contact button is hidden
+       behind the hamburger, so this is the only always-visible way to reach us -->
+  <div class="pe-bar">
+    <a class="pe-bar-wa" href="https://wa.me/917738060902" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.48-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24a8.19 8.19 0 0 1 5.82 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23z"/></svg> WhatsApp</a>
+    <a class="pe-bar-tel" href="tel:+917738060902"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</a>
+  </div>
+  <script src="assets/subscribe.js" defer></script>
+  <script src="assets/track.js" defer></script>
+  <script src="assets/listen.js" defer></script>
+</body>
+
+</html>
