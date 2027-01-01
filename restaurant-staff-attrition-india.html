@@ -730,46 +730,143 @@
       color: #000;
     }
 
-    /* ---- related reading ---- */
+    /* ---- related reading: picture cards, the whole card is the link.
+         Four across on a desktop, two on a tablet, rows on a phone ---- */
     .related {
       background: #F3F2EF;
-      padding: 40px 24px 8px;
+      padding: 40px 24px 16px;
     }
 
     .rel-inner {
-      max-width: 760px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
     .rel-heading {
-      font-size: 20px;
+      font-size: 28px;
       font-weight: 800;
       color: #000;
-      margin: 0 0 14px;
+      text-align: center;
+      margin: 0 0 28px;
     }
 
-    .rel-inner ul {
+    .rel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
       list-style: none;
       margin: 0;
       padding: 0;
     }
 
-    .rel-inner li {
-      padding: 9px 0;
-      border-top: 1px solid #ddd9d2;
+    .rel-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, .07);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .rel-inner a {
-      color: #111;
+    .rel-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .rel-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 20px;
+    }
+
+    .rel-title {
       font-size: 17px;
-      font-weight: 600;
-      text-decoration: none;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #111;
     }
 
-    .rel-inner a:hover,
-    .rel-inner a:focus-visible {
-      color: #e31e24;
-      text-decoration: underline;
+    .rel-sub {
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #555;
+    }
+
+    .rel-go {
+      margin-top: auto;
+      padding-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #b3161b;
+    }
+
+    .rel-card:hover,
+    .rel-card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .13);
+    }
+
+    .rel-card:hover .rel-title,
+    .rel-card:focus-visible .rel-title {
+      color: #b3161b;
+    }
+
+    .rel-card:focus-visible {
+      outline: 3px solid #E32129;
+      outline-offset: 3px;
+    }
+
+    @media(max-width:960px) {
+      .rel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media(max-width:600px) {
+      .rel-heading {
+        font-size: 23px;
+        text-align: left;
+        margin-bottom: 18px;
+      }
+
+      .rel-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .rel-card {
+        flex-direction: row;
+      }
+
+      .rel-card img {
+        width: 36%;
+        flex-shrink: 0;
+        height: auto;
+        aspect-ratio: auto;
+        min-height: 124px;
+      }
+
+      .rel-body {
+        padding: 14px 16px;
+      }
+
+      .rel-title {
+        font-size: 16px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .rel-card,
+      .rel-card:hover {
+        transition: none;
+        transform: none;
+      }
     }
 
     /* ---- closing note ---- */
@@ -1292,11 +1389,38 @@
   <section class="related">
     <div class="rel-inner">
       <h2 class="rel-heading">Related reading</h2>
-      <ul>
-        <li><a href="super.html">SUPER</a></li>
-        <li><a href="ramp.html">RAMP</a></li>
-        <li><a href="a-la-class.html">À La Class</a></li>
-        <li><a href="employee-training-improve-guest-reviews-ratings.html">How Employee Training Can Improve Guest Reviews and Ratings</a></li>
+      <ul class="rel-grid">
+        <li><a class="rel-card" href="super.html">
+          <img loading="lazy" decoding="async" width="560" height="373" src="images/blog/restaurant-staff-attrition-india/related-super.webp" alt="" />
+          <span class="rel-body">
+            <span class="rel-title">SUPER</span>
+            <span class="rel-sub">Skill Upgradation Program for Employees of Restaurants</span>
+            <span class="rel-go">See the programme <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a></li>
+        <li><a class="rel-card" href="ramp.html">
+          <img loading="lazy" decoding="async" width="560" height="373" src="images/blog/restaurant-staff-attrition-india/related-ramp.webp" alt="" />
+          <span class="rel-body">
+            <span class="rel-title">RAMP</span>
+            <span class="rel-sub">Restaurant Administration &amp; Management Program</span>
+            <span class="rel-go">See the programme <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a></li>
+        <li><a class="rel-card" href="a-la-class.html">
+          <img loading="lazy" decoding="async" width="560" height="373" src="images/blog/restaurant-staff-attrition-india/related-a-la-class.webp" alt="" />
+          <span class="rel-body">
+            <span class="rel-title">À La Class</span>
+            <span class="rel-sub">2&#8209;minute daily lessons, on your staff’s phones</span>
+            <span class="rel-go">See the app <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a></li>
+        <li><a class="rel-card" href="employee-training-improve-guest-reviews-ratings.html">
+          <img loading="lazy" decoding="async" width="560" height="373" src="images/blog/restaurant-staff-attrition-india/related-guest-reviews.webp" alt="" />
+          <span class="rel-body">
+            <span class="rel-title">How Employee Training Can Improve Guest Reviews and Ratings</span>
+            <span class="rel-go">Read more <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a></li>
       </ul>
     </div>
   </section>
